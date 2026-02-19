@@ -1,0 +1,67 @@
+{
+    {
+        "username": "",
+        "title": "",
+        "description": "",
+        "language": "",
+        "questionName": "",
+        "goalTime": "",
+
+        
+        "difficulty": "",
+
+        "solutions": [{
+            "username": "",
+            "code": "",
+            "comment": [{
+                "username": "",
+                "comment": ""
+            },
+            {
+                "username": "",
+                "comment": ""
+            },
+            {
+                "username": "",
+                "comment": ""
+            }]
+        },
+
+
+        {
+            "username": "",
+            "rating": "",
+            "comment": [{
+                "username": "",
+                "comment": ""
+            },
+            {
+                "username": "",
+                "comment": ""
+            },
+            {
+                "username": "",
+                "comment": ""
+            }]
+        },
+
+
+        {
+            "username": "",
+            "rating": "",
+            "comment": [{
+                "username": "",
+                "comment": ""
+            },
+            {
+                "username": "",
+                "comment": ""
+            },
+            {
+                "username": "",
+                "comment": ""
+            }]
+        }
+        ]
+    }
+}
