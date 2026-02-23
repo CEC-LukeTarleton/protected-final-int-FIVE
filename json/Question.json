@@ -1,6 +1,6 @@
 {
     "username": "breadPriest",
-    "title": "question title",
+    "title": "question on how to reverse a string in Java",
     "description": "idk how to do it lol",
     "language": "JAVA",
     "questionName": "How to reverse a string in Java?",
@@ -28,18 +28,7 @@
     {
         "username": "QueenOfBread",
         "rating": "28.8",
-        "comment": [{
-            "username": "",
-            "comment": ""
-        },
-        {
-            "username": "",
-            "comment": ""
-        },
-        {
-            "username": "",
-            "comment": ""
-        }]
+        "comment": []
     }
     ]
 }
