@@ -1,5 +1,18 @@
 {
-    "questionList": [],
-    "questions": []
+    "questionList": ["question1", "question2", "question3"],
+    "questions": {
+        "question1": {
+            "title": "How do I reverse a string in Java?",
+            "description": "I want to reverse a string in Java. What is the best way to do this?",
+            "difficulty": "Easy",
+            "solutions": ["solution1", "solution2"]
+        },
+        "question2": {
+        "title": "How do I reverse a string in Python?",
+        "description": "I want to reverse a string in Python. What is the best way to do this?",
+        "difficulty": "Easy",
+        "solutions": ["solution3", "solution4"]
+        },
+    ]
 }
 

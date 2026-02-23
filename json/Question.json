@@ -1,53 +1,33 @@
 {
-    "username": "",
-    "title": "",
-    "description": "",
-    "language": "",
-    "questionName": "",
-    "goalTime": "",
-
-    
-    "difficulty": "",
+    "username": "breadPriest",
+    "title": "question title",
+    "description": "idk how to do it lol",
+    "language": "JAVA",
+    "questionName": "How to reverse a string in Java?",
+    "goalTime": "5_MINUTES",
+    "difficulty": "EASY",
 
     "solutions": [{
-        "username": "",
-        "code": "",
+        "username": "breadPriest",
+        "code": "String reverse: ...",
         "comment": [{
-            "username": "",
-            "comment": ""
+            "username": "PriestOfBread",
+            "comment": "lol this is so bad, you should just do: ..."
         },
         {
-            "username": "",
-            "comment": ""
+            "username": "KingOfBread",
+            "comment": "This is a very inefficient way to reverse a string in Java. You should use: ..."
         },
         {
-            "username": "",
-            "comment": ""
+            "username": "PatriarchOfBread",
+            "comment": "u r smaert lol"
         }]
     },
 
 
     {
-        "username": "",
-        "rating": "",
-        "comment": [{
-            "username": "",
-            "comment": ""
-        },
-        {
-            "username": "",
-            "comment": ""
-        },
-        {
-            "username": "",
-            "comment": ""
-        }]
-    },
-
-
-    {
-        "username": "",
-        "rating": "",
+        "username": "QueenOfBread",
+        "rating": "28.8",
         "comment": [{
             "username": "",
             "comment": ""

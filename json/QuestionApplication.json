@@ -1,6 +1,14 @@
-{
-    "questionList": [],
-    "userList": [],
-    "currentUser": "",
-    "currentQuestion": ""
-}
+[
+    [
+    "questionList": ["question1", "question2"],
+    "userList": ["breadPriest", "PriestOfBread"],
+    "currentUser": "breadPriest",
+    "currentQuestion": "question on how to reverse a string in Java"
+    ],
+    [
+    "questionList": ["question1", "question2"],
+    "userList": ["breadPriest", "PriestOfBread"],
+    "currentUser": "priestOfBread",
+    "currentQuestion": "question on how to reverse a string in Java"
+    ]   
+]
