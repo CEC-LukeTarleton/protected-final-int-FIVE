@@ -6,6 +6,8 @@
     "questionName": "How to reverse a string in Java?",
     "goalTime": "5_MINUTES",
     "difficulty": "EASY",
+    "category": "JAVA",
+    "sourse": "Self",
 
     "solutions": [{
         "username": "breadPriest",
@@ -22,13 +24,27 @@
             "username": "PatriarchOfBread",
             "comment": "u r smaert lol"
         }]
+    }],
+
+    "sections": [{
+        "username": "breadPriest",
+        "sectionName": "Introduction",
+        "content": "In this section, we will discuss the basics of reversing a string in Java."
     },
-
-
     {
-        "username": "QueenOfBread",
-        "rating": "28.8",
+        "username": "PriestOfBread",
+        "sectionName": "Methods",
+        "content": "There are several methods to reverse a string in Java, including using StringBuilder, recursion, and iteration."
+    }],
+
+    "Comments": [{
+        "username": "breadPriest",
+        "rating": "5.0",
         "comment": []
-    }
-    ]
+    },
+    {
+        "username": "PriestOfBread",
+        "rating": "4.5",
+        "comment": []
+    }],
 }
