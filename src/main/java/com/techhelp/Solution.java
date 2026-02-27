@@ -68,7 +68,9 @@ public class Solution {
     public void displayComment() {
     }
 
-
+    public String addComment() {
+        return null;
+    }
 }
 
 
