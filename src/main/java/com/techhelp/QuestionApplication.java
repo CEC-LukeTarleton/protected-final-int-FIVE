@@ -35,4 +35,8 @@ public class QuestionApplication {
     public User mkAccount(String username, String password, LocalDate DOB, String email, String USCID) {
         return null;
     }
+
+    public User loginAccount() {
+        return null;
+    }
 }
