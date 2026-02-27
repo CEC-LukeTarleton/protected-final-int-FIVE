@@ -32,4 +32,8 @@ public class QuestionList {
     public ArrayList<Question> editQuestion() {
         return null;
     }
+
+    public Question findQuestion() {
+        return null;
+    }
 }
