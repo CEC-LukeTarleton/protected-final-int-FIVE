@@ -24,4 +24,8 @@ public class QuestionList {
     public ArrayList<Question> addQuestion() {
         return null;
     }
+
+    public ArrayList<Question> removeQuestion() {
+        return null;
+    }
 }
