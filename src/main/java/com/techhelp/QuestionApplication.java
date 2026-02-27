@@ -72,4 +72,7 @@ public class QuestionApplication {
     public void removeQuestion(Question quest) {
     }
 
+    public void commentQuestion() {
+    }
+
 }
