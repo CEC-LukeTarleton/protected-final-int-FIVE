@@ -117,4 +117,9 @@ public class Question {
     public int getDownvotes() {
         return 0;
     }
+
+    // Section methods
+    public Section findSection(String title) {
+        return null;
+    }
 }
