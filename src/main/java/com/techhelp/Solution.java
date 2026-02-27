@@ -50,6 +50,10 @@ public class Solution {
         return false;
     }
 
+    public ArrayList<Section> getSections() {
+        return null;
+    }
+
 
 }
 
