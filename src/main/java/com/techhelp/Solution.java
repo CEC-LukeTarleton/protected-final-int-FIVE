@@ -79,6 +79,10 @@ public class Solution {
     public String getComment() {
         return null;
     }
+
+    public boolean approveComment() {
+        return false;
+    }
 }
 
 
