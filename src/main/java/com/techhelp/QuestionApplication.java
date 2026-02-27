@@ -101,4 +101,7 @@ public class QuestionApplication {
 
     public void removeSolution(Solution solution) {
     }
+
+    public void editSolution(Solution solution) {
+    }
 }
