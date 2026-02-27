@@ -46,4 +46,8 @@ public class Question {
     public Category getCategory() {
         return null;
     }
+
+    public Language getLanguage() {
+        return null;
+    }
 }
