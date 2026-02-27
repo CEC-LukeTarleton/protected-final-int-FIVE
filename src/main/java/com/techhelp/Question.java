@@ -78,4 +78,9 @@ public class Question {
     public ArrayList<Section> getSections() {
         return null;
     }
+
+    // Comment methods
+    public double displayCommentCount() {
+        return 0;
+    }
 }
