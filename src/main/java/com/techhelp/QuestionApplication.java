@@ -99,4 +99,6 @@ public class QuestionApplication {
     public void addSolution() {
     }
 
+    public void removeSolution(Solution solution) {
+    }
 }
