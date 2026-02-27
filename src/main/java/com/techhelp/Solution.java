@@ -61,6 +61,12 @@ public class Solution {
     public void getAllSolutions() {
     }
 
+    public double displayCommentCount() {
+        return 0;
+    }
+
+    
+
 
 }
 
