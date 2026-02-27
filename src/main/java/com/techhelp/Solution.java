@@ -54,6 +54,11 @@ public class Solution {
         return null;
     }
 
+    public ArrayList<Comment> getComments() {
+        return null;
+    }
+
+
 
 }
 
