@@ -22,5 +22,7 @@ public class QuestionApplication {
         return null;
     }
 
-    
+    public ArrayList<Question> findQuestionByDifficulty(Difficulty difficulty) {
+        return null;
+    }
 }
