@@ -1,0 +1,26 @@
+package com.techhelp;
+
+import java.util.ArrayList;
+
+public class Solution {
+
+    // Private attributes (-)
+    private boolean approveSolution;
+    private String username;
+    private String image;
+    private String content;
+    private int rating;
+    private Language language;
+    private Difficulty difficulty;
+    private ArrayList<Comment> commentList;
+    private ArrayList<Section> section;
+
+    public Solution(String content,
+                    String username,
+                    String language,
+                    Difficulty difficulty,
+                    String image) {
+    }
+
+    
+
