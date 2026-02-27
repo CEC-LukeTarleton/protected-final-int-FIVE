@@ -30,4 +30,10 @@ public class Comment {
     public String getUsername() {
         return null;
     }
+
+    public LocalDateTime getTimestamp() {
+        return null;
+    }
+
+    
 }
