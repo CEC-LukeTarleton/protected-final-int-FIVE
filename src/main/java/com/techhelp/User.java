@@ -30,5 +30,11 @@ public class User{
     public boolean loginAccountByUSCID(String USCID, String password) {
         return false;
     }
+
+    public void mkAccount(String username, String password, LocalDate DOB, String email, String USCID) {
+    
+    }
+
+    
 }
 
