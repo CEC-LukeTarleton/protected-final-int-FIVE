@@ -103,4 +103,7 @@ public class Question {
     public boolean approveComment() {
         return false;
     }
+
+    private void upvoteComment() {
+    }
 }
