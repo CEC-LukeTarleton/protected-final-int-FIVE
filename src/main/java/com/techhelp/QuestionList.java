@@ -6,4 +6,10 @@ public class QuestionList {
     // Constructor
     private QuestionList() {
     }
+
+    public static QuestionList getInstance() {
+        return null;
+    }
+
+    
 }
