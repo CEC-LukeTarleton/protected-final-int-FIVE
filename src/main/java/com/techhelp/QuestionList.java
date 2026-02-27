@@ -76,4 +76,9 @@ public class QuestionList {
                                             Difficulty difficulty) {
         return null;
     }
+
+    public String sortTitle(ArrayList<Question> questions) {
+        return null;
+    }
+
 }
