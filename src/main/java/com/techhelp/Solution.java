@@ -38,6 +38,10 @@ public class Solution {
         return this.language;
     }
 
+    public Difficulty getDifficulty() {
+        return null;
+    }
+
 
 }
 
