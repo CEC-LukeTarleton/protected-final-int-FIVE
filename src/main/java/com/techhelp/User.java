@@ -38,5 +38,10 @@ public class User{
     public boolean isMatch(String nameOrEmail, String password) {
         return false;
     }
+
+    public boolean logout() {
+        return false;
+    }
+
 }
 
