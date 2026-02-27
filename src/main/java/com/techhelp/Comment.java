@@ -58,4 +58,8 @@ public class Comment {
 
     public void displayComment() {
     }
+
+    public boolean approveComment() {
+        return false;
+    }
 }
