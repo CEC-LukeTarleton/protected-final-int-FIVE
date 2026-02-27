@@ -22,5 +22,9 @@ public class Section {
 
     public void displaySection() {
     }
+    
+    public void readImg(String imgUrl) {
+    }
+
 
 }
