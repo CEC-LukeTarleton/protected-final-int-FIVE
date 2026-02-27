@@ -43,5 +43,9 @@ public class User{
         return false;
     }
 
+    // Getters
+    public String getUsername() {
+        return username;
+    }
 }
 
