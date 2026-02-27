@@ -66,4 +66,7 @@ public class QuestionApplication {
     public void addQuestion() {
     }
 
+    public void editQuestion(Question quest) {
+    }
+
 }
