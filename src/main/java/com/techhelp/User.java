@@ -1,0 +1,16 @@
+package com.techhelp;
+
+import java.time.LocalDate;
+import java.util.ArrayList;
+
+public class User{
+    // Attributes
+    private String username;
+    private String password;
+    private String email;
+    private String USCID;
+    private ArrayList<Question> favoriteQuestion;
+    private role Roles;
+
+}
+
