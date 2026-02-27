@@ -106,4 +106,8 @@ public class Question {
 
     private void upvoteComment() {
     }
+
+    public int getUpvotes() {
+        return 0;
+    }
 }
