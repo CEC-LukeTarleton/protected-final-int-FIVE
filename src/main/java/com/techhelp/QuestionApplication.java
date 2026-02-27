@@ -53,4 +53,9 @@ public class QuestionApplication {
 
     public void viewFavoriteQuestion(Question quest) {
     }
+
+    public Question getPreviousQuestion() {
+        return null;
+    }
+
 }
