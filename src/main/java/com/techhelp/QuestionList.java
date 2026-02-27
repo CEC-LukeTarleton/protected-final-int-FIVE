@@ -44,8 +44,12 @@ public class QuestionList {
     public Question findQuestion(Category category) {
         return null;
     }
-    
+
     public Question findQuestion(Language language) {
+        return null;
+    }
+
+    public Question findQuestion(GoalTime goalTime) {
         return null;
     }
 }
