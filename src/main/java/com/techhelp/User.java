@@ -55,5 +55,8 @@ public class User{
     // Favorite Question Methods
     public void addFavoriteQuestion(Question question) {
     }
+
+    public void removeFavoriteQuestion(Question question) {
+    }
 }
 
