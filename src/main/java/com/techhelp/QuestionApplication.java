@@ -96,4 +96,7 @@ public class QuestionApplication {
         return null;
     }
 
+    public void addSolution() {
+    }
+
 }
