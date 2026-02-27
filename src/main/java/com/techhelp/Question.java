@@ -99,4 +99,8 @@ public class Question {
     public String getComment() {
         return null;
     }
+
+    public boolean approveComment() {
+        return false;
+    }
 }
