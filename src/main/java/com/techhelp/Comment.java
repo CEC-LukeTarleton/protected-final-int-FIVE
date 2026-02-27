@@ -43,4 +43,8 @@ public class Comment {
         return 0;
     }
 
+    public void getAllComments() {
+    }
+
+
 }
