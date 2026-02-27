@@ -3,7 +3,7 @@ package com.techhelp;
 import java.util.ArrayList;
 
 public class Question {
-    // Protected attributes (#)
+    // Protected attributes
     protected String username;
     protected String title;
     protected String description;
@@ -16,7 +16,7 @@ public class Question {
     protected boolean validCompany;
     protected Course course;
 
-        // Private attributes (-)
+        // Private attributes
     private ArrayList<Solution> solutions;
     private ArrayList<Section> sections;
     private ArrayList<Comment> comments;
