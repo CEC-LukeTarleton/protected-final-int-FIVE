@@ -50,4 +50,9 @@ public class Question {
     public Language getLanguage() {
         return null;
     }
+
+    public GoalTime getGoalTime() {
+        return null;
+    }
+
 }
