@@ -49,4 +49,7 @@ public class Comment {
     public int getID() {
         return 0;
     }
+
+    public void upvote() {
+    }
 }
