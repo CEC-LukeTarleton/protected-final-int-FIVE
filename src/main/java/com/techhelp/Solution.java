@@ -86,6 +86,14 @@ public class Solution {
 
     private void upvoteComment() {
     }
+
+    public int getUpvotes() {
+        return 0;
+    }
+
+
+
+    
 }
 
 
