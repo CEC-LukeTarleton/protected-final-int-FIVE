@@ -62,4 +62,8 @@ public class QuestionApplication {
         return null;
     }
 
+    // Question management
+    public void addQuestion() {
+    }
+
 }
