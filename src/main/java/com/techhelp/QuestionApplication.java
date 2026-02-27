@@ -80,5 +80,9 @@ public class QuestionApplication {
         return null;
     }
 
+    public Solution findSolution(String language) {
+        return null;
+    }
+
 
 }
