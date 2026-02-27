@@ -1,0 +1,11 @@
+import java.util.ArrayList;
+
+public static class UserList {
+    
+    private static UserList userList;
+    private ArrayList<User> users;
+
+    private UserList() {
+        users = new ArrayList<>();
+    }
+}
