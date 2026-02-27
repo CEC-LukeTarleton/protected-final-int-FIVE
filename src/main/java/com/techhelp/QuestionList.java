@@ -85,4 +85,7 @@ public class QuestionList {
         return null;
     }
 
+    public Language sortLang(ArrayList<Question> questions) {
+        return null;
+    }
 }
