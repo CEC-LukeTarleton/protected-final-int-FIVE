@@ -27,6 +27,8 @@ public class User{
         return false;
     }
 
-    
+    public boolean loginAccountByUSCID(String USCID, String password) {
+        return false;
+    }
 }
 
