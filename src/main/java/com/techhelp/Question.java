@@ -55,4 +55,7 @@ public class Question {
         return null;
     }
 
+    public Difficulty getDifficulty() {
+        return null;
+    }
 }
