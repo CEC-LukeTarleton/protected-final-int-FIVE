@@ -66,4 +66,8 @@ public class Question {
     public boolean isValidCompany() {
         return false;
     }
+    
+    public String getCourse() {
+        return null;
+    }
 }
