@@ -42,6 +42,11 @@ public class Solution {
         return null;
     }
 
+    public String getImage() {
+        return null;
+    }
+
+
 
 }
 
