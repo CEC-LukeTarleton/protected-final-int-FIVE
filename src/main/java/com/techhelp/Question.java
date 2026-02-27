@@ -91,4 +91,8 @@ public class Question {
     public String addComment() {
         return null;
     }
+
+    public double getCommentCount() {
+        return 0;
+    }
 }
