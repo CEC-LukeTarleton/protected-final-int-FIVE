@@ -52,4 +52,7 @@ public class Comment {
 
     public void upvote() {
     }
+
+    public void downvote() {
+    }
 }
