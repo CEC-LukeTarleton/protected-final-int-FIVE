@@ -8,6 +8,7 @@ public class Section {
     private String description;
     private String imgUrl;
 
+    // Methods
     public String getTitle() {
         return null;
     }
