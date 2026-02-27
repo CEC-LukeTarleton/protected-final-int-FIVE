@@ -46,5 +46,7 @@ public class Comment {
     public void getAllComments() {
     }
 
-
+    public int getID() {
+        return 0;
+    }
 }
