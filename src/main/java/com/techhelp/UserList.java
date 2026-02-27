@@ -20,9 +20,8 @@ public static class UserList {
     public void addUser(User user) {
     }
 
-    public void addUser(User user) {
-    }
+    public void removeUser(User user) {
 
-    
+    }
 
 }
