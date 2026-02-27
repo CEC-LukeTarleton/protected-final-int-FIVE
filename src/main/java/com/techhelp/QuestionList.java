@@ -36,4 +36,8 @@ public class QuestionList {
     public Question findQuestion() {
         return null;
     }
+
+    public Question findQuestion(String title) {
+        return null;
+    }
 }
