@@ -107,4 +107,8 @@ public class QuestionApplication {
 
     public void commentSolution() {
     }
+
+    // Comment management
+    public void addComment() {
+    }
 }
