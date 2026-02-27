@@ -52,4 +52,9 @@ public class QuestionList {
     public Question findQuestion(GoalTime goalTime) {
         return null;
     }
+
+    public Question findQuestion(Difficulty difficulty) {
+        return null;
+    }
+
 }
