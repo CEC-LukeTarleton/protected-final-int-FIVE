@@ -117,4 +117,8 @@ public class QuestionApplication {
 
     public void editComment(Comment comment) {
     }
+
+    // Admin/verification
+    public void approveUser() {
+    }
 }
