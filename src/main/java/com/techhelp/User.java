@@ -66,5 +66,11 @@ public class User{
     public Question getPreviousQuestion(Question question) {
         return null;
     }
+
+    // Role / Admin Methods
+    public boolean isAdmin() {
+        return true;
+    }
+
 }
 
