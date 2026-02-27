@@ -42,4 +42,8 @@ public class Question {
     public String getDescription() {
         return null;
     }
+
+    public Category getCategory() {
+        return null;
+    }
 }
