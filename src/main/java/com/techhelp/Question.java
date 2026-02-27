@@ -113,4 +113,8 @@ public class Question {
 
     private void downvoteComment() {
     }
+
+    public int getDownvotes() {
+        return 0;
+    }
 }
