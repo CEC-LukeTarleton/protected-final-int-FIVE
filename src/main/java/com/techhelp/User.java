@@ -51,5 +51,9 @@ public class User{
     public String getEmail() {
         return email;
     }
+
+    // Favorite Question Methods
+    public void addFavoriteQuestion(Question question) {
+    }
 }
 
