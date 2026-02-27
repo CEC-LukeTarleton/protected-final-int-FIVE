@@ -5,12 +5,12 @@ import java.util.ArrayList;
 
 public class Comment {
 
-    // Protected attributes (#)
+    // Protected attributes
     protected int comID;
     protected String content;
     protected boolean approveComment;
 
-    // Private attributes (-)
+    // Private attributes
     private String username;
     private Double rating;
     private LocalDateTime date;
