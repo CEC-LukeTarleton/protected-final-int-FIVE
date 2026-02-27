@@ -91,9 +91,11 @@ public class Solution {
         return 0;
     }
 
+    private void downvoteComment() {
+    }
 
 
-    
+
 }
 
 
