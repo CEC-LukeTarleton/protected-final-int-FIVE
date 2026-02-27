@@ -74,4 +74,8 @@ public class Question {
     public ArrayList<Solution> getSolutions() {
         return null;
     }
+
+    public ArrayList<Section> getSections() {
+        return null;
+    }
 }
