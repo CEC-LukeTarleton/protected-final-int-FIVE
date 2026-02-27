@@ -125,4 +125,7 @@ public class Question {
 
     public void sortSection() {
     }
+
+    public void displaySection() {
+    }
 }
