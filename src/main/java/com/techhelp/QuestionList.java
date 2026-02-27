@@ -88,4 +88,9 @@ public class QuestionList {
     public Language sortLang(ArrayList<Question> questions) {
         return null;
     }
+
+    public GoalTime sortTime(ArrayList<Question> questions) {
+        return null;
+    }
+
 }
