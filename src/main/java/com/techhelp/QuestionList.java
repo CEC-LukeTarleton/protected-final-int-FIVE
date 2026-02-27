@@ -40,4 +40,8 @@ public class QuestionList {
     public Question findQuestion(String title) {
         return null;
     }
+
+    public Question findQuestion(Category category) {
+        return null;
+    }
 }
