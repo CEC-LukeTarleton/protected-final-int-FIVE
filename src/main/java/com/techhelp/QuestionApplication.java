@@ -104,4 +104,7 @@ public class QuestionApplication {
 
     public void editSolution(Solution solution) {
     }
+
+    public void commentSolution() {
+    }
 }
