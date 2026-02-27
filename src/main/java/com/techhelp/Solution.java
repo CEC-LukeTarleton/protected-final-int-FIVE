@@ -22,5 +22,9 @@ public class Solution {
                     String image) {
     }
 
-    
+    public String getContent() {
+        return this.content;
+    }
+
+
 
