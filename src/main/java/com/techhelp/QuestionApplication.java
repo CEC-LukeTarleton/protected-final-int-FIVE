@@ -47,4 +47,7 @@ public class QuestionApplication {
     // Favorite question methods
     public void favoriteQuestion() {
     }
+
+    public void removeFavoriteQuestion() {
+    }
 }
