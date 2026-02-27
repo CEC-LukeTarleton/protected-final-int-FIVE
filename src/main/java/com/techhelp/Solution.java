@@ -98,6 +98,10 @@ public class Solution {
         return 0;
     }
 
+    public Section findSection(String title) {
+        return null;
+    }
+
 
 }
 
