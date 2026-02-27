@@ -83,6 +83,9 @@ public class Solution {
     public boolean approveComment() {
         return false;
     }
+
+    private void upvoteComment() {
+    }
 }
 
 
