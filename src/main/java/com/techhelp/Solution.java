@@ -94,6 +94,9 @@ public class Solution {
     private void downvoteComment() {
     }
 
+    public int getDownvotes() {
+        return 0;
+    }
 
 
 }
