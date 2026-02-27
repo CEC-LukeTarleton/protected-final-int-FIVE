@@ -11,5 +11,7 @@ public class QuestionList {
         return null;
     }
 
-    
+    public QuestionList displayAllQuestions() {
+        return null;
+    }
 }
