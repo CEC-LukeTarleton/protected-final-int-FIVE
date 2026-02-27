@@ -75,4 +75,10 @@ public class QuestionApplication {
     public void commentQuestion() {
     }
 
+    // Solution management
+    public Solution findSolution() {
+        return null;
+    }
+
+
 }
