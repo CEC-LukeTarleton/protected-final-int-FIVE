@@ -8,4 +8,10 @@ public static class UserList {
     private UserList() {
         users = new ArrayList<>();
     }
+
+    public UserList getInstance() {
+            return null;
+    }
+
+
 }
