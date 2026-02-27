@@ -23,5 +23,7 @@ public class Editor extends User {
 
     public void editQuestion(Question question) {
     }
-
+    
+    public void removeQuestion(Question question) {
+    }
 }
