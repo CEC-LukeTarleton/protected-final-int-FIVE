@@ -10,4 +10,8 @@ public class Section {
         return null;
     }
 
+    public String getDescription() {
+        return null;
+    }
+
 }
