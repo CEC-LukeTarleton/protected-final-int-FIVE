@@ -13,5 +13,11 @@ public static class UserList {
             return null;
     }
 
+    public User getUser(String userName) {
+            return null;
+    }
+
+    
+
 
 }
