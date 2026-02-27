@@ -26,5 +26,10 @@ public class Solution {
         return this.content;
     }
 
+    public String getUsername() {
+        return this.username;
+    }
+}
+
 
 
