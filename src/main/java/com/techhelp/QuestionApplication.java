@@ -1,5 +1,6 @@
 package com.techhelp;
 
+import java.time.LocalDate;
 import java.util.ArrayList;
 
 public class QuestionApplication {
@@ -27,6 +28,11 @@ public class QuestionApplication {
     }
 
     public ArrayList<Question> findQuestionByLanguage(String language) {
+        return null;
+    }
+
+    // Account methods
+    public User mkAccount(String username, String password, LocalDate DOB, String email, String USCID) {
         return null;
     }
 }
