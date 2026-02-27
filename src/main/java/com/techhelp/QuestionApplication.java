@@ -43,4 +43,8 @@ public class QuestionApplication {
     public boolean logout() {
         return false;
     }
+
+    // Favorite question methods
+    public void favoriteQuestion() {
+    }
 }
