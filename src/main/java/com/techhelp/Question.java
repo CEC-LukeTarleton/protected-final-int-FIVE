@@ -110,4 +110,7 @@ public class Question {
     public int getUpvotes() {
         return 0;
     }
+
+    private void downvoteComment() {
+    }
 }
