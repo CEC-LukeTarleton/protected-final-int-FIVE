@@ -1,5 +1,7 @@
 package com.techhelp;
 
+import java.util.ArrayList;
+
 public class QuestionList {
     private static QuestionList instance;
 
@@ -14,4 +16,10 @@ public class QuestionList {
     public QuestionList displayAllQuestions() {
         return null;
     }
+
+    public ArrayList<Question> getQuestion() {
+        return null;
+    }
+
+    
 }
