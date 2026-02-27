@@ -84,5 +84,9 @@ public class QuestionApplication {
         return null;
     }
 
+    public Solution findSolution(String difficulty) {
+        return null;
+    }
+
 
 }
