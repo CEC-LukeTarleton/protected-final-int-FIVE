@@ -70,4 +70,8 @@ public class Question {
     public String getCourse() {
         return null;
     }
+
+    public ArrayList<Solution> getSolutions() {
+        return null;
+    }
 }
