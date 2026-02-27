@@ -18,5 +18,10 @@ public class User{
         this.email = email;
     }
 
+    // Account Login Methods (Overloaded)
+    public boolean loginAccount(String username, String password) {
+        return false;
+    }
+
 }
 
