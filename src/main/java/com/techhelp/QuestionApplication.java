@@ -1,5 +1,7 @@
 package com.techhelp;
 
+import java.util.ArrayList;
+
 public class QuestionApplication {
     // Private attributes (-)
     private QuestionList questionList;
@@ -9,5 +11,10 @@ public class QuestionApplication {
 
     // Constructor
     public QuestionApplication() {
+    }
+
+    // Question search methods
+    public ArrayList<Question> findQuestionByTitle(String title) {
+        return null;
     }
 }
