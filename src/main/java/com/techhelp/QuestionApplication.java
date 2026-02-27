@@ -88,5 +88,9 @@ public class QuestionApplication {
         return null;
     }
 
+    public Solution findSolutionByCompany(String company) {
+        return null;
+    }
+
 
 }
