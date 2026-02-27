@@ -28,4 +28,8 @@ public class QuestionList {
     public ArrayList<Question> removeQuestion() {
         return null;
     }
+
+    public ArrayList<Question> editQuestion() {
+        return null;
+    }
 }
