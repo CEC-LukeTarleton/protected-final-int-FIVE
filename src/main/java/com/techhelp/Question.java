@@ -95,4 +95,8 @@ public class Question {
     public double getCommentCount() {
         return 0;
     }
+
+    public String getComment() {
+        return null;
+    }
 }
