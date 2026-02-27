@@ -22,4 +22,8 @@ public class Comment {
     // Constructor
     public Comment(String username, String content) {
     }
+
+    public String getContent() {
+        return null;
+    }
 }
