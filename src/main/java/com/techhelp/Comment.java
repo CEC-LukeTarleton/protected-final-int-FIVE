@@ -35,5 +35,7 @@ public class Comment {
         return null;
     }
 
-    
+    public int getUpvotes() {
+        return 0;
+    }
 }
