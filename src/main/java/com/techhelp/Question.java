@@ -1,0 +1,36 @@
+package com.techhelp;
+
+import java.util.ArrayList;
+
+public class Question {
+    // Protected attributes (#)
+    protected String username;
+    protected String title;
+    protected String description;
+    protected Category category;
+    protected Language language;
+    protected String questionName;
+    protected GoalTime goalTime;
+    protected Difficulty difficulty;
+    protected String source;
+    protected boolean validCompany;
+    protected Course course;
+
+        // Private attributes (-)
+    private ArrayList<Solution> solutions;
+    private ArrayList<Section> sections;
+    private ArrayList<Comment> comments;
+
+    // Constructor
+    public Question(String title,
+                    String description,
+                    Category category,
+                    Language language,
+                    String questionName,
+                    GoalTime goalTime,
+                    Difficulty difficulty,
+                    String source,
+                    boolean validCompany,
+                    String course) {
+    }
+}
