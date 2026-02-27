@@ -62,4 +62,8 @@ public class Comment {
     public boolean approveComment() {
         return false;
     }
+
+    public ArrayList<Comment> getReplies() {
+        return null;
+    }
 }
