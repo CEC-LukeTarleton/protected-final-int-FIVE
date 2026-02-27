@@ -38,4 +38,9 @@ public class Comment {
     public int getUpvotes() {
         return 0;
     }
+
+    public int getDownvotes() {
+        return 0;
+    }
+
 }
