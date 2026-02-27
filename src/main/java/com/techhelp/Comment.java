@@ -55,4 +55,7 @@ public class Comment {
 
     public void downvote() {
     }
+
+    public void displayComment() {
+    }
 }
