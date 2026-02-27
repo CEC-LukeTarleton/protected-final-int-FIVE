@@ -83,4 +83,8 @@ public class Question {
     public double displayCommentCount() {
         return 0;
     }
+
+    public void displayComment() {
+        
+    }
 }
