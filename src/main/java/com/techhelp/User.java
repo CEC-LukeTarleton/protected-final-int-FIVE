@@ -72,5 +72,8 @@ public class User{
         return true;
     }
 
+    public boolean isEditor() {
+        return true;
+    }
 }
 
