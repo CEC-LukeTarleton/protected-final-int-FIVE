@@ -68,4 +68,12 @@ public class QuestionList {
     public Question findQuestionByCourse(String course) {
         return null;
     }
+
+    public ArrayList<Question> filterQuestion(ArrayList<Question> questions,
+                                            String title,
+                                            Category category,
+                                            Language language,
+                                            Difficulty difficulty) {
+        return null;
+    }
 }
