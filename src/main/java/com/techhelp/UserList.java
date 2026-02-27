@@ -17,7 +17,12 @@ public static class UserList {
             return null;
     }
 
-    
+    public void addUser(User user) {
+    }
 
+    public void addUser(User user) {
+    }
+
+    
 
 }
