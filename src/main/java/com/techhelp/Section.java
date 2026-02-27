@@ -20,4 +20,7 @@ public class Section {
         return null;
     }
 
+    public void displaySection() {
+    }
+
 }
