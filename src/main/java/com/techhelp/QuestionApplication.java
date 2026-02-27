@@ -4,7 +4,7 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 
 public class QuestionApplication {
-    // Private attributes (-)
+    // Private attributes
     private QuestionList questionList;
     private UserList userList;
     private User currentUser;
