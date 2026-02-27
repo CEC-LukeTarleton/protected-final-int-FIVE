@@ -21,5 +21,7 @@ public class QuestionList {
         return null;
     }
 
-    
+    public ArrayList<Question> addQuestion() {
+        return null;
+    }
 }
