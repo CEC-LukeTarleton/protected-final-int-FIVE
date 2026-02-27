@@ -1,0 +1,25 @@
+package com.techhelp;
+
+import java.time.LocalDateTime;
+import java.util.ArrayList;
+
+public class Comment {
+
+    // Protected attributes (#)
+    protected int comID;
+    protected String content;
+    protected boolean approveComment;
+
+    // Private attributes (-)
+    private String username;
+    private Double rating;
+    private LocalDateTime date;
+    private int upVotes;
+    private int downVotes;
+    private ArrayList<Comment> replies;
+    private ArrayList<Section> sections;
+
+    // Constructor
+    public Comment(String username, String content) {
+    }
+}
