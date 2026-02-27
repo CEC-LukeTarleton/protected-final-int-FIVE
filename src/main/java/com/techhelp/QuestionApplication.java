@@ -121,4 +121,7 @@ public class QuestionApplication {
     // Admin/verification
     public void approveUser() {
     }
+
+    public void removeUser() {
+    }
 }
