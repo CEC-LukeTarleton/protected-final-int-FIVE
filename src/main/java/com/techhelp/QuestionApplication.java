@@ -69,4 +69,7 @@ public class QuestionApplication {
     public void editQuestion(Question quest) {
     }
 
+    public void removeQuestion(Question quest) {
+    }
+
 }
