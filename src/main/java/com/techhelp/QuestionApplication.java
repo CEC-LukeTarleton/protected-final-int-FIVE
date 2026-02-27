@@ -17,4 +17,10 @@ public class QuestionApplication {
     public ArrayList<Question> findQuestionByTitle(String title) {
         return null;
     }
+
+    public ArrayList<Question> findQuestionByCategory(String category) {
+        return null;
+    }
+
+    
 }
