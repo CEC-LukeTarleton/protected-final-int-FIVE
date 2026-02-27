@@ -26,4 +26,8 @@ public class Comment {
     public String getContent() {
         return null;
     }
+
+    public String getUsername() {
+        return null;
+    }
 }
