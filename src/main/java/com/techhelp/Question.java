@@ -62,4 +62,8 @@ public class Question {
     public String getSource() {
         return null;
     }
+
+    public boolean isValidCompany() {
+        return false;
+    }
 }
