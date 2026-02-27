@@ -12,5 +12,11 @@ public class User{
     private ArrayList<Question> favoriteQuestion;
     private role Roles;
 
+    // Constructor
+    private User(String username, String email) {
+        this.username = username;
+        this.email = email;
+    }
+
 }
 
