@@ -105,7 +105,9 @@ public class Solution {
     public void sortSection() {
     }
 
-    
+    public void displaySection() {
+    }
+
 
 }
 
