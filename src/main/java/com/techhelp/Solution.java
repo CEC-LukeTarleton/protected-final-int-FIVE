@@ -34,6 +34,11 @@ public class Solution {
         return 0;
     }
 
+    public Language getLanguage() {
+        return this.language;
+    }
+
+
 }
 
 
