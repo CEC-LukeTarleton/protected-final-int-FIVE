@@ -35,6 +35,8 @@ public class User{
     
     }
 
-    
+    public boolean isMatch(String nameOrEmail, String password) {
+        return false;
+    }
 }
 
