@@ -65,5 +65,7 @@ public class QuestionList {
         return null;
     }
 
-
+    public Question findQuestionByCourse(String course) {
+        return null;
+    }
 }
