@@ -39,4 +39,7 @@ public class Question {
         return null;
     }
 
+    public String getDescription() {
+        return null;
+    }
 }
