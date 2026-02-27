@@ -33,4 +33,10 @@ public class Question {
                     boolean validCompany,
                     String course) {
     }
+
+    // Getters
+    public String getTitle() {
+        return null;
+    }
+
 }
