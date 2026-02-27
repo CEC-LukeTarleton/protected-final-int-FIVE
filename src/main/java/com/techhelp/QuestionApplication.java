@@ -25,4 +25,8 @@ public class QuestionApplication {
     public ArrayList<Question> findQuestionByDifficulty(Difficulty difficulty) {
         return null;
     }
+
+    public ArrayList<Question> findQuestionByLanguage(String language) {
+        return null;
+    }
 }
