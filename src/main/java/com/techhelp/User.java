@@ -82,6 +82,8 @@ public class User{
     public void removeUser() {
     }
 
+    public void verifySolution() {
+    }
 
 }
 
