@@ -75,5 +75,9 @@ public class User{
     public boolean isEditor() {
         return true;
     }
+    
+    public void approveUser() {
+    }
+
 }
 
