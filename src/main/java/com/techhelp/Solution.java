@@ -58,6 +58,8 @@ public class Solution {
         return null;
     }
 
+    public void getAllSolutions() {
+    }
 
 
 }
