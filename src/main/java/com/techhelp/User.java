@@ -23,5 +23,10 @@ public class User{
         return false;
     }
 
+    public boolean loginAccountByEmail(String email, String password) {
+        return false;
+    }
+
+    
 }
 
