@@ -46,6 +46,9 @@ public class Solution {
         return null;
     }
 
+    public boolean approveSolution(Solution sol) {
+        return false;
+    }
 
 
 }
