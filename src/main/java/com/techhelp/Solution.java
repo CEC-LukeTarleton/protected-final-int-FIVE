@@ -29,6 +29,11 @@ public class Solution {
     public String getUsername() {
         return this.username;
     }
+
+    public int getRating() {
+        return 0;
+    }
+
 }
 
 
