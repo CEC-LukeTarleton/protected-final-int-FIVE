@@ -58,4 +58,8 @@ public class Question {
     public Difficulty getDifficulty() {
         return null;
     }
+
+    public String getSource() {
+        return null;
+    }
 }
