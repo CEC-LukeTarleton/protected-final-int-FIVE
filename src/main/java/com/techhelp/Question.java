@@ -122,4 +122,7 @@ public class Question {
     public Section findSection(String title) {
         return null;
     }
+
+    public void sortSection() {
+    }
 }
