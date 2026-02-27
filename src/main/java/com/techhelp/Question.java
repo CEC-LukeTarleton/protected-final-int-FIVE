@@ -85,6 +85,10 @@ public class Question {
     }
 
     public void displayComment() {
-        
+
+    }
+
+    public String addComment() {
+        return null;
     }
 }
