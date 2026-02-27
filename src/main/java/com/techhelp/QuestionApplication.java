@@ -50,4 +50,7 @@ public class QuestionApplication {
 
     public void removeFavoriteQuestion() {
     }
+
+    public void viewFavoriteQuestion(Question quest) {
+    }
 }
