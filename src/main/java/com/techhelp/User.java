@@ -62,5 +62,9 @@ public class User{
     public ArrayList<Question> viewFavoriteQuestion(Question question) {
         return new ArrayList<>();
     }
+
+    public Question getPreviousQuestion(Question question) {
+        return null;
+    }
 }
 
