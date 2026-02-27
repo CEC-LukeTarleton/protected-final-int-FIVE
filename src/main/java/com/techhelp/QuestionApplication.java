@@ -39,4 +39,8 @@ public class QuestionApplication {
     public User loginAccount() {
         return null;
     }
+
+    public boolean logout() {
+        return false;
+    }
 }
