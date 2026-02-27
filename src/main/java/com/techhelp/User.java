@@ -58,5 +58,9 @@ public class User{
 
     public void removeFavoriteQuestion(Question question) {
     }
+
+    public ArrayList<Question> viewFavoriteQuestion(Question question) {
+        return new ArrayList<>();
+    }
 }
 
