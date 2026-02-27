@@ -111,4 +111,7 @@ public class QuestionApplication {
     // Comment management
     public void addComment() {
     }
+
+    public void removeComment(Comment comment) {
+    }
 }
