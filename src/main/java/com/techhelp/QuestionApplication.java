@@ -58,4 +58,8 @@ public class QuestionApplication {
         return null;
     }
 
+    public ArrayList<Question> getAllQuestions() {
+        return null;
+    }
+
 }
