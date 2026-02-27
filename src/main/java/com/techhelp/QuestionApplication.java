@@ -92,5 +92,8 @@ public class QuestionApplication {
         return null;
     }
 
+    public Solution findSolutionByCourse(String course) {
+        return null;
+    }
 
 }
