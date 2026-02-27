@@ -114,4 +114,7 @@ public class QuestionApplication {
 
     public void removeComment(Comment comment) {
     }
+
+    public void editComment(Comment comment) {
+    }
 }
