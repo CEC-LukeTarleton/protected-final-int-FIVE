@@ -21,9 +21,12 @@ public class Comment {
 
     // Constructor
     public Comment(String username, String content) {
+        this.username = username;
+        this.content = content;
     }
 
     public String getContent() {
+        
         return null;
     }
 
