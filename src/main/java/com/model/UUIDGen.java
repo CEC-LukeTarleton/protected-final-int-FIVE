@@ -1,8 +1,8 @@
-package com.data;
+package com.model;
 
 import java.util.UUID;
 
-public class UUDGen {
+public class UUIDGen {
    public static void main(String[] args) {
        
     System.out.println(UUID.randomUUID());
