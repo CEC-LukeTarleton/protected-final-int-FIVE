@@ -5,5 +5,4 @@ module com.techhelp {
     opens com.model to javafx.fxml;
 
     exports com.model;
-    exports com.data;
 }
