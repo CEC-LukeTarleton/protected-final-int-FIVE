@@ -72,7 +72,8 @@ public class Comment {
     }
 
     public boolean approveComment() {
-        return false;
+        this.approveComment = true;
+        return true;
     }
 
     public ArrayList<Comment> getReplies() {
