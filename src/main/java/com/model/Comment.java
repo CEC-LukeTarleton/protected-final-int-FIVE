@@ -23,6 +23,12 @@ public class Comment {
     public Comment(String username, String content) {
         this.username = username;
         this.content = content;
+        this.date = LocalDateTime.now();
+        this.replies = new ArrayList<>();
+        this.sections = new ArrayList<>();
+        this.upVotes = 0;
+        this.downVotes = 0;
+        this.approveComment = false;
     }
 
     public String getContent() {
