@@ -107,7 +107,7 @@ public class Question {
     }
 
     public ArrayList<Solution> getSolutions() {
-        return null;
+        return solutions;
     }
 
     public ArrayList<Section> getSections() {
