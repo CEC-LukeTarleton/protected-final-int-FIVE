@@ -2,6 +2,11 @@ package com.model;
 
 import java.util.ArrayList;
 
+import com.techhelp.Course;
+import com.techhelp.Difficulty;
+import com.techhelp.GoalTime;
+import com.techhelp.Language;
+
 public class Question {
     // Protected attributes
     protected String username;
@@ -32,6 +37,18 @@ public class Question {
                     String source,
                     boolean validCompany,
                     String course) {
+
+        this.title = title;
+        this.description = description;
+        this.category = category;
+        this.language = language;
+        this.questionName = questionName;
+        this.goalTime = goalTime;
+        this.difficulty = difficulty;
+        this.source = source;
+        this.validCompany = validCompany;
+        this.course = course;
+
     }
 
     // Getters
