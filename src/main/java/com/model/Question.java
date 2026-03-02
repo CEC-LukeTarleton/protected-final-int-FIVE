@@ -113,7 +113,9 @@ public class Question {
     }
 
     public void displayComment() {
-
+        for (Comment c: comments) {
+            System.out.println(c.getContent());
+        }
     }
 
     public String addComment(Comment comment) {
