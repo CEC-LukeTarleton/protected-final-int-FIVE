@@ -118,7 +118,29 @@ public class Question {
         return comments;
     }
     // Comment methods
-    public double displayCommentCount() {
+    public void addComment(Comment comment) {
+        comments.add(comment);
+    }
+    public int getCommentCount() {
+        return comments.size();
+    }
+
+    // Section methods
+    public Section findSection(String title) {
+        return null;
+    }
+
+    public void sortSection() {
+    }
+
+    public void displaySection() {
+    }
+}
+
+/**
+ * Extra Comment Methods to review and revise (Austin)
+ * 
+ * public double displayCommentCount() {
         return 0;
     }
 
@@ -155,15 +177,4 @@ public class Question {
     public int getDownvotes() {
         return 0;
     }
-
-    // Section methods
-    public Section findSection(String title) {
-        return null;
-    }
-
-    public void sortSection() {
-    }
-
-    public void displaySection() {
-    }
-}
+ */
