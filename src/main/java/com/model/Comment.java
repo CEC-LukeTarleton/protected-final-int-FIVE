@@ -1,4 +1,4 @@
-package com.techhelp;
+package com.model;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
@@ -20,7 +20,7 @@ public class Comment {
     private ArrayList<Section> sections;
 
     // Constructor
-    public Comment(String username, String content) {
+    public Comment(String username, String content, double rating) {
         this.username = username;
         this.content = content;
         this.date = LocalDateTime.now();

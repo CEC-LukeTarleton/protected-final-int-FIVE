@@ -11,18 +11,18 @@ public class User{
     private String email;
     private String USCID;
     private ArrayList<Question> favoriteQuestion;
-    private role Roles;
+    private Roles Role;
     private UUID id;
     
 
     // Constructor
-    public User(String username, String password, String email, String USCID, LocalDate DOB, role Roles) {
+    public User(String username, String password, String email, String USCID, LocalDate DOB, Roles Role) {
         this.id = UUID.randomUUID(); //generate a new UUID if the user doesn't already have one
         this.username = username;
         this.password = password;
         this.email = email;
         this.USCID = USCID;
-        this.Roles = Roles;
+        this.Role = Role;
         this.favoriteQuestion = new ArrayList<>();
     }
 
@@ -36,14 +36,14 @@ public class User{
      * @param DOB
      * @param Roles
      */
-    public User(UUID id, String username, String password, String email, String USCID, LocalDate DOB, role Roles) {
+    public User(UUID id, String username, String password, String email, String USCID, LocalDate DOB, Roles Role) {
 
         this.id = id; //read in the UUID already assigned with this user.
         this.username = username;
         this.password = password;
         this.email = email;
         this.USCID = USCID;
-        this.Roles = Roles;
+        this.Role = Role;
         this.favoriteQuestion = new ArrayList<>();
         
     }

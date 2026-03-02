@@ -123,7 +123,7 @@ public class Question {
 
     }
 
-    public String addComment() {
+    public String addComment(Comment comment) {
         return null;
     }
 

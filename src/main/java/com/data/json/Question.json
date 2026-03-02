@@ -1,4 +1,4 @@
-{
+[{
     "username": "breadPriest",
     "title": "question on how to reverse a string in Java",
     "description": "idk how to do it lol",
@@ -7,7 +7,7 @@
     "goalTime": "5_MINUTES",
     "difficulty": "EASY",
     "category": "JAVA",
-    "sourse": "Self",
+    "source": "Self",
 
     "solutions": [{
         "username": "breadPriest",
@@ -47,4 +47,4 @@
         "rating": "4.5",
         "comment": []
     }]
-}
+}]

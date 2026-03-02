@@ -24,6 +24,8 @@ public static class UserList {
 
     public void removeUser(User user) {
 
+
+
     }
 
 }
