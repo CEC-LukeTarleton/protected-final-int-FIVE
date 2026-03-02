@@ -112,24 +112,23 @@ public class Question {
         return comments.size();
     }
 
-    public void displayComment() {
-        for (Comment c: comments) {
-            System.out.println(c.getContent());
+    public void displayComments() {
+        for (Comment comment : comments) {
+            System.out.println(comment);
         }
     }
 
-    public String addComment(Comment comment) {
-        return null;
+    public ArrayList<Comment> getComments() {
+        return comments;
+    }
+    public void addComment(Comment comment) {
+        comments.add(comment);
+    }
+    public int getCommentCount() {
+        return comments.size();
     }
 
-    public double getCommentCount() {
-        return 0;
-    }
-
-    public String getComment() {
-        return null;
-    }
-
+    // Functions of a comment:
     public boolean approveComment() {
         return false;
     }
@@ -146,22 +145,6 @@ public class Question {
 
     public int getDownvotes() {
         return 0;
-    }
-
-
-    public ArrayList<Comment> getComments() {
-        return comments;
-    }
-    public void addComment(Comment comment) {
-        comments.add(comment);
-    }
-    public int getCommentCount() {
-        return comments.size();
-    }
-    public void displayComments() {
-        for (Comment comment : comments) {
-            System.out.println(comment);
-        }
     }
 
     // Section methods
