@@ -7,6 +7,11 @@ import com.techhelp.Difficulty;
 import com.techhelp.GoalTime;
 import com.techhelp.Language;
 
+/**
+ * The Question class represents a coding question in the system.
+ * It contains attributes such as title, description, category, language, and difficulty level.
+ * The class also includes methods for managing comments and sections related to the question.
+ */
 public class Question {
     // Protected attributes
     protected String username;
@@ -21,12 +26,25 @@ public class Question {
     protected boolean validCompany;
     protected Course course;
 
-        // Private attributes
+    // Private attributes
     private ArrayList<Solution> solutions;
     private ArrayList<Section> sections;
     private ArrayList<Comment> comments;
 
-    // Constructor
+    /* *
+     * Constructs a new Question instance.
+     *
+     * @param title          display's title of the question
+     * @param description   the text description of the question
+     * @param category      the category the question belongs to
+     * @param language      the programming language associated with the question
+     * @param questionName  a unique name for the question
+     * @param goalTime      the recommended time to solve the question
+     * @param difficulty    the difficulty level of the question
+     * @param source        the origin of the question
+     * @param validCompany  whether the question is verified as a real company question
+     * @param course        the course associated with the question, if applicable
+    */
     public Question(String title,
                     String description,
                     Category category,
