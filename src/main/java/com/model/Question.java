@@ -132,6 +132,11 @@ public class Question {
 
     // Section methods
     public Section findSection(String title) {
+        for (Section s: sections) {
+            if (s.getTitle().equalsIgnoreCase(title)) {
+                return s;
+            }
+        }
         return null;
     }
 
