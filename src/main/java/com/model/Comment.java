@@ -49,7 +49,7 @@ public class Comment {
     }
 
     public int getDownvotes() {
-        return 0;
+        return downVotes;
     }
 
     public void getAllComments() {
