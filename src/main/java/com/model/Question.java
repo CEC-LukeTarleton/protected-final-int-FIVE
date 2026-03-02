@@ -83,7 +83,7 @@ public class Question {
     }
 
     public Language getLanguage() {
-        return null;
+        return language;
     }
 
     public GoalTime getGoalTime() {
