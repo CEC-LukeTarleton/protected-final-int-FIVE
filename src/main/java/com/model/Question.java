@@ -106,55 +106,10 @@ public class Question {
         return course;
     }
 
-    public ArrayList<Solution> getSolutions() {
-        return solutions;
-    }
-
-    public ArrayList<Section> getSections() {
-        return sections;
-    }
-
-    public ArrayList<Comment> getComments() {
-        return comments;
-    }
     // Comment methods
-    public void addComment(Comment comment) {
-        comments.add(comment);
-    }
-    public int getCommentCount() {
+    public double displayCommentCount() {
+        System.out.println("Total Comments: " + comments.size());
         return comments.size();
-    }
-    public void displayComments() {
-        for (Comment comment : comments) {
-            System.out.println(comment);
-        }
-    }
-
-    // Section methods
-    public Section findSection(String title) {
-        for (Section s: sections) {
-            if (s.getTitle().equalsIgnoreCase(title)) {
-                return s;
-            }
-        }
-        return null;
-    }
-
-    public void sortSection() {
-    }
-
-    public void displaySection() {
-        for(Section s: sections) {
-            System.out.println(s);
-        }
-    }
-}
-
-/**
- * Extra Comment Methods to review and revise (Austin)
- * 
- * public double displayCommentCount() {
-        return 0;
     }
 
     public void displayComment() {
@@ -190,4 +145,49 @@ public class Question {
     public int getDownvotes() {
         return 0;
     }
- */
+
+
+    public ArrayList<Comment> getComments() {
+        return comments;
+    }
+    public void addComment(Comment comment) {
+        comments.add(comment);
+    }
+    public int getCommentCount() {
+        return comments.size();
+    }
+    public void displayComments() {
+        for (Comment comment : comments) {
+            System.out.println(comment);
+        }
+    }
+
+    // Section methods
+    public Section findSection(String title) {
+        for (Section s: sections) {
+            if (s.getTitle().equalsIgnoreCase(title)) {
+                return s;
+            }
+        }
+        return null;
+    }
+
+    public void sortSection() {
+    }
+
+    public void displaySection() {
+        for(Section s: sections) {
+            System.out.println(s);
+        }
+    }
+
+
+        public ArrayList<Solution> getSolutions() {
+        return solutions;
+    }
+
+    public ArrayList<Section> getSections() {
+        return sections;
+    }
+}
+
