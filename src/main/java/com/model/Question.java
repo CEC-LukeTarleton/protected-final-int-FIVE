@@ -111,7 +111,7 @@ public class Question {
     }
 
     public ArrayList<Section> getSections() {
-        return null;
+        return sections;
     }
 
     // Comment methods
