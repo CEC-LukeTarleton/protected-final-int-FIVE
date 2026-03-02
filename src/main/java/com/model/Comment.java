@@ -68,6 +68,7 @@ public class Comment {
     }
 
     public void displayComment() {
+        System.out.println(username + ": " + content);
     }
 
     public boolean approveComment() {
