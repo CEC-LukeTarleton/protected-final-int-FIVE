@@ -31,7 +31,7 @@ public class Question {
     private ArrayList<Section> sections;
     private ArrayList<Comment> comments;
 
-    /* *
+    /**
      * Constructs a new Question instance.
      *
      * @param title          display's title of the question
@@ -44,7 +44,7 @@ public class Question {
      * @param source        the origin of the question
      * @param validCompany  whether the question is verified as a real company question
      * @param course        the course associated with the question, if applicable
-    */
+     */
     public Question(String title,
                     String description,
                     Category category,
