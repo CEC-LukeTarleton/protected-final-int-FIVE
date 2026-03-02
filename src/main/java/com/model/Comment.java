@@ -60,9 +60,11 @@ public class Comment {
     }
 
     public void upvote() {
+        this.upVotes++;
     }
 
     public void downvote() {
+        
     }
 
     public void displayComment() {
