@@ -71,7 +71,7 @@ public class Question {
 
     // Getters
     public String getTitle() {
-        return null;
+        return title;
     }
 
     public String getDescription() {
