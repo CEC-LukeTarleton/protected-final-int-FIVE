@@ -121,10 +121,13 @@ public class Question {
     public ArrayList<Comment> getComments() {
         return comments;
     }
-    public void addComment(Comment comment) {
+
+    public String addComment(Comment comment) {
         comments.add(comment);
+        return "comment added";
     }
-    public int getCommentCount() {
+
+    public double getCommentCount() {
         return comments.size();
     }
 
