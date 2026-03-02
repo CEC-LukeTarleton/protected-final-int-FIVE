@@ -99,7 +99,7 @@ public class Question {
     }
 
     public boolean isValidCompany() {
-        return false;
+        return validCompany;
     }
     
     public String getCourse() {
