@@ -124,6 +124,11 @@ public class Question {
     public int getCommentCount() {
         return comments.size();
     }
+    public void displayComments() {
+        for (Comment comment : comments) {
+            System.out.println(comment);
+        }
+    }
 
     // Section methods
     public Section findSection(String title) {
