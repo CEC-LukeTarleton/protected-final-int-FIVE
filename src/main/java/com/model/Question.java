@@ -131,6 +131,14 @@ public class Question {
         return comments.size();
     }
 
+    public String getComment(int index) {
+        if (index >= 0 && index < comments.size()) {
+            return comments.get(index).getContent();
+        } else {
+            return " Invalid Comment";
+        }
+    }
+
     // Functions of a comment:
     public boolean approveComment() {
         return false;
