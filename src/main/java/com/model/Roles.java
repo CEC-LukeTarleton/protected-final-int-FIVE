@@ -1,7 +1,7 @@
-package com.techhelp;
+package com.model;
 
 public enum Roles {
-    Editor,
-    Admin,
-    Student
+    EDITOR,
+    ADMIN,
+    STUDENT
 }
