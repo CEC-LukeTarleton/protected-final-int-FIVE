@@ -26,8 +26,12 @@ public class Section {
         System.err.println(description);
     }
     
-    
+    /**
+     * Load an image from a Url
+     * @param imgUrl The path to the section image
+     */
     public void readImg(String imgUrl) {
+        this.imgUrl = imgUrl;
     }
 
 
