@@ -1,0 +1,5 @@
+package com.techhelp;
+
+public enum GoalTime {
+    FIVE_MINUTES, TEN_MINUTES, FIFTEEN_MINUTES, TWENTY_MINUTES, TWENTY_FIVE_PLUS_MINUTES
+}
