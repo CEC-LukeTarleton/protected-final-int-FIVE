@@ -64,7 +64,7 @@ public class Comment {
     }
 
     public void downvote() {
-        
+        this.downVotes++;
     }
 
     public void displayComment() {
