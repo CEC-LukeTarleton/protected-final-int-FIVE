@@ -75,7 +75,7 @@ public class Question {
     }
 
     public String getDescription() {
-        return null;
+        return description;
     }
 
     public Category getCategory() {
