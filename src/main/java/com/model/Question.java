@@ -103,7 +103,7 @@ public class Question {
     }
     
     public String getCourse() {
-        return null;
+        return course;
     }
 
     public ArrayList<Solution> getSolutions() {
