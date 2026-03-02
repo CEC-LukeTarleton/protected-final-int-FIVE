@@ -77,6 +77,6 @@ public class Comment {
     }
 
     public ArrayList<Comment> getReplies() {
-        return null;
+        return replies;
     }
 }
