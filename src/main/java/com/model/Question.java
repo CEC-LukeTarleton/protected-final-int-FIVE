@@ -79,7 +79,7 @@ public class Question {
     }
 
     public Category getCategory() {
-        return null;
+        return category;
     }
 
     public Language getLanguage() {
