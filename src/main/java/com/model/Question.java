@@ -87,7 +87,7 @@ public class Question {
     }
 
     public GoalTime getGoalTime() {
-        return null;
+        return goalTime;
     }
 
     public Difficulty getDifficulty() {
