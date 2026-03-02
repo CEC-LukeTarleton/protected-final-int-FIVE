@@ -114,6 +114,9 @@ public class Question {
         return sections;
     }
 
+    public ArrayList<Comment> getComments() {
+        return comments;
+    }
     // Comment methods
     public double displayCommentCount() {
         return 0;
