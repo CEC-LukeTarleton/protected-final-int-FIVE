@@ -148,7 +148,10 @@ public class Question {
         return false;
     }
 
-    private void upvoteComment() {
+    private void upvoteComment(int index) {
+        if (index >= 0 && index < comments.size()) {
+            comments.get(index).upvote();
+        }
     }
 
     public int getUpvotes() {
