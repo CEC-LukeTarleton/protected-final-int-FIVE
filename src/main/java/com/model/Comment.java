@@ -37,7 +37,7 @@ public class Comment {
     }
 
     public String getUsername() {
-        return null;
+        return username;
     }
 
     public LocalDateTime getTimestamp() {
