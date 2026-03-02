@@ -41,7 +41,7 @@ public class Comment {
     }
 
     public LocalDateTime getTimestamp() {
-        return null;
+        return date;
     }
 
     public int getUpvotes() {
