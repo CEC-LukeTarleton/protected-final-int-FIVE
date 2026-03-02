@@ -95,7 +95,7 @@ public class Question {
     }
 
     public String getSource() {
-        return null;
+        return source;
     }
 
     public boolean isValidCompany() {
