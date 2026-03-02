@@ -167,7 +167,10 @@ public class Question {
         }
     }
 
-    public int getDownvotes() {
+    public int getDownvotes(int index) {
+        if (index >= 0 && index < comments.size()) {
+            return comments.get(index).getDownvotes();
+        }
         return 0;
     }
 
