@@ -33,7 +33,7 @@ public class Comment {
 
     public String getContent() {
         
-        return null;
+        return content;
     }
 
     public String getUsername() {
