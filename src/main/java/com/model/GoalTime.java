@@ -1,4 +1,4 @@
-package com.techhelp;
+package com.model;
 
 public enum GoalTime {
     FIVE_MINUTES, TEN_MINUTES, FIFTEEN_MINUTES, TWENTY_MINUTES, TWENTY_FIVE_PLUS_MINUTES

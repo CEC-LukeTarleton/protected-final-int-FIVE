@@ -2,10 +2,10 @@ package com.model;
 
 import java.util.ArrayList;
 
-import com.techhelp.Course;
-import com.techhelp.Difficulty;
-import com.techhelp.GoalTime;
-import com.techhelp.Language;
+import com.model.Course;
+import com.model.Difficulty;
+import com.model.GoalTime;
+import com.model.Language;
 
 /**
  * The Question class represents a coding question in the system.
