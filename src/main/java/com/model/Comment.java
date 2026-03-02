@@ -56,7 +56,7 @@ public class Comment {
     }
 
     public int getID() {
-        return 0;
+        return comID;
     }
 
     public void upvote() {
