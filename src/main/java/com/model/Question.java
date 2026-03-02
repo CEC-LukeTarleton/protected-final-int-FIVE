@@ -159,6 +159,15 @@ public class Question {
     }
 
     // Section methods
+
+    public ArrayList<Solution> getSolutions() {
+        return solutions;
+    }
+
+    public ArrayList<Section> getSections() {
+        return sections;
+    }
+
     public Section findSection(String title) {
         for (Section s: sections) {
             if (s.getTitle().equalsIgnoreCase(title)) {
@@ -173,17 +182,8 @@ public class Question {
 
     public void displaySection() {
         for(Section s: sections) {
-            System.out.println(s);
+            System.out.println(s.getTitle());
         }
-    }
-
-
-        public ArrayList<Solution> getSolutions() {
-        return solutions;
-    }
-
-    public ArrayList<Section> getSections() {
-        return sections;
     }
 }
 
