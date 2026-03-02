@@ -161,7 +161,10 @@ public class Question {
         return 0;
     }
 
-    private void downvoteComment() {
+    private void downvoteComment(int index) {
+        if (index >= 0 && index < comments.size()) {
+            comments.get(index).downvote();
+        }
     }
 
     public int getDownvotes() {
