@@ -22,7 +22,10 @@ public class Section {
     }
 
     public void displaySection() {
+        System.err.println("Section: " + title);
+        System.err.println(description);
     }
+    
     
     public void readImg(String imgUrl) {
     }
