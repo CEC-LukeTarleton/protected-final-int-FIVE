@@ -144,6 +144,9 @@ public class Question {
     }
 
     public void displaySection() {
+        for(Section s: sections) {
+            System.out.println(s);
+        }
     }
 }
 
