@@ -14,7 +14,7 @@ public class Section {
     }
 
     public String getDescription() {
-        return null;
+        return description;
     }
 
     public ArrayList<Section> getSection() {
