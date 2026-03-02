@@ -1,7 +1,8 @@
-package com.techhelp;
+package com.model;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.UUID;
 
 public class User{
     // Attributes
@@ -11,11 +12,40 @@ public class User{
     private String USCID;
     private ArrayList<Question> favoriteQuestion;
     private role Roles;
+    private UUID id;
+    
 
     // Constructor
-    private User(String username, String email) {
+    public User(String username, String password, String email, String USCID, LocalDate DOB, role Roles) {
+        this.id = UUID.randomUUID(); //generate a new UUID if the user doesn't already have one
         this.username = username;
+        this.password = password;
         this.email = email;
+        this.USCID = USCID;
+        this.Roles = Roles;
+        this.favoriteQuestion = new ArrayList<>();
+    }
+
+    /**
+     * If the user already has a UUID, read in that UUID.
+     * @param id
+     * @param username
+     * @param password
+     * @param email
+     * @param USCID
+     * @param DOB
+     * @param Roles
+     */
+    public User(UUID id, String username, String password, String email, String USCID, LocalDate DOB, role Roles) {
+
+        this.id = id; //read in the UUID already assigned with this user.
+        this.username = username;
+        this.password = password;
+        this.email = email;
+        this.USCID = USCID;
+        this.Roles = Roles;
+        this.favoriteQuestion = new ArrayList<>();
+        
     }
 
     // Account Login Methods (Overloaded)

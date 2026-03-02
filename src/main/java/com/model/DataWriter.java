@@ -1,4 +1,4 @@
-package com.techhelp;
+package com.model;
 
 public class DataWriter {
     public void saveUsers() {

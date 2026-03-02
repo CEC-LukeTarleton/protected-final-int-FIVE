@@ -1,0 +1,22 @@
+[
+    {
+        "username": "breadPriest",
+        "password": "###4341",
+        "email": "breadPriestOrion@gmail.com",
+        "favorite_questions": [],
+        "USCID": "Q33302000",
+        "role": "Admin",
+        "id": "83cda9ed-be81-4eea-abdf-69066a21633c" 
+
+    },
+    {
+        "username": "PriestOfBread",
+        "password": "###4799341",
+        "email": "THEbreadPriest@gmail.com",
+        "favorite_questions": [],
+        "USCID": "Q33302001",
+        "role": "Student",
+        "id": "d7d9d6bc-41cf-44c4-bb81-9d5ed1713a4c"
+
+    }
+]
