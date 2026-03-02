@@ -15,11 +15,25 @@ public class Solution {
     private ArrayList<Comment> commentList;
     private ArrayList<Section> section;
 
+    /**
+     * Constructor a new Solution instance.
+     *
+     * @param content   the text content of the solution
+     * @param username  the username of the person who submitted the solution
+     * @param language  the programming language used in the solution
+     * @param difficulty the difficulty level of the related questions
+     * @param image image reference (e.g., Url or file path)
+     */
     public Solution(String content,
                     String username,
                     String language,
                     Difficulty difficulty,
                     String image) {
+        this.content = content;
+        this.username = username;
+        this.language = language;
+        this.difficulty = difficulty;
+        this.image = image;
     }
 
     public String getContent() {
