@@ -91,7 +91,7 @@ public class Question {
     }
 
     public Difficulty getDifficulty() {
-        return null;
+        return difficulty;
     }
 
     public String getSource() {
