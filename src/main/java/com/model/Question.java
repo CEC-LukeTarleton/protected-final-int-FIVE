@@ -140,7 +140,11 @@ public class Question {
     }
 
     // Functions of a comment:
-    public boolean approveComment() {
+    public boolean approveComment(int index) {
+        if (index >= 0 && index < comments.size()) {
+            comments.get(index).approveComment();
+            return true;
+        }
         return false;
     }
 
