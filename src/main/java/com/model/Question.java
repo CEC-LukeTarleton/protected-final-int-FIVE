@@ -69,7 +69,7 @@ public class Question {
 
     }
 
-    // Getters 
+    // Getters
     public String getTitle() {
         return title;
     }
