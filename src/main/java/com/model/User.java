@@ -61,7 +61,8 @@ public class User {
         return false;
     }
 
-    public void mkAccount(String username, String password, LocalDate DOB, String email, String USCID) {
+    public void mkAccount(String username, String password, LocalDate DOB, String email, String USCID) { 
+        //make sure to use a UUID generator to generate a unique ID for each user and store that in the JSON file as well.
     
     }
 
