@@ -34,11 +34,9 @@ public class DataLoader extends DataConstants {
                 Roles role = (Roles) personJSON.get(USER_ROLE);
                 UUID id = UUID.fromString(((String) personJSON.get(USER_ID)));
 
-                String dobString = (String) personJSON.get(USER_DOB); //this doesnt actually exist in the JSON yet, but when it does we can do this
+                String dobString = (String) personJSON.get(USER_DOB); //parse dob
                 LocalDate dob = LocalDate.parse(dobString); //searched this online on how to parse.
 
-                //LocalDate DOB? how do i read this in? also this isn't in the json file, but how do we add it--
-                //->since LocalDate DOB is its own class? 
                 User user = new User(username, password, email, USCID, dob, role);
                 users.add(user);
             }

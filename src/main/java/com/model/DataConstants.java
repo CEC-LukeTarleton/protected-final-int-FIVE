@@ -11,6 +11,7 @@ public class DataConstants {
     protected static final String USER_USCID = "USCID";
     protected static final String USER_ROLE = "role";
     protected static final String USER_ID = "id";
+    protected static final String USER_DOB = "dob";
 
     //question.json
     protected static final String QUESTION_FILE_NAME_STRING = "src/main/java/com/data/json/question.json";
