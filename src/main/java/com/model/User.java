@@ -4,7 +4,7 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.UUID;
 
-public class User{
+public class User {
     // Attributes
     private String username;
     private String password;
