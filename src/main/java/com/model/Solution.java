@@ -69,7 +69,7 @@ public class Solution {
     }
 
     public ArrayList<Comment> getComments() {
-        return null;
+        return this.commentList;
     }
 
     public void getAllSolutions() {
