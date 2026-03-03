@@ -2,11 +2,6 @@ package com.model;
 
 import java.util.ArrayList;
 
-import com.model.Course;
-import com.model.Difficulty;
-import com.model.GoalTime;
-import com.model.Language;
-
 /**
  * The Question class represents a coding question in the system.
  * It contains attributes such as title, description, category, language, and difficulty level.
@@ -54,7 +49,7 @@ public class Question {
                     Difficulty difficulty,
                     String source,
                     boolean validCompany,
-                    String course) {
+                    Course course) {
 
         this.title = title;
         this.description = description;
@@ -102,7 +97,7 @@ public class Question {
         return validCompany;
     }
     
-    public String getCourse() {
+    public Course getCourse() {
         return course;
     }
 
