@@ -178,33 +178,5 @@ public class Question {
     public ArrayList<Section> getSections() {
         return sections;
     }
-
-    public Section findSection(String title) {
-        for (Section s: sections) {
-            if (s.getTitle().equalsIgnoreCase(title)) {
-                return s;
-            }
-        }
-        return null;
-    }
-    // bubble sort of sections to display by title by default
-    public void sortSection() {
-        for (int i = 0; i < sections.size() - 1; i++) {
-            for (int j = 0; j < sections.size() - i - 1; j++) {
-                if (sections.get(j).getTitle().compareToIgnoreCase(sections.get(j + 1).getTitle()) > 0) {
-                    // Swap sections[j] and sections[j + 1]
-                    Section temp = sections.get(j);
-                    sections.set(j, sections.get(j + 1));
-                    sections.set(j + 1, temp);
-                }
-            }
-        }
-    }
-
-    public void displaySection() {
-        for(Section s: sections) {
-            System.out.println(s.getTitle());
-        }
-    }
 }
 
