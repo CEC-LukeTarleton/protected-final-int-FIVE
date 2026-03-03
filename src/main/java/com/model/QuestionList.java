@@ -18,20 +18,60 @@ public class QuestionList {
         return instance;
     }
 
-    public QuestionList displayAllQuestions() {
+    public void displayAllQuestions() {
+        for (Question question : QuestionList.getInstance().getAllQuestions()) {
+            System.out.println(question);
+        }
+    }
+
+    public QuestionList getAllQuestions() {
+        QuestionList questionList = new QuestionList();
+        for (Question question : QuestionList.getInstance().getQuestion()) {
+            questionList.addQuestion();
+        }
+        return questionList;
+    }
+
+
+    public Question getQuestion() {
         return null;
     }
 
-    public ArrayList<Question> getQuestion() {
+    protected ArrayList<Question> addQuestion() {
         return null;
     }
 
-    public ArrayList<Question> addQuestion() {
+    /**
+     * Adds a new question to the list. Before adding, it checks if a question with the same ID already exists in the list.
+     * @param question The question to be added to the list.
+     */
+    public void addQuestion(Question question) {
+        for (Question ques : QuestionList.getInstance().getAllQuestions()) {
+            if (ques.getID().equals(question.getID())) {
+                System.out.println("Question with the same ID already exists: " + question.getID());
+                return;
+            }
+        }
+        // If no duplicate ID is found, add the question to the list
+        QuestionList.getInstance().getQuestion().add(question);
+    }
+
+
+    protected ArrayList<Question> removeQuestion() {
         return null;
     }
 
-    public ArrayList<Question> removeQuestion() {
-        return null;
+    /**
+     * Removes a question from the list based on its ID. If a question with the specified ID is found, it will be removed from the list.
+     * @param question The question to be removed from the list.
+     */
+    public void removeQuestion(Question question) {
+        for (Question q : QuestionList.getInstance().getQuestion()) {
+            if (q.getID().equals(question.getID())) {
+                QuestionList.getInstance().getQuestion().remove(q);
+                return;
+            }
+        }
     }
 
     public ArrayList<Question> editQuestion() {
