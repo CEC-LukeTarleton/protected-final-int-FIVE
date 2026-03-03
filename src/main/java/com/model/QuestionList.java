@@ -2,6 +2,8 @@ package com.model;
 
 import java.util.ArrayList;
 
+import javafx.scene.chart.PieChart;
+
 public class QuestionList {
     private static QuestionList instance;
 
@@ -10,7 +12,11 @@ public class QuestionList {
     }
 
     public static QuestionList getInstance() {
-        return null;
+        if (instance == null) {
+            DataLoader.
+            instance = new QuestionList();
+        }
+        return instance;
     }
 
     public QuestionList displayAllQuestions() {

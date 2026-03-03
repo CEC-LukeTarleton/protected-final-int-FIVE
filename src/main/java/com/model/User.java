@@ -65,10 +65,23 @@ public class User {
     
     }
 
+    /**
+     * Checks if the provided username or email and password match the user's credentials.
+     * @param nameOrEmail The username or email of the user attempting to log in.
+     * @param password The password provided for authentication.
+     * @return True if the credentials match, false otherwise.
+     */
     public boolean isMatch(String nameOrEmail, String password) {
+        if(this.username.equals(nameOrEmail) || this.email.equals(nameOrEmail)) {
+            return this.password.equals(password);
+        }
         return false;
     }
 
+    /**
+     * Logs out the user by clearing any session or authentication data.
+     * @return True if the logout was successful, false otherwise.
+     */
     public boolean logout() {
         return false;
     }
@@ -88,6 +101,14 @@ public class User {
 
     public void removeFavoriteQuestion(Question question) {
     }
+
+    public ArrayList<Question> getFavoriteQuestions() {
+        for(Question question: favoriteQuestion) {
+            System.out.println(question.getTitle());
+        }
+        return favoriteQuestion;
+    }
+
 
     public ArrayList<Question> viewFavoriteQuestion(Question question) {
         return new ArrayList<>();
