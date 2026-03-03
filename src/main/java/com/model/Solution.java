@@ -53,7 +53,7 @@ public class Solution {
     }
 
     public Difficulty getDifficulty() {
-        return null;
+        return this.difficulty;
     }
 
     public String getImage() {
