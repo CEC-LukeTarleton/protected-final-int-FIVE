@@ -73,6 +73,7 @@ public class Solution {
     }
 
     public void getAllSolutions() {
+
     }
 
     public double displayCommentCount() {
@@ -80,22 +81,31 @@ public class Solution {
     }
 
     public void displayComment() {
+        for (Comment comment : commentList) {
+            System.out.println(comment);
+        }
     }
 
     public String addComment() {
-        return null;
+        commentList.add(new Comment());
+        return "Comment added";
     }
 
     public double getCommentCount() {
-        return 0;
+        return commentList.size();
     }
 
     public String getComment() {
-        return null;
+        return commentList.get(0).getContent();
     }
 
     public boolean approveComment() {
-        return false;
+        if (commentList.size() > 0) {
+            return true;
+        }
+        else {
+            return false;
+        }
     }
 
     private void upvoteComment() {
