@@ -65,7 +65,7 @@ public class Solution {
     }
 
     public ArrayList<Section> getSections() {
-        return null;
+        return this.section;
     }
 
     public ArrayList<Comment> getComments() {
