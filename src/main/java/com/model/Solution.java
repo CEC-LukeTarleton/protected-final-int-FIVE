@@ -57,7 +57,7 @@ public class Solution {
     }
 
     public String getImage() {
-        return null;
+        return this.image;
     }
 
     public boolean approveSolution(Solution sol) {
