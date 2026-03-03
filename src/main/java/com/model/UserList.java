@@ -13,7 +13,7 @@ public class UserList{
 
     public static UserList getInstance() {
         if (userList == null) {
-            userList = new UserList();
+            DataLoader.loadUsers();
         }
         return userList;
     }

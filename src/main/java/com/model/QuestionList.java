@@ -13,8 +13,7 @@ public class QuestionList {
 
     public static QuestionList getInstance() {
         if (instance == null) {
-            DataLoader.
-            instance = new QuestionList();
+            DataLoader.loadQuestions();
         }
         return instance;
     }
