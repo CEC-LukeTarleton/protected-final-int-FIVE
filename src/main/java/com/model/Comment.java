@@ -32,8 +32,7 @@ public class Comment {
         this.approveComment = false;
     }
 
-    public String getContent() {
-        
+    public String getContent() { 
         return content;
     }
 
