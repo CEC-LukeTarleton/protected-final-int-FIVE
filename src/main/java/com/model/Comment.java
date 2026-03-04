@@ -23,6 +23,7 @@ public class Comment {
     public Comment(String username, String content, double rating) {
         this.username = username;
         this.content = content;
+        this.rating = rating;
         this.date = LocalDateTime.now();
         this.replies = new ArrayList<>();
         this.sections = new ArrayList<>();
@@ -31,8 +32,7 @@ public class Comment {
         this.approveComment = false;
     }
 
-    public String getContent() {
-        
+    public String getContent() { 
         return content;
     }
 
@@ -68,7 +68,7 @@ public class Comment {
     }
 
     public void displayComment() {
-        System.out.println(username + ": " + content);
+        System.out.println(username + " (" + rating + ") " + content);
     }
 
     public boolean approveComment() {

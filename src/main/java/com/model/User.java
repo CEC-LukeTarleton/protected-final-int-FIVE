@@ -15,6 +15,7 @@ public class User{
     private ArrayList<Question> favoriteQuestion;
     private Roles Roles;
     private UUID id;
+    private LocalDate DOB;
     
 
     // Constructor
@@ -26,6 +27,7 @@ public class User{
         this.USCID = USCID;
         this.Roles = Roles;
         this.favoriteQuestion = new ArrayList<>();
+        this.DOB = DOB;
     }
 
     /**
@@ -45,11 +47,33 @@ public class User{
         this.password = password;
         this.email = email;
         this.USCID = USCID;
+        this.DOB = DOB;
+        this.Roles = Roles;
+        this.favoriteQuestion = new ArrayList<>();
+
+        
+    }
+
+    /**
+     * A user may not be a USC student, so overload a constructor that accounts for that.
+     * @param id
+     * @param username
+     * @param password
+     * @param email
+     * @param DOB
+     * @param Roles
+     */
+    public User(UUID id, String username, String password, String email, LocalDate DOB, Roles Roles) {
+
+        this.id = id; //read in the UUID already assigned with this user.
+        this.username = username;
+        this.password = password;
+        this.email = email;
+        this.DOB = DOB;
         this.Roles = Roles;
         this.favoriteQuestion = new ArrayList<>();
         
     }
-
     // Account Login Methods (Overloaded)
     public boolean loginAccount(String username, String password) {
         return this.username.equals(username) && this.password.equals(password);
@@ -88,6 +112,22 @@ public class User{
 
     public String getEmail() {
         return email;
+    }
+
+    public String getPassword() {
+        return password;
+    }
+
+    public String getUSCID() {
+        return USCID;
+    }
+
+    public UUID getGenUUID() {
+        return id;
+    }
+
+    public LocalDate getDOB() {
+        return DOB;
     }
 
     // Favorite Question Methods
