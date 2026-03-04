@@ -117,18 +117,7 @@ public class Solution {
     public int getDownvotes(Comment comment) {
         return comment.getDownvotes();
     }
-
-    public Section findSection(String title) {
-        return null;
-    }
-
-    public void sortSection() {
-    }
-
-    public void displaySection() {
-    }
-
-
+    
 }
 
 
