@@ -98,10 +98,6 @@ public class Solution {
         return commentList.size();
     }
 
-    public String getComment() {
-        return commentList.get(0).getContent();
-    }
-
     public boolean approveComment() {
         if (commentList.size() > 0) {
             return true;
