@@ -13,7 +13,7 @@ public class Section {
     }
 
     public String getDescription() {
-        return sectionName;
+        return content;
     }
 
     public void displaySection() {
