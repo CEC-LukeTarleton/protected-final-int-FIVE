@@ -15,7 +15,7 @@ public class DataLoader extends DataConstants {
     /**
      * Gets the users from JSON file
      *
-     * @return
+     * @return users from JSON file.
      */
     public ArrayList<User> getUsers() {
         ArrayList<User> users = new ArrayList<User>();
@@ -31,7 +31,10 @@ public class DataLoader extends DataConstants {
                 String password = (String) personJSON.get(USER_PASSWORD);
                 String email = (String) personJSON.get(USER_EMAIL);
                 String USCID = (String) personJSON.get(USER_USCID);
-                Roles role = (Roles) personJSON.get(USER_ROLE);
+
+                String roleString = (String) personJSON.get(USER_ROLE); //get role as string, then convert string to enum
+                Roles role = Roles.valueOf(roleString); //convert string to enum for role
+
                 UUID id = UUID.fromString(((String) personJSON.get(USER_ID)));
 
                 String dobString = (String) personJSON.get(USER_DOB); //parse dob
@@ -51,7 +54,7 @@ public class DataLoader extends DataConstants {
     /**
      * Gets questions from JSON File
      *
-     * @return
+     * @return questions from JSON file.
      */
     public ArrayList<QuestionList> getQuestions() {
         ArrayList<QuestionList> questions = new ArrayList<QuestionList>();
@@ -66,14 +69,23 @@ public class DataLoader extends DataConstants {
                 String username = (String) questionJSON.get(QUESTION_USERNAME);
                 String title = (String) questionJSON.get(QUESTION_TITLE);
                 String description = (String) questionJSON.get(QUESTION_DESCRIPTION);
-                String language = (String) questionJSON.get(QUESTION_LANGUAGE);
-                String goalTime = (String) questionJSON.get(QUESTION_GOAL_TIME);
-                String difficulty = (String) questionJSON.get(QUESTION_DIFFICULTY);
-                String category = (String) questionJSON.get(QUESTION_CATEGORY);
-                String source = (String) questionJSON.get(QUESTION_SOURCE);
+
+                String languageString = (String) questionJSON.get(QUESTION_LANGUAGE); //type cast as String, then:
+                Language language = Language.valueOf(languageString); //convert string to enum for language
+
+                String goalTimeString = (String) questionJSON.get(QUESTION_GOAL_TIME);
+                GoalTime goalTime = GoalTime.valueOf(goalTimeString); //convert string to GoalTime for goal time
+
+                String difficultyString = (String) questionJSON.get(QUESTION_DIFFICULTY);
+                Difficulty difficulty = Difficulty.valueOf(difficultyString); //same process here.
+
+                String categoryString = (String) questionJSON.get(QUESTION_CATEGORY);
+                Category category = Category.valueOf(categoryString); //same process here.
+
+                String source = (String) questionJSON.get(QUESTION_SOURCE); //this is just a string already
 
                 //question list isn't done so i cant test if this works
-                QuestionList question = new QuestionList(username, title, description, language, goalTime, difficulty, category, source);
+                Question question = new Question(username, title, description, language, goalTime, difficulty, category, source);
 
                 //get comments for each question.
                 JSONArray questionCommentsJSON = (JSONArray) questionJSON.get(QUESTION_COMMENTS);
@@ -135,4 +147,21 @@ public class DataLoader extends DataConstants {
         return questions;
 
     }
+
+    public static void main(String[] args) {
+        DataLoader loader = new DataLoader();
+        ArrayList<User> users = loader.getUsers(); //users from json file
+        for (User user : users) { //for each user in users, print out their info to test if it works
+            System.out.println("Username: " + user.getUsername());
+            System.out.println("Email: " + user.getEmail());
+            System.out.println("Password: " + user.getPassword());
+            System.out.println("----------------------");
+        }
+
+        ArrayList<QuestionList> questions = loader.getQuestions();
+        for (QuestionList question : questions) {
+            System.out.println(question);
+        }
+    }
+
 }
