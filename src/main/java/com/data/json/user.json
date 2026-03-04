@@ -5,7 +5,7 @@
         "email": "breadPriestOrion@gmail.com",
         "favorite_questions": [],
         "USCID": "Q33302000",
-        "role": "Admin",
+        "role": "ADMIN",
         "id": "83cda9ed-be81-4eea-abdf-69066a21633c",
         "dob": "1/12/2006"
         
@@ -17,7 +17,7 @@
         "email": "THEbreadPriest@gmail.com",
         "favorite_questions": [],
         "USCID": "Q33302001",
-        "role": "Student",
+        "role": "STUDENT",
         "id": "d7d9d6bc-41cf-44c4-bb81-9d5ed1713a4c",
         "dob": "8/15/2005"
 
