@@ -98,13 +98,8 @@ public class Solution {
         return commentList.size();
     }
 
-    public boolean approveComment() {
-        if (commentList.size() > 0) {
-            return true;
-        }
-        else {
-            return false;
-        }
+    public boolean approveComment(Comment comment) {
+        return comment.approveComment();
     }
 
     private void upvoteComment() {
