@@ -2,6 +2,7 @@ package com.model;
 
 import java.io.FileReader;
 import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.UUID;
 
@@ -18,7 +19,7 @@ public class DataLoader extends DataConstants {
      * @return users from JSON file.
      */
     public ArrayList<User> getUsers() {
-        ArrayList<User> users = new ArrayList<User>();
+        ArrayList<User> users = new ArrayList<>();
 
         try {
 
@@ -38,7 +39,8 @@ public class DataLoader extends DataConstants {
                 UUID id = UUID.fromString(((String) personJSON.get(USER_ID)));
 
                 String dobString = (String) personJSON.get(USER_DOB); //parse dob
-                LocalDate dob = LocalDate.parse(dobString); //searched this online on how to parse.
+                DateTimeFormatter formatter = DateTimeFormatter.ofPattern("M/d/yyyy"); //FORMAT the DOB string to match the pattern desired mm/dd/yyyy.
+                LocalDate dob = LocalDate.parse(dobString, formatter); //convert string to LocalDate for dob
 
                 User user = new User(username, password, email, USCID, dob, role);
                 users.add(user);
@@ -155,13 +157,12 @@ public class DataLoader extends DataConstants {
             System.out.println("Username: " + user.getUsername());
             System.out.println("Email: " + user.getEmail());
             System.out.println("Password: " + user.getPassword());
+            System.out.println("USCID: " + user.getUSCID());
+            System.out.println("DOB: " + user.getDOB());
             System.out.println("----------------------");
         }
 
-        ArrayList<QuestionList> questions = loader.getQuestions();
-        for (QuestionList question : questions) {
-            System.out.println(question);
-        }
+        
     }
 
 }

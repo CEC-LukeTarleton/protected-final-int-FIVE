@@ -15,6 +15,7 @@ public class User{
     private ArrayList<Question> favoriteQuestion;
     private Roles Roles;
     private UUID id;
+    private LocalDate DOB;
     
 
     // Constructor
@@ -26,6 +27,7 @@ public class User{
         this.USCID = USCID;
         this.Roles = Roles;
         this.favoriteQuestion = new ArrayList<>();
+        this.DOB = DOB;
     }
 
     /**
@@ -45,8 +47,10 @@ public class User{
         this.password = password;
         this.email = email;
         this.USCID = USCID;
+        this.DOB = DOB;
         this.Roles = Roles;
         this.favoriteQuestion = new ArrayList<>();
+
         
     }
 
@@ -65,6 +69,7 @@ public class User{
         this.username = username;
         this.password = password;
         this.email = email;
+        this.DOB = DOB;
         this.Roles = Roles;
         this.favoriteQuestion = new ArrayList<>();
         
@@ -111,6 +116,18 @@ public class User{
 
     public String getPassword() {
         return password;
+    }
+
+    public String getUSCID() {
+        return USCID;
+    }
+
+    public UUID getGenUUID() {
+        return id;
+    }
+
+    public LocalDate getDOB() {
+        return DOB;
     }
 
     // Favorite Question Methods
