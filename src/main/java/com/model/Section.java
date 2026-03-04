@@ -13,12 +13,12 @@ public class Section {
     }
 
     public String getDescription() {
-        return description;
+        return sectionName;
     }
 
     public void displaySection() {
-        System.err.println("Section: " + title);
-        System.err.println(description);
+        System.err.println("Section: " + sectionName + " by " + username);
+        System.err.println(content);
     }
     
     /**
