@@ -89,8 +89,8 @@ public class Solution {
         }
     }
 
-    public String addComment() {
-        commentList.add(new Comment());
+    public String addComment(Comment comment) {
+        commentList.add(comment);
         return "Comment added";
     }
 
