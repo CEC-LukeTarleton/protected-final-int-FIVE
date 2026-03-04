@@ -102,7 +102,8 @@ public class Solution {
         return comment.approveComment();
     }
 
-    private void upvoteComment() {
+    private void upvoteComment(Comment comment) {
+        comment.upvote();
     }
 
     public int getUpvotes() {
