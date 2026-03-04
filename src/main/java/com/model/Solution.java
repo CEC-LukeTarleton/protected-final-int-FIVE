@@ -80,7 +80,7 @@ public class Solution {
     }
 
     public double displayCommentCount() {
-        return 0;
+        return commentList.size();
     }
 
     public void displayComment() {
