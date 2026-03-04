@@ -110,7 +110,8 @@ public class Solution {
         return comment.getUpvotes();
     }
 
-    private void downvoteComment() {
+    private void downvoteComment(Comment comment) {
+        comment.downvote();
     }
 
     public int getDownvotes() {
