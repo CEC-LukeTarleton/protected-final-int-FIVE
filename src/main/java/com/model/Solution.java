@@ -43,7 +43,7 @@ public class Solution {
     }
 
     public String getUsername() {
-        return this.username;
+        return username;
     }
 
     public int getRating() {
