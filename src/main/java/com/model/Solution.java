@@ -51,7 +51,7 @@ public class Solution {
     }
 
     public Language getLanguage() {
-        return this.language;
+        return language;
     }
 
     public Difficulty getDifficulty() {
