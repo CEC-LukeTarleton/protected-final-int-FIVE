@@ -62,8 +62,9 @@ public class Solution {
         return image;
     }
 
-    public boolean approveSolution(Solution sol) {
-        return false;
+    public boolean approveSolution() {
+        approveSolution = true;
+        return approveSolution;
     }
 
     public ArrayList<Section> getSections() {
