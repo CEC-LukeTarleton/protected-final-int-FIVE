@@ -62,6 +62,11 @@ public class Question {
         this.validCompany = validCompany;
         this.course = course;
 
+        // Initalized creation of array list
+        this.solutions = new ArrayList<>();
+        this.sections = new ArrayList<>();
+        this.comments = new ArrayList<>();
+
     }
 
     // Getters
