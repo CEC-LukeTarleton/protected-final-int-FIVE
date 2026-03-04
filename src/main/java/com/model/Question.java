@@ -66,7 +66,6 @@ public class Question {
         this.solutions = new ArrayList<>();
         this.sections = new ArrayList<>();
         this.comments = new ArrayList<>();
-
     }
 
     // Getters
@@ -112,7 +111,7 @@ public class Question {
         return comments.size();
     }
 
-    public void displayComments() {
+    public void displayComment() {
         for (Comment comment : comments) {
             System.out.println(comment);
         }

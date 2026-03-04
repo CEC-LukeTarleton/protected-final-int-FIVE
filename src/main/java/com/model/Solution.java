@@ -34,6 +34,8 @@ public class Solution {
         this.language = language;
         this.difficulty = difficulty;
         this.image = image;
+        this.commentList = new ArrayList<>();
+        this.section = new ArrayList<>();
     }
 
     public String getContent() {
