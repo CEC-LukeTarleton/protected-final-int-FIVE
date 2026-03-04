@@ -55,7 +55,7 @@ public class Solution {
     }
 
     public Difficulty getDifficulty() {
-        return this.difficulty;
+        return difficulty;
     }
 
     public String getImage() {
