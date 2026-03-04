@@ -10,19 +10,47 @@ public class Editor extends User {
 
     // Constructor
     public Editor(String username, String email) {
-        super(username, email);
+        super(username, "", email, "", null, Roles.EDITOR);
     }
 
-    public void addQuestion(String title, String description, Category category,
-                            Language language, String questionName, GoalTime goalTime,
-                            Difficulty difficulty, String source, boolean validCompany,
-                            String course) {
-    
+    public void addQuestion(String title, 
+                         String description,
+                         Category category,
+                         Language language,
+                         String questionName,
+                         GoalTime goalTime,
+                         Difficulty difficulty,
+                         String source,
+                         boolean validCompany,
+                         String course) {
+
+        Question newQuestion = new Question(title, description, category, language, questionName, goalTime, difficulty, source, validCompany, course);
+        //Add the question to the QuestionList
+        QuestionList.getInstance().addQuestion();
     }
 
+    /**
+     * Allows an Editor to modify an existing question.
+     * @param question
+     */
     public void editQuestion(Question question) {
+        if (question == null) {
+            return; // No question to edit
+        }
+
+        // Placeholder for when the setters is implemented in the Question class
+        //question.setTitle("New Title");
+        //question.setDescription("New Description");
+        //question.setCategory(Category.Classes);
+        //question.setLanguage(Language.JAVA);
+        //question.setDifficulty(Difficulty.CHALLENGING);
     }
     
     public void removeQuestion(Question question) {
+        if (question == null) {
+            return; // No question to remove
+        }
+        // Remove the question from the QuestionList
+        QuestionList.getInstance().removeQuestion();
     }
 }
