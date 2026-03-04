@@ -47,7 +47,7 @@ public class Solution {
     }
 
     public int getRating() {
-        return 0;
+        return rating;
     }
 
     public Language getLanguage() {
