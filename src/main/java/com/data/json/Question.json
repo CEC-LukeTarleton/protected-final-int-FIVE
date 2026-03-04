@@ -14,15 +14,15 @@
         "code": "String reverse: ...",
         "comment": [{
             "username": "PriestOfBread",
-            "comment": "lol this is so bad, you should just do: ..."
+            "content": "lol this is so bad, you should just do: ..."
         },
         {
             "username": "KingOfBread",
-            "comment": "This is a very inefficient way to reverse a string in Java. You should use: ..."
+            "content": "This is a very inefficient way to reverse a string in Java. You should use: ..."
         },
         {
             "username": "PatriarchOfBread",
-            "comment": "u r smaert lol"
+            "content": "u r smaert lol"
         }]
     }],
 
@@ -40,11 +40,11 @@
     "Comments": [{
         "username": "breadPriest",
         "rating": "5.0",
-        "comment": []
+        "content": []
     },
     {
         "username": "PriestOfBread",
         "rating": "4.5",
-        "comment": []
+        "content": []
     }]
 }]

@@ -4,7 +4,7 @@ import java.util.ArrayList;
 
 public class Solution {
 
-    // Private attributes
+    // Private attributes for the solution class
     private boolean approveSolution;
     private String username;
     private String image;

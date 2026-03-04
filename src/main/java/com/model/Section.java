@@ -1,7 +1,5 @@
 package com.model;
 
-import java.util.ArrayList;
-
 public class Section {
     // Attributes
     private String title;
@@ -15,10 +13,6 @@ public class Section {
 
     public String getDescription() {
         return description;
-    }
-
-    public ArrayList<Section> getSection() {
-        return null;
     }
 
     public void displaySection() {
