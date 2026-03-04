@@ -114,8 +114,8 @@ public class Solution {
         comment.downvote();
     }
 
-    public int getDownvotes() {
-        return 0;
+    public int getDownvotes(Comment comment) {
+        return comment.getDownvotes();
     }
 
     public Section findSection(String title) {
