@@ -130,6 +130,10 @@ public class User{
         return DOB;
     }
 
+    public Roles getRole() {
+        return Roles;
+    }
+
     // Favorite Question Methods
     public void addFavoriteQuestion(Question question) {
         if(!favoriteQuestion.contains(question)) {
@@ -145,10 +149,13 @@ public class User{
         return new ArrayList<>(favoriteQuestion);
     }
 
+    public ArrayList<Question> getFavoriteQuestions() {
+        return favoriteQuestion;
+    }
+
     /**
      * Returns the question that appears immediately before the given question
      * in the user's viewing history.
-     * 
      * @param question
      * @return
      */

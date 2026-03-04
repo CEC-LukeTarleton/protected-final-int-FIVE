@@ -2,14 +2,8 @@ package com.model;
 
 import org.json.simple.JSONArray;
 import org.json.simple.JSONObject;
-import org.json.simple.parser.JSONParser;
-import org.json.simple.parser.ParseException;
 
 import java.io.FileWriter;
-import java.io.IOException;
-import java.time.LocalDate;
-import java.util.ArrayList;
-import java.util.UUID;
 
 /**
  * This class is responsible for writing data to files. It will handle saving user and question data to their respective files.
@@ -30,8 +24,9 @@ public class DataWriter extends DataConstants {
             userJSON.put(USER_PASSWORD, user.getPassword());
             userJSON.put(USER_EMAIL, user.getEmail());
             userJSON.put(USER_USCID, user.getUSCID());
+            userJSON.put(USER_DOB, user.getDOB().toString());
             userJSON.put(USER_ROLE, user.getRole().toString());
-            userJSON.put(USER_ID, user.getUserID().toString());
+            userJSON.put(USER_ID, user.getGenUUID().toString());
             userJSON.put(USER_FAV_QUESTION, user.getFavoriteQuestions().toString());
             
             usersJSON.add(userJSON);
@@ -52,7 +47,7 @@ public class DataWriter extends DataConstants {
     public void saveQuestions() {
         JSONArray questionsJSON = new JSONArray();
 
-        for (Question question: QuestionList.getInstance().getQuestion()) {
+        for (Question question: QuestionList.getInstance().getAllQuestions()) {
             JSONObject questionJSON = new JSONObject();
             questionJSON.put(QUESTION_COMMENTS, question.getComments());
             //questionJSON.put(QUESTION_FILE_NAME_STRING, question.getFileName());
