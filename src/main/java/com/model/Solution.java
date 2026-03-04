@@ -76,7 +76,16 @@ public class Solution {
     }
 
     public void getAllSolutions() {
+        System.out.println("Solution:");
+        System.out.println("Username: " + username);
+        System.out.println("Language: " + language);
+        System.out.println("Difficulty: " + difficulty);
+        System.out.println("Content: " + content);
+        System.out.println("Approved: " + approveSolution);
+        System.out.println("Rating: " + rating);
+        System.out.println("Total Comments: " + commentList.size());
 
+        displayComment();
     }
 
     public double displayCommentCount() {
@@ -117,7 +126,7 @@ public class Solution {
     public int getDownvotes(Comment comment) {
         return comment.getDownvotes();
     }
-    
+
 }
 
 
