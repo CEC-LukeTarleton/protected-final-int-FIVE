@@ -56,7 +56,7 @@ public class User{
     }
 
     public boolean loginAccountByEmail(String email, String password) {
-        return false;
+        return this.email.equals(email) && this.password.equals(password);
     }
 
     public boolean loginAccountByUSCID(String USCID, String password) {
