@@ -40,7 +40,8 @@ public class Question {
      * @param validCompany  whether the question is verified as a real company question
      * @param course        the course associated with the question, if applicable
      */
-    public Question(String title,
+    public Question(String username,
+                    String title,
                     String description,
                     Category category,
                     Language language,
