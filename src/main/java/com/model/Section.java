@@ -9,7 +9,7 @@ public class Section {
 
     // Methods
     public String getTitle() {
-        return title;
+        return sectionName;
     }
 
     public String getDescription() {
