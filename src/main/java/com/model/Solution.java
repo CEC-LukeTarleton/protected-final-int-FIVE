@@ -39,7 +39,7 @@ public class Solution {
     }
 
     public String getContent() {
-        return this.content;
+        return content;
     }
 
     public String getUsername() {
