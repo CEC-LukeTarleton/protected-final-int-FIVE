@@ -128,6 +128,11 @@ public class QuestionList {
     }
 
     public Question findQuestion(Difficulty difficulty) {
+        for (Question question : QuestionList.getInstance().getAllQuestions()) {
+            if (question.getDifficulty().equals(difficulty)) {
+                return question;
+            }
+        }
         return null;
     }
 
