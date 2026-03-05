@@ -58,11 +58,12 @@ public class DataLoader extends DataConstants {
      *
      * @return questions from JSON file.
      */
-    public ArrayList<QuestionList> getQuestions() {
-        ArrayList<QuestionList> questions = new ArrayList<>(); //arrayList of questions from JSON file.
+    public ArrayList<Question> getQuestions() {
+        ArrayList<Question> questions = new ArrayList<>(); //arrayList of questions from JSON file.
 
         try {
 
+            //instantciate QuestionList 
             FileReader reader = new FileReader(QUESTION_FILE_NAME_STRING);
             JSONArray questionsJSON = (JSONArray) new JSONParser().parse(reader);
 
@@ -119,7 +120,7 @@ public class DataLoader extends DataConstants {
                         for (int k = 0; k < solutionsJSON.size(); k++) {
                             JSONObject solutionJSON = (JSONObject) solutionsJSON.get(k);
                             String solutionUsername = (String) solutionJSON.get(QUESTION_SOLUTION_USERNAME);
-                            String code = (String) solutionJSON.get(QUESTION_SOLUTION_CODE);
+                            String code = (String) solutionJSON.get(QUESTION_SOLUTION_CODE); 
                             Solution solution = new Solution(solutionUsername, code); //our solution json doesn't match up with our solution constructor, this is a placeholder.
 
                             //comments for each solution
@@ -148,6 +149,8 @@ public class DataLoader extends DataConstants {
 
             }
             return questions;
+        }catch (Exception e){
+            e.printStackTrace();
         }
     }
 
