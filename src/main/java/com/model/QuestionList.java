@@ -33,13 +33,9 @@ public class QuestionList {
         }
         return questionList;
     }
-
-    public Question getQuestion() {
-        return null;
-    }
-
+    
     public ArrayList<Question> getQuestionList() {
-        return null;
+        return this.questionList;
     }
 
     /**
