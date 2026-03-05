@@ -1,5 +1,5 @@
 package com.model;
 
 public enum Language {
-    JAVA, CPLUSPLUS, HTML, PYTHON
+    JAVA, CPLUSPLUS, HTML, PYTHON;
 }
