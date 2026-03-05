@@ -59,9 +59,10 @@ public class DataLoader extends DataConstants {
      * @return questions from JSON file.
      */
     public QuestionList getQuestions() {
-        QuestionList questions = QuestionList.getInstance(); //QuestionList of questions from JSON file.
+        QuestionList questions = QuestionList.getInstance(); //QuestionList of questions from JSON file. 
 
         try {
+
             FileReader reader = new FileReader(QUESTION_FILE_NAME_STRING);
             JSONArray questionsJSON = (JSONArray) new JSONParser().parse(reader);
 
@@ -152,10 +153,11 @@ public class DataLoader extends DataConstants {
 
             }
             return questions;
-        }
-        catch (Exception e) {
+        }catch (Exception e){
             e.printStackTrace();
         }
+       
+        return questions;
     }
 
     public static void main(String[] args) {
