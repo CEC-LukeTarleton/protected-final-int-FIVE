@@ -146,6 +146,11 @@ public class QuestionList {
     }
 
     public Question findQuestionByCourse(String course) {
+        for (Question question : QuestionList.getInstance().getAllQuestions()) {
+            if (question.getCourse().equals(course)) {
+                return question;
+            }
+        }
         return null;
     }
 
