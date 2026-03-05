@@ -110,6 +110,11 @@ public class QuestionList {
     }
 
     public Question findQuestion(Language language) {
+        for (Question question : QuestionList.getInstance().getAllQuestions()) {
+            if (question.getLanguage().equals(language)) {
+                return question;
+            }
+        }
         return null;
     }
 
