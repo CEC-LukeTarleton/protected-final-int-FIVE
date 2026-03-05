@@ -13,6 +13,10 @@ public class QuestionList {
         this.questionList = new ArrayList<>();
     }
 
+    public ArrayList<Question> getQuestion() {
+        return this.questionList;
+    }
+
     public static QuestionList getInstance() {
         if (instance == null) {
             DataLoader.getQuestions();
