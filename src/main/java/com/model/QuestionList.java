@@ -137,6 +137,11 @@ public class QuestionList {
     }
 
     public Question findQuestionBySource(String source) {
+        for (Question question : QuestionList.getInstance().getAllQuestions()) {
+            if (question.getSource().equals(source)) {
+                return question;
+            }
+        }
         return null;
     }
 
