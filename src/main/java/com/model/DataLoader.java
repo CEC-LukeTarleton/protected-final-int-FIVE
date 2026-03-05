@@ -2,6 +2,7 @@ package com.model;
 
 import java.io.FileReader;
 import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.UUID;
 
@@ -15,10 +16,10 @@ public class DataLoader extends DataConstants {
     /**
      * Gets the users from JSON file
      *
-     * @return
+     * @return users from JSON file.
      */
     public ArrayList<User> getUsers() {
-        ArrayList<User> users = new ArrayList<User>();
+        ArrayList<User> users = new ArrayList<>();
 
         try {
 
@@ -31,14 +32,16 @@ public class DataLoader extends DataConstants {
                 String password = (String) personJSON.get(USER_PASSWORD);
                 String email = (String) personJSON.get(USER_EMAIL);
                 String USCID = (String) personJSON.get(USER_USCID);
-                Roles role = (Roles) personJSON.get(USER_ROLE);
+
+                String roleString = (String) personJSON.get(USER_ROLE); //get role as string, then convert string to enum
+                Roles role = Roles.valueOf(roleString); //convert string to enum for role
+
                 UUID id = UUID.fromString(((String) personJSON.get(USER_ID)));
 
-                String dobString = (String) personJSON.get(USER_DOB); //this doesnt actually exist in the JSON yet, but when it does we can do this
-                LocalDate dob = LocalDate.parse(dobString); //searched this online on how to parse.
+                String dobString = (String) personJSON.get(USER_DOB); //parse dob
+                DateTimeFormatter formatter = DateTimeFormatter.ofPattern("M/d/yyyy"); //FORMAT the DOB string to match the pattern desired mm/dd/yyyy.
+                LocalDate dob = LocalDate.parse(dobString, formatter); //convert string to LocalDate for dob
 
-                //LocalDate DOB? how do i read this in? also this isn't in the json file, but how do we add it--
-                //->since LocalDate DOB is its own class? 
                 User user = new User(username, password, email, USCID, dob, role);
                 users.add(user);
             }
@@ -53,13 +56,12 @@ public class DataLoader extends DataConstants {
     /**
      * Gets questions from JSON File
      *
-     * @return
+     * @return questions from JSON file.
      */
-    public ArrayList<QuestionList> getQuestions() {
-        ArrayList<QuestionList> questions = new ArrayList<QuestionList>();
+    public QuestionList getQuestions() {
+        QuestionList questions = QuestionList.getInstance(); //QuestionList of questions from JSON file.
 
         try {
-
             FileReader reader = new FileReader(QUESTION_FILE_NAME_STRING);
             JSONArray questionsJSON = (JSONArray) new JSONParser().parse(reader);
 
@@ -68,14 +70,26 @@ public class DataLoader extends DataConstants {
                 String username = (String) questionJSON.get(QUESTION_USERNAME);
                 String title = (String) questionJSON.get(QUESTION_TITLE);
                 String description = (String) questionJSON.get(QUESTION_DESCRIPTION);
-                String language = (String) questionJSON.get(QUESTION_LANGUAGE);
-                String goalTime = (String) questionJSON.get(QUESTION_GOAL_TIME);
-                String difficulty = (String) questionJSON.get(QUESTION_DIFFICULTY);
-                String category = (String) questionJSON.get(QUESTION_CATEGORY);
-                String source = (String) questionJSON.get(QUESTION_SOURCE);
 
-                //question list isn't done so i cant test if this works
-                QuestionList question = new QuestionList(username, title, description, language, goalTime, difficulty, category, source);
+                String languageString = (String) questionJSON.get(QUESTION_LANGUAGE); //type cast as String, then:
+                Language language = Language.valueOf(languageString); //convert string to enum for language
+
+                String goalTimeString = (String) questionJSON.get(QUESTION_GOAL_TIME);
+                GoalTime goalTime = GoalTime.valueOf(goalTimeString); //convert string to GoalTime for goal time
+
+                String difficultyString = (String) questionJSON.get(QUESTION_DIFFICULTY);
+                Difficulty difficulty = Difficulty.valueOf(difficultyString); //same process here.
+
+                String categoryString = (String) questionJSON.get(QUESTION_CATEGORY);
+                Category category = Category.valueOf(categoryString); //same process here.
+
+                String source = (String) questionJSON.get(QUESTION_SOURCE); //this is just a string already
+
+                Question question = new Question(username, title, description,
+                        category, language, title, goalTime,
+                        difficulty, source, true, null, UUID.randomUUID()); //placeholder for course, since we don't have that in our json file yet.
+                //placeholder for course, since we don't have that in our json file yet.
+                //also have title as questionName because i was confused on what the differences would be.
 
                 //get comments for each question.
                 JSONArray questionCommentsJSON = (JSONArray) questionJSON.get(QUESTION_COMMENTS);
@@ -88,53 +102,74 @@ public class DataLoader extends DataConstants {
                         String commentRating = (String) commentJSON.get(QUESTION_COMMENTS_RATING);
                         String commentComment = (String) commentJSON.get(QUESTION_COMMENTS_COMMENT);
 
-                        double commentRate = Double.parseDouble(commentRating); //convert string to int for rating
+                        double commentRate = Double.parseDouble(commentRating); //convert string to double for rating
 
                         Comment comment = new Comment(commentUsername, commentComment, commentRate);
-                        question.addComment(comment); //this is also not defined yet, i cant test if this works.
+                        question.addComment(comment);
                     }
                 }
+                questions.addQuestion(question); //todo; questionList isn't set up properly currently
+
+                //solutions for each question
+                JSONArray solutionsJSON = (JSONArray) questionJSON.get(QUESTION_SOLUTIONS);
+                if (solutionsJSON != null) {
+                    try {
+
+                        for (int k = 0; k < solutionsJSON.size(); k++) {
+                            JSONObject solutionJSON = (JSONObject) solutionsJSON.get(k);
+                            String solutionUsername = (String) solutionJSON.get(QUESTION_SOLUTION_USERNAME);
+                            String code = (String) solutionJSON.get(QUESTION_SOLUTION_CODE);
+                            String languageSol = (String) solutionJSON.get(QUESTION_SOLUTION_LANGUAGE);
+                            String diffString = (String) solutionJSON.get(QUESTION_SOLUTION_DIFFICULTY);
+                            String imStringSol = (String) solutionJSON.get(QUESTION_SOLUTION_IMAGE);
+
+
+                            Solution solution = new Solution(solutionUsername, code, languageSol, diffString, imStringSol); //our solution json doesn't match up with our solution constructor, this is a placeholder.
+
+                            //comments for each solution
+                            JSONArray solCommentsJSON = (JSONArray) solutionJSON.get("comment");
+                            if (solCommentsJSON != null) {
+
+                                for (int m = 0; m < solCommentsJSON.size(); m++) {
+                                    JSONObject comJSON = (JSONObject) solCommentsJSON.get(m);
+                                    String commentUser = (String) comJSON.get("username");
+                                    String commentText = (String) comJSON.get("comment");
+                                    //maybe comment should just be the same comment in questions?
+                                    //if it isn't, then this would just be username and comment text? 
+                                    solution.addComment(new Comment(commentUser, commentText)); //same thing here; comment json doesnt match up with solution add comment.
+                                }
+                            }
+
+                            question.addSolution(sol);
+                        }
+
+                    } catch (Exception e) {
+                        e.printStackTrace();
+                    }
+
+                }
+                questions.addQuestion(question);
 
             }
-
-        } catch (Exception e) {
+            return questions;
+        }
+        catch (Exception e) {
             e.printStackTrace();
         }
+    }
 
-        //solutions for each question
-        JSONArray solutionsJSON = (JSONArray) questionJSON.get(QUESTION_SOLUTIONS);
-        if (solutionsJSON != null) {
-            try {
-
-                for (int k = 0; k < solutionsJSON.size(); k++) {
-                    JSONObject solutionJSON = (JSONObject) solutionsJSON.get(k);
-                    String solutionUsername = (String) solutionJSON.get(QUESTION_SOLUTION_USERNAME);
-                    String code = (String) solutionJSON.get(QUESTION_SOLUTION_CODE);
-                    Solution solution = new Solution(solutionUsername, code); //our solution json doesn't match up with our solution constructor, this is a placeholder.
-
-                    //comments for each solution
-                    JSONArray solCommentsJSON = (JSONArray) solutionJSON.get("comment");
-                    if (solCommentsJSON != null) {
-
-                        for (int m = 0; m < solCommentsJSON.size(); m++) {
-                            JSONObject comJSON = (JSONObject) solCommentsJSON.get(m);
-                            String commentUser = (String) comJSON.get("username");
-                            String commentText = (String) comJSON.get("comment");
-                            //maybe comment should just be the same comment in questions?
-                            //if it isn't, then this would just be username and comment text? 
-                            solution.addComment(new Comment(commentUser, commentText)); //same thing here; comment json doesnt match up with solution add comment.
-                        }
-                    }
-
-                    question.addSolution(sol);
-                }
-
-            } catch (Exception e) {
-                e.printStackTrace();
-            }
-
+    public static void main(String[] args) {
+        DataLoader loader = new DataLoader();
+        ArrayList<User> users = loader.getUsers(); //users from json file
+        for (User user : users) { //for each user in users, print out their info to test if it works
+            System.out.println("Username: " + user.getUsername());
+            System.out.println("Email: " + user.getEmail());
+            System.out.println("Password: " + user.getPassword());
+            System.out.println("USCID: " + user.getUSCID());
+            System.out.println("DOB: " + user.getDOB());
+            System.out.println("----------------------");
         }
-        return questions;
 
     }
+
 }

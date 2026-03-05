@@ -4,7 +4,7 @@ import java.util.ArrayList;
 
 public class Solution {
 
-    // Private attributes 
+    // Private attributes for the solution class
     private boolean approveSolution;
     private String username;
     private String image;
@@ -26,7 +26,7 @@ public class Solution {
      */
     public Solution(String content,
                     String username,
-                    String language,
+                    Language language,
                     Difficulty difficulty,
                     String image) {
         this.content = content;
@@ -34,94 +34,98 @@ public class Solution {
         this.language = language;
         this.difficulty = difficulty;
         this.image = image;
+        this.commentList = new ArrayList<>();
+        this.section = new ArrayList<>();
     }
 
     public String getContent() {
-        return this.content;
+        return content;
     }
 
     public String getUsername() {
-        return this.username;
+        return username;
     }
 
     public int getRating() {
-        return 0;
+        return rating;
     }
 
     public Language getLanguage() {
-        return this.language;
+        return language;
     }
 
     public Difficulty getDifficulty() {
-        return null;
+        return difficulty;
     }
 
     public String getImage() {
-        return null;
+        return image;
     }
 
-    public boolean approveSolution(Solution sol) {
-        return false;
+    public boolean approveSolution() {
+        approveSolution = true;
+        return approveSolution;
     }
 
     public ArrayList<Section> getSections() {
-        return null;
+        return section;
     }
 
     public ArrayList<Comment> getComments() {
-        return null;
+        return commentList;
     }
 
     public void getAllSolutions() {
+        System.out.println("Solution:");
+        System.out.println("Username: " + username);
+        System.out.println("Language: " + language);
+        System.out.println("Difficulty: " + difficulty);
+        System.out.println("Content: " + content);
+        System.out.println("Approved: " + approveSolution);
+        System.out.println("Rating: " + rating);
+        System.out.println("Total Comments: " + commentList.size());
+
+        displayComment();
     }
 
     public double displayCommentCount() {
-        return 0;
+        return commentList.size();
     }
 
     public void displayComment() {
+        for (Comment comment : commentList) {
+            System.out.println(comment);
+        }
     }
 
-    public String addComment() {
-        return null;
+    public String addComment(Comment comment) {
+        commentList.add(comment);
+        return "Comment added";
     }
 
     public double getCommentCount() {
-        return 0;
+        return commentList.size();
     }
 
-    public String getComment() {
-        return null;
+    public boolean approveComment(Comment comment) {
+        return comment.approveComment();
     }
 
-    public boolean approveComment() {
-        return false;
+    private void upvoteComment(Comment comment) {
+        comment.upvote();
     }
 
-    private void upvoteComment() {
+    public int getUpvotes(Comment comment) {
+        return comment.getUpvotes();
     }
 
-    public int getUpvotes() {
-        return 0;
+    private void downvoteComment(Comment comment) {
+        comment.downvote();
     }
 
-    private void downvoteComment() {
+    public int getDownvotes(Comment comment) {
+        return comment.getDownvotes();
     }
-
-    public int getDownvotes() {
-        return 0;
-    }
-
-    public Section findSection(String title) {
-        return null;
-    }
-
-    public void sortSection() {
-    }
-
-    public void displaySection() {
-    }
-
 
 }
 

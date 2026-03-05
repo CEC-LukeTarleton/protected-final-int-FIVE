@@ -11,6 +11,7 @@ public class DataConstants {
     protected static final String USER_USCID = "USCID";
     protected static final String USER_ROLE = "role";
     protected static final String USER_ID = "id";
+    protected static final String USER_DOB = "dob";
 
     //question.json
     protected static final String QUESTION_FILE_NAME_STRING = "src/main/java/com/data/json/question.json";
@@ -29,7 +30,10 @@ public class DataConstants {
 
     protected static final String QUESTION_SOLUTION_USERNAME = "username";
     protected static final String QUESTION_SOLUTION_CODE = "code";
+    protected static final String QUESTION_SOLUTION_LANGUAGE = "language";
+    protected static final String QUESTION_SOLUTION_DIFFICULTY = "difficulty";
     protected static final String QUESTION_SOLUTION_COMMENT = "comment";
+    protected static final String QUESTION_SOLUTION_IMAGE = "image";
 
     //question sections json
     protected static final String QUESTION_SECTIONS = "sections";
