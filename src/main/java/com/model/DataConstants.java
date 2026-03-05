@@ -34,6 +34,7 @@ public class DataConstants {
     protected static final String QUESTION_SOLUTION_DIFFICULTY = "difficulty";
     protected static final String QUESTION_SOLUTION_COMMENT = "comment";
     protected static final String QUESTION_SOLUTION_IMAGE = "image";
+    protected static final String QUESTION_SOLUTION_RATING ="rating";
 
     //question sections json
     protected static final String QUESTION_SECTIONS = "sections";

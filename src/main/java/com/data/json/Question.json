@@ -12,6 +12,14 @@
     "solutions": [{
         "username": "breadPriest",
         "code": "String reverse: ...",
+        "rating": "4.0",
+        "language": "JAVA",
+        "difficulty": "EASY",
+        "image": "https://example.com/image1.jpg",
+        
+
+
+
         "comment": [{
             "username": "PriestOfBread",
             "content": "lol this is so bad, you should just do: ..."
