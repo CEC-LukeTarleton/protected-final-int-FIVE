@@ -58,10 +58,11 @@ public class DataLoader extends DataConstants {
      *
      * @return questions from JSON file.
      */
-    public QuestionList getQuestions() {
-        QuestionList questions = QuestionList.getInstance(); //QuestionList of questions from JSON file. 
+    public static ArrayList<Question> getQuestions() {
 
+        ArrayList<Question> questions = new ArrayList<>();
         try {
+
 
             FileReader reader = new FileReader(QUESTION_FILE_NAME_STRING);
             JSONArray questionsJSON = (JSONArray) new JSONParser().parse(reader);
@@ -109,7 +110,7 @@ public class DataLoader extends DataConstants {
                         question.addComment(comment);
                     }
                 }
-                questions.addQuestion(question); //todo; questionList isn't set up properly currently
+                questions.add(question); //todo; questionList isn't set up properly currently
 
                 //solutions for each question
                 JSONArray solutionsJSON = (JSONArray) questionJSON.get(QUESTION_SOLUTIONS);
@@ -148,7 +149,7 @@ public class DataLoader extends DataConstants {
                                 }
                             }
 
-                            question.addSolution(solution);
+                            //question.addSolution(solution);
                         }
 
                     } catch (Exception e) {
@@ -156,7 +157,7 @@ public class DataLoader extends DataConstants {
                     }
 
                 }
-                questions.addQuestion(question);
+                questions.add(question);
 
             }
             return questions;
@@ -179,8 +180,16 @@ public class DataLoader extends DataConstants {
             System.out.println("----------------------");
         }
 
-        for (QuestionList q : QuestionList.getInstance().getAllQuestions()) { //for each question in questions, print out their info to test if it works
-            q.displayQuestion();
+        
+        for (Question ques : question.getAllQuestions()) { //for each question in questions, print out their info to test if it works
+            System.out.println("Username: " + ques.getUsername());
+            System.out.println("Title: " + ques.getTitle());
+            System.out.println("Description: " + ques.getDescription());
+            System.out.println("Language: " + ques.getLanguage());
+            System.out.println("Goal Time: " + ques.getGoalTime());
+            System.out.println("Difficulty: " + ques.getDifficulty());
+            System.out.println("Category: " + ques.getCategory());
+            System.out.println("Source: " + ques.getSource());
             System.out.println("----------------------");
         }
 
