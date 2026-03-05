@@ -3,7 +3,6 @@ module com.techhelp {
     requires javafx.fxml;
     requires json.simple;
 
-    opens com.model to javafx.fxml;
-
-    exports com.model;
+    opens com.techhelp to javafx.fxml;
+    exports com.techhelp;
 }
