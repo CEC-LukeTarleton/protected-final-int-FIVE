@@ -13,7 +13,7 @@ public class QuestionList {
         this.questionList = new ArrayList<>();
     }
 
-    public ArrayList<Question> getQuestion() {
+    public ArrayList<Question> getQuestions() {
         return this.questionList;
     }
 
@@ -80,6 +80,11 @@ public class QuestionList {
     }
 
     public Question findQuestion() {
+        for (Question question : QuestionList.getInstance().getAllQuestions()) {
+            if (question.getTitle().equals("")) { //placeholder to find what equals to needs to be
+                return question;
+            }
+        }
         return null;
     }
 
