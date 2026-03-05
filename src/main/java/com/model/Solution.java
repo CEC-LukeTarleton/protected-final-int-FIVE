@@ -9,7 +9,7 @@ public class Solution {
     private String username;
     private String image;
     private String content;
-    private int rating;
+    private double rating;
     private Language language;
     private Difficulty difficulty;
     private ArrayList<Comment> commentList;
@@ -28,12 +28,14 @@ public class Solution {
                     String username,
                     Language language,
                     Difficulty difficulty,
-                    String image) {
+                    String image,
+                    double rating) {
         this.content = content;
         this.username = username;
         this.language = language;
         this.difficulty = difficulty;
         this.image = image;
+        this.rating = rating;
         this.commentList = new ArrayList<>();
         this.section = new ArrayList<>();
     }
@@ -46,7 +48,7 @@ public class Solution {
         return username;
     }
 
-    public int getRating() {
+    public double getRating() {
         return rating;
     }
 
