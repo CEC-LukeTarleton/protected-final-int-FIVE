@@ -23,21 +23,20 @@ public class QuestionList {
             System.out.println(question);
         }
     }
-
-    public QuestionList getAllQuestions() {
-        QuestionList questionList = new QuestionList();
-        for (Question question : QuestionList.getInstance().getQuestion()) {
-            questionList.addQuestion();
+    
+    public ArrayList<Question> getAllQuestions() {
+        ArrayList<Question> questionList = new ArrayList<>();
+        for (int i = 0; i < questionList.size(); i++) {
+            questionList.add(questionList.get(i));
         }
         return questionList;
     }
-
 
     public Question getQuestion() {
         return null;
     }
 
-    protected ArrayList<Question> addQuestion() {
+    public ArrayList<Question> getQuestionList() {
         return null;
     }
 
@@ -49,7 +48,7 @@ public class QuestionList {
         for (Question ques : QuestionList.getInstance().getAllQuestions()) {
             if (ques.getID().equals(question.getID())) {
                 System.out.println("Question with the same ID already exists: " + question.getID());
-                return;
+                return 
             }
         }
         // If no duplicate ID is found, add the question to the list

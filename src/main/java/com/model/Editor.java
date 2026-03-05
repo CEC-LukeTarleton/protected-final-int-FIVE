@@ -1,6 +1,6 @@
 package com.model;
 
-import java.util.ArrayList;
+import java.util.UUID;
 
 public class Editor extends User {
     // Attributes
@@ -13,7 +13,9 @@ public class Editor extends User {
         super(username, "", email, "", null, Roles.EDITOR);
     }
 
-    public void addQuestion(String title,
+    public void addQuestion(
+                        String username,
+                        String title,
                         String description,
                         Category category,
                         Language language,
@@ -22,11 +24,12 @@ public class Editor extends User {
                         Difficulty difficulty,
                         String source,
                         boolean validCompany,
-                        Course course) {
+                        Course course,
+                        UUID id) {
 
-        Question newQuestion = new Question(title, description, category, language, questionName, goalTime, difficulty, source, validCompany, course);
+        Question newQuestion = new Question(username, title, description, category, language, questionName, goalTime, difficulty, source, validCompany, course, id);
         //Add the question to the QuestionList
-        QuestionList.getInstance().addQuestion();
+        QuestionList.getInstance().addQuestion(newQuestion);
     }
 
     /**
