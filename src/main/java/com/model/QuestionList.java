@@ -79,7 +79,9 @@ public class QuestionList {
         return null;
     }
 
-    public Question findQuestion() {
+    /**
+     * Current Duplicate MEthod
+     * public Question findQuestion() {
         for (Question question : QuestionList.getInstance().getAllQuestions()) {
             if (question.getTitle().equals("")) { //placeholder to find what equals to needs to be
                 return question;
@@ -87,36 +89,68 @@ public class QuestionList {
         }
         return null;
     }
+        **/
 
     public Question findQuestion(String title) {
+        for (Question question : QuestionList.getInstance().getAllQuestions()) {
+            if(question.getTitle().equals(title)) {
+                return question;
+            }
+        }
         return null;
     }
 
     public Question findQuestion(Category category) {
+        for (Question question : QuestionList.getInstance().getAllQuestions()) {
+            if (question.getCategory().equals(category)) {
+                return question;
+            }
+        }
         return null;
     }
 
     public Question findQuestion(Language language) {
+        for (Question question : QuestionList.getInstance().getAllQuestions()) {
+            if (question.getLanguage().equals(language)) {
+                return question;
+            }
+        }
         return null;
     }
 
     public Question findQuestion(GoalTime goalTime) {
+        for (Question question : QuestionList.getInstance().getAllQuestions()) {
+            if (question.getGoalTime().equals(goalTime)) {
+                return question;
+            }
+        }
         return null;
     }
 
     public Question findQuestion(Difficulty difficulty) {
-        return null;
-    }
-
-    public Question findQuestion(String company) {
+        for (Question question : QuestionList.getInstance().getAllQuestions()) {
+            if (question.getDifficulty().equals(difficulty)) {
+                return question;
+            }
+        }
         return null;
     }
 
     public Question findQuestionBySource(String source) {
+        for (Question question : QuestionList.getInstance().getAllQuestions()) {
+            if (question.getSource().equals(source)) {
+                return question;
+            }
+        }
         return null;
     }
 
     public Question findQuestionByCourse(String course) {
+        for (Question question : QuestionList.getInstance().getAllQuestions()) {
+            if (question.getCourse().equals(course)) {
+                return question;
+            }
+        }
         return null;
     }
 
