@@ -101,7 +101,11 @@ public class QuestionList {
     }
 
     public Question findQuestion(Category category) {
-        
+        for (Question question : QuestionList.getInstance().getAllQuestions()) {
+            if (question.getCategory().equals(category)) {
+                return question;
+            }
+        }
         return null;
     }
 
