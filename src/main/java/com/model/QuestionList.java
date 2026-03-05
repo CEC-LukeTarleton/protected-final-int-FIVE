@@ -79,7 +79,9 @@ public class QuestionList {
         return null;
     }
 
-    public Question findQuestion() {
+    /**
+     * Current Duplicate MEthod
+     * public Question findQuestion() {
         for (Question question : QuestionList.getInstance().getAllQuestions()) {
             if (question.getTitle().equals("")) { //placeholder to find what equals to needs to be
                 return question;
@@ -87,12 +89,19 @@ public class QuestionList {
         }
         return null;
     }
+        **/
 
     public Question findQuestion(String title) {
+        for (Question question : QuestionList.getInstance().getAllQuestions()) {
+            if(question.getTitle().equals(title)) {
+                return question;
+            }
+        }
         return null;
     }
 
     public Question findQuestion(Category category) {
+        
         return null;
     }
 
