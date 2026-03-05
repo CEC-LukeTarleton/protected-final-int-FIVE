@@ -6,9 +6,11 @@ import javafx.scene.chart.PieChart;
 
 public class QuestionList {
     private static QuestionList instance;
+    private ArrayList<Question> questionList;
 
-    // Constructor 
+    // Constructor
     private QuestionList() {
+        this.questionList = new ArrayList<>();
     }
 
     public static QuestionList getInstance() {
@@ -48,7 +50,7 @@ public class QuestionList {
         for (Question ques : QuestionList.getInstance().getAllQuestions()) {
             if (ques.getID().equals(question.getID())) {
                 System.out.println("Question with the same ID already exists: " + question.getID());
-                return 
+                return;
             }
         }
         // If no duplicate ID is found, add the question to the list
