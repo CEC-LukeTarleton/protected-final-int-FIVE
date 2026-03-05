@@ -30,7 +30,10 @@ public class DataConstants {
 
     protected static final String QUESTION_SOLUTION_USERNAME = "username";
     protected static final String QUESTION_SOLUTION_CODE = "code";
+    protected static final String QUESTION_SOLUTION_LANGUAGE = "language";
+    protected static final String QUESTION_SOLUTION_DIFFICULTY = "difficulty";
     protected static final String QUESTION_SOLUTION_COMMENT = "comment";
+    protected static final String QUESTION_SOLUTION_IMAGE = "image";
 
     //question sections json
     protected static final String QUESTION_SECTIONS = "sections";

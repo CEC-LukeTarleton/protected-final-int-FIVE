@@ -1,9 +1,10 @@
 package com.model;
 
+import java.io.FileWriter;
+import java.util.ArrayList;
+
 import org.json.simple.JSONArray;
 import org.json.simple.JSONObject;
-
-import java.io.FileWriter;
 
 /**
  * This class is responsible for writing data to files. It will handle saving user and question data to their respective files.
@@ -15,7 +16,7 @@ public class DataWriter extends DataConstants {
      */
     public void saveUsers() {
         JSONArray usersJSON = new JSONArray();
-        UserList users = UserList.getInstance();
+        ArrayList<User> users = UserList.getInstance().getAllUsers();
 
         for (User user: users) {
             JSONObject userJSON = new JSONObject();
@@ -50,8 +51,6 @@ public class DataWriter extends DataConstants {
         for (Question question: QuestionList.getInstance().getAllQuestions()) {
             JSONObject questionJSON = new JSONObject();
             questionJSON.put(QUESTION_COMMENTS, question.getComments());
-            //questionJSON.put(QUESTION_FILE_NAME_STRING, question.getFileName());
-            //questionJSON.put(QUESTION_SEARCH_TITLE, question.getSearchTitle());
             questionJSON.put(QUESTION_DESCRIPTION, question.getDescription());
             questionJSON.put(QUESTION_LANGUAGE, question.getLanguage());
             questionJSON.put(QUESTION_TITLE, question.getTitle());

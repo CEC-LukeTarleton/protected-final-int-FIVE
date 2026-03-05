@@ -1,6 +1,7 @@
 package com.model;
 
 import java.util.ArrayList;
+import java.util.UUID;
 
 public class UserList{
     private static UserList userList;
@@ -32,6 +33,28 @@ public class UserList{
             }
         }
         return null;
+    }
+
+    /**
+     * Returns the user object with the specified UUID.
+     * @param id The UUID of the user to retrieve.
+     * @return The User object with the specified UUID, or null if not found.
+     */
+    public User getUser(UUID id) {
+        for (User user : users) {
+            if (user.getGenUUID().equals(id)) {
+                return user;
+            }
+        }
+        return null;
+    }
+
+    public ArrayList<User> getAllUsers() {
+        ArrayList<User> users = new ArrayList<>();
+        for (int i = 0; i < users.size(); i++) {
+            users.add(users.get(i));
+        }
+        return users;
     }
 
     /**

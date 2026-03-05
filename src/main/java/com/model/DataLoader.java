@@ -58,12 +58,11 @@ public class DataLoader extends DataConstants {
      *
      * @return questions from JSON file.
      */
-    public ArrayList<Question> getQuestions() {
-        ArrayList<Question> questions = new ArrayList<>(); //arrayList of questions from JSON file.
+    public QuestionList getQuestions() {
+        QuestionList questions = QuestionList.getInstance(); //QuestionList of questions from JSON file. 
 
         try {
 
-            //instantciate QuestionList 
             FileReader reader = new FileReader(QUESTION_FILE_NAME_STRING);
             JSONArray questionsJSON = (JSONArray) new JSONParser().parse(reader);
 
@@ -89,7 +88,7 @@ public class DataLoader extends DataConstants {
 
                 Question question = new Question(username, title, description,
                         category, language, title, goalTime,
-                        difficulty, source, true, null);
+                        difficulty, source, true, null, UUID.randomUUID()); //placeholder for course, since we don't have that in our json file yet.
                 //placeholder for course, since we don't have that in our json file yet.
                 //also have title as questionName because i was confused on what the differences would be.
 
@@ -110,7 +109,7 @@ public class DataLoader extends DataConstants {
                         question.addComment(comment);
                     }
                 }
-                questions.add(question); //todo; questionList isn't set up properly currently
+                questions.addQuestion(question); //todo; questionList isn't set up properly currently
 
                 //solutions for each question
                 JSONArray solutionsJSON = (JSONArray) questionJSON.get(QUESTION_SOLUTIONS);
@@ -120,8 +119,13 @@ public class DataLoader extends DataConstants {
                         for (int k = 0; k < solutionsJSON.size(); k++) {
                             JSONObject solutionJSON = (JSONObject) solutionsJSON.get(k);
                             String solutionUsername = (String) solutionJSON.get(QUESTION_SOLUTION_USERNAME);
-                            String code = (String) solutionJSON.get(QUESTION_SOLUTION_CODE); 
-                            Solution solution = new Solution(solutionUsername, code); //our solution json doesn't match up with our solution constructor, this is a placeholder.
+                            String code = (String) solutionJSON.get(QUESTION_SOLUTION_CODE);
+                            String languageSol = (String) solutionJSON.get(QUESTION_SOLUTION_LANGUAGE);
+                            String diffString = (String) solutionJSON.get(QUESTION_SOLUTION_DIFFICULTY);
+                            String imStringSol = (String) solutionJSON.get(QUESTION_SOLUTION_IMAGE);
+
+
+                            Solution solution = new Solution(solutionUsername, code, languageSol, diffString, imStringSol); //our solution json doesn't match up with our solution constructor, this is a placeholder.
 
                             //comments for each solution
                             JSONArray solCommentsJSON = (JSONArray) solutionJSON.get("comment");
@@ -145,13 +149,15 @@ public class DataLoader extends DataConstants {
                     }
 
                 }
-                questions.add(question);
+                questions.addQuestion(question);
 
             }
             return questions;
         }catch (Exception e){
             e.printStackTrace();
         }
+       
+        return questions;
     }
 
     public static void main(String[] args) {
