@@ -48,7 +48,7 @@ public class DataConstants {
 
     protected static final String QUESTION_COMMENTS_USERNAME = "username";
     protected static final String QUESTION_COMMENTS_RATING = "rating";
-    protected static final String QUESTION_COMMENTS_COMMENT = "comment";
+    protected static final String QUESTION_COMMENTS_CONTENT = "comment";
 
 
 }

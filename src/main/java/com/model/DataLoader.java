@@ -101,7 +101,7 @@ public class DataLoader extends DataConstants {
                         JSONObject commentJSON = (JSONObject) questionCommentsJSON.get(j);
                         String commentUsername = (String) commentJSON.get(QUESTION_COMMENTS_USERNAME);
                         String commentRating = (String) commentJSON.get(QUESTION_COMMENTS_RATING);
-                        String commentComment = (String) commentJSON.get(QUESTION_COMMENTS_COMMENT);
+                        String commentComment = (String) commentJSON.get(QUESTION_COMMENTS_CONTENT);
 
                         double commentRate = Double.parseDouble(commentRating); //convert string to double for rating
 
@@ -120,12 +120,18 @@ public class DataLoader extends DataConstants {
                             JSONObject solutionJSON = (JSONObject) solutionsJSON.get(k);
                             String solutionUsername = (String) solutionJSON.get(QUESTION_SOLUTION_USERNAME);
                             String code = (String) solutionJSON.get(QUESTION_SOLUTION_CODE);
-                            String languageSol = (String) solutionJSON.get(QUESTION_SOLUTION_LANGUAGE);
-                            String diffString = (String) solutionJSON.get(QUESTION_SOLUTION_DIFFICULTY);
+                            String langFromSol = (String) solutionJSON.get(QUESTION_SOLUTION_LANGUAGE);
+                            Language languageSol = Language.valueOf(langFromSol); //convert string to enum for language in solution
+
+                            String diffFromSol = (String) solutionJSON.get(QUESTION_SOLUTION_DIFFICULTY);
+                            Difficulty diffString = Difficulty.valueOf(diffFromSol); //convert string to enum for difficulty in solution
+
+
                             String imStringSol = (String) solutionJSON.get(QUESTION_SOLUTION_IMAGE);
+                            Double rating = (Double) solutionJSON.get(QUESTION_SOLUTION_RATING); //get rating as double for solution
 
 
-                            Solution solution = new Solution(solutionUsername, code, languageSol, diffString, imStringSol); //our solution json doesn't match up with our solution constructor, this is a placeholder.
+                            Solution solution = new Solution(code, solutionUsername, languageSol, diffString, imStringSol, rating); //our solution json doesn't match up with our solution constructor, this is a placeholder.
 
                             //comments for each solution
                             JSONArray solCommentsJSON = (JSONArray) solutionJSON.get("comment");
@@ -133,15 +139,16 @@ public class DataLoader extends DataConstants {
 
                                 for (int m = 0; m < solCommentsJSON.size(); m++) {
                                     JSONObject comJSON = (JSONObject) solCommentsJSON.get(m);
-                                    String commentUser = (String) comJSON.get("username");
-                                    String commentText = (String) comJSON.get("comment");
+                                    String commentUser = (String) comJSON.get(QUESTION_COMMENTS_USERNAME);
+                                    String commentText = (String) comJSON.get(QUESTION_COMMENTS_CONTENT);
+                                    rating = (Double) comJSON.get(QUESTION_COMMENTS_RATING); //get rating as double for comment on solution
                                     //maybe comment should just be the same comment in questions?
                                     //if it isn't, then this would just be username and comment text? 
-                                    solution.addComment(new Comment(commentUser, commentText)); //same thing here; comment json doesnt match up with solution add comment.
+                                    solution.addComment(new Comment(commentUser, commentText, rating)); //same thing here; comment json doesnt match up with solution add comment.
                                 }
                             }
 
-                            question.addSolution(sol);
+                            question.addSolution(solution);
                         }
 
                     } catch (Exception e) {
@@ -163,12 +170,18 @@ public class DataLoader extends DataConstants {
     public static void main(String[] args) {
         DataLoader loader = new DataLoader();
         ArrayList<User> users = loader.getUsers(); //users from json file
+        QuestionList question = QuestionList.getInstance(); //questions from json file
         for (User user : users) { //for each user in users, print out their info to test if it works
             System.out.println("Username: " + user.getUsername());
             System.out.println("Email: " + user.getEmail());
             System.out.println("Password: " + user.getPassword());
             System.out.println("USCID: " + user.getUSCID());
             System.out.println("DOB: " + user.getDOB());
+            System.out.println("----------------------");
+        }
+
+        for (QuestionList q : QuestionList.getInstance().getAllQuestions()) { //for each question in questions, print out their info to test if it works
+            q.displayQuestion();
             System.out.println("----------------------");
         }
 

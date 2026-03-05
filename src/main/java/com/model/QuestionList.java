@@ -13,7 +13,7 @@ public class QuestionList {
 
     public static QuestionList getInstance() {
         if (instance == null) {
-            DataLoader.loadQuestions();
+            DataLoader.getQuestions();
         }
         return instance;
     }
@@ -48,7 +48,7 @@ public class QuestionList {
         for (Question ques : QuestionList.getInstance().getAllQuestions()) {
             if (ques.getID().equals(question.getID())) {
                 System.out.println("Question with the same ID already exists: " + question.getID());
-                return 
+                return
             }
         }
         // If no duplicate ID is found, add the question to the list
