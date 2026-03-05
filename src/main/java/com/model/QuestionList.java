@@ -119,6 +119,11 @@ public class QuestionList {
     }
 
     public Question findQuestion(GoalTime goalTime) {
+        for (Question question : QuestionList.getInstance().getAllQuestions()) {
+            if (question.getGoalTime().equals(goalTime)) {
+                return question;
+            }
+        }
         return null;
     }
 
