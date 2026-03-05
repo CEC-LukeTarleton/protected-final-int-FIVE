@@ -17,7 +17,7 @@ public class QuestionUI {
 	public void scenario1() {
 		System.out.println();
 
-		if (!queApp.loginAccount("asmith", "12345")) {
+		if (!queApp.loginAccount("asmith", "password123")) {
 			System.out.println("Sorry we couldn't login.");
 			return;
 		}
