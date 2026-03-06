@@ -42,7 +42,6 @@ public class Question {
      * @param source        the origin of the question
      * @param validCompany  whether the question is verified as a real company question
      * @param course        the course associated with the question, if applicable
-     * @param id            the unique identifier for the question
      */
     public Question(String username,
                     String title,
@@ -54,8 +53,8 @@ public class Question {
                     Difficulty difficulty,
                     String source,
                     boolean validCompany,
-                    Course course,
-                    UUID id) {
+                    Course course
+                    ) {
 
         this.title = title;
         this.description = description;
@@ -67,7 +66,7 @@ public class Question {
         this.source = source;
         this.validCompany = validCompany;
         this.course = course;
-        this.id = id;
+        this.id = UUID.randomUUID();
 
         // Initalized creation of array list
         this.solutions = new ArrayList<>();
