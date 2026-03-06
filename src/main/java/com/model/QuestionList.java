@@ -54,7 +54,7 @@ public class QuestionList {
             }
         }
         // If no duplicate ID is found, add the question to the list
-        QuestionList.getInstance().getQuestion().add(question);
+        QuestionList.getInstance().getAllQuestions().add(question);
     }
 
 

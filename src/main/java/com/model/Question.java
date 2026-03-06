@@ -255,6 +255,12 @@ public class Question {
         return solutions;
     }
 
+
+    /*
+    Make filter/sort for Solutions based on language, difficulty, company, course for Solution since they're being listed under Question.
+    (For our instance, the Question class is acting as both a single question and an array/list of solutions, hense our need for sorters/filters!.)
+    */
+    
     public ArrayList<Section> getSections() {
         return sections;
     }
