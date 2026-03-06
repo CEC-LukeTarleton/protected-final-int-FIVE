@@ -13,32 +13,36 @@ public class QuestionApplication {
 
     // Constructor
     public QuestionApplication() {
+        this.questionList = QuestionList.getInstance();
+        this.userList = UserList.getInstance();
+        this.currentUser = null;
+        this.currentQuestion = null;
     }
 
     // Question search methods
     public ArrayList<Question> findQuestionByTitle(String title) {
-        return null;
+        return QuestionList.getInstance().findQuestionByTitle(title);
     }
 
     public ArrayList<Question> findQuestionByCategory(String category) {
-        return null;
+        return QuestionList.getInstance().findQuestionByCategory(category);
     }
 
     public ArrayList<Question> findQuestionByDifficulty(Difficulty difficulty) {
-        return null;
+        return QuestionList.getInstance().findQuestionByDifficulty(difficulty);
     }
 
     public ArrayList<Question> findQuestionByLanguage(String language) {
-        return null;
+        return QuestionList.getInstance().findQuestionByLanguage(language);
     }
 
     // Account methods
-    public User mkAccount(String username, String password, LocalDate DOB, String email, String USCID) {
+    public void mkAccount(String username, String password, LocalDate DOB, String email, String USCID) {
         UserList userList = UserList.getInstance();
         User newUser = new User(username, password, email, USCID, DOB, Roles.USER);
         userList.addUser(newUser);
-        return newUser;
-        DataWriter dataWriter = new DataWriter();
+        DataWriter dataWriter;
+        dataWriter = new DataWriter();
         dataWriter.saveUsers();
     }
 
@@ -56,7 +60,7 @@ public class QuestionApplication {
     public User loginAccount(UUID id, String password) {
         UserList userList = UserList.getInstance();
         for (User user : userList.getInstance().getAllUsers()) {
-            if (user.getId().equals(id) && user.getPassword().equals(password)) {
+            if (user.getGenUUID().equals(id) && user.getPassword().equals(password)) {
                 this.currentUser = user;
                 return user;
             }
@@ -92,7 +96,7 @@ public class QuestionApplication {
     }
 
     public ArrayList<Question> getAllQuestions() {
-        return null;
+        return QuestionList.getInstance().getAllQuestions();
     }
 
     // Question management
@@ -103,6 +107,7 @@ public class QuestionApplication {
     }
 
     public void removeQuestion(Question quest) {
+        QuestionList.getInstance().removeQuestion(quest);
     }
 
     public void commentQuestion() {
@@ -113,20 +118,20 @@ public class QuestionApplication {
         return null;
     }
 
-    public Solution findSolution(String language) {
-        return null;
+    public Solution findSolutionByLanguage(String language) {
+        return QuestionList.getInstance().findSolutionByLanguage(language);
     }
 
-    public Solution findSolution(String difficulty) {
-        return null;
+    public Solution findSolutionByDifficulty(String difficulty) {
+        return QuestionList.getInstance().findSolutionByDifficulty(difficulty);
     }
 
     public Solution findSolutionByCompany(String company) {
-        return null;
+        return QuestionList.getInstance().findSolutionByCompany(company);
     }
 
     public Solution findSolutionByCourse(String course) {
-        return null;
+        return QuestionList.getInstance().findSolutionByCourse(course);
     }
 
     public void addSolution() {
