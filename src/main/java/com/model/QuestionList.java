@@ -6,14 +6,20 @@ import javafx.scene.chart.PieChart;
 
 public class QuestionList {
     private static QuestionList instance;
+    private ArrayList<Question> questionList;
 
-    // Constructor 
+    // Constructor
     private QuestionList() {
+        this.questionList = new ArrayList<>();
+    }
+
+    public ArrayList<Question> getQuestions() {
+        return this.questionList;
     }
 
     public static QuestionList getInstance() {
         if (instance == null) {
-            DataLoader.loadQuestions();
+            DataLoader.getQuestions();
         }
         return instance;
     }
@@ -23,22 +29,17 @@ public class QuestionList {
             System.out.println(question);
         }
     }
-
-    public QuestionList getAllQuestions() {
-        QuestionList questionList = new QuestionList();
-        for (Question question : QuestionList.getInstance().getQuestion()) {
-            questionList.addQuestion();
+    
+    public ArrayList<Question> getAllQuestions() {
+        ArrayList<Question> questionList = new ArrayList<>();
+        for (int i = 0; i < questionList.size(); i++) {
+            questionList.add(questionList.get(i));
         }
         return questionList;
     }
-
-
-    public Question getQuestion() {
-        return null;
-    }
-
-    protected ArrayList<Question> addQuestion() {
-        return null;
+    
+    public ArrayList<Question> getQuestionList() {
+        return this.questionList;
     }
 
     /**
@@ -78,39 +79,78 @@ public class QuestionList {
         return null;
     }
 
-    public Question findQuestion() {
+    /**
+     * Current Duplicate MEthod
+     * public Question findQuestion() {
+        for (Question question : QuestionList.getInstance().getAllQuestions()) {
+            if (question.getTitle().equals("")) { //placeholder to find what equals to needs to be
+                return question;
+            }
+        }
         return null;
     }
+        **/
 
     public Question findQuestion(String title) {
+        for (Question question : QuestionList.getInstance().getAllQuestions()) {
+            if(question.getTitle().equals(title)) {
+                return question;
+            }
+        }
         return null;
     }
 
     public Question findQuestion(Category category) {
+        for (Question question : QuestionList.getInstance().getAllQuestions()) {
+            if (question.getCategory().equals(category)) {
+                return question;
+            }
+        }
         return null;
     }
 
     public Question findQuestion(Language language) {
+        for (Question question : QuestionList.getInstance().getAllQuestions()) {
+            if (question.getLanguage().equals(language)) {
+                return question;
+            }
+        }
         return null;
     }
 
     public Question findQuestion(GoalTime goalTime) {
+        for (Question question : QuestionList.getInstance().getAllQuestions()) {
+            if (question.getGoalTime().equals(goalTime)) {
+                return question;
+            }
+        }
         return null;
     }
 
     public Question findQuestion(Difficulty difficulty) {
-        return null;
-    }
-
-    public Question findQuestion(String company) {
+        for (Question question : QuestionList.getInstance().getAllQuestions()) {
+            if (question.getDifficulty().equals(difficulty)) {
+                return question;
+            }
+        }
         return null;
     }
 
     public Question findQuestionBySource(String source) {
+        for (Question question : QuestionList.getInstance().getAllQuestions()) {
+            if (question.getSource().equals(source)) {
+                return question;
+            }
+        }
         return null;
     }
 
     public Question findQuestionByCourse(String course) {
+        for (Question question : QuestionList.getInstance().getAllQuestions()) {
+            if (question.getCourse().equals(course)) {
+                return question;
+            }
+        }
         return null;
     }
 

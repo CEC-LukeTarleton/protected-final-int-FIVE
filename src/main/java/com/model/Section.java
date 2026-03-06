@@ -2,22 +2,23 @@ package com.model;
 
 public class Section {
     // Attributes
-    private String title;
-    private String description;
+    private String username;
+    private String sectionName;
+    private String content;
     private String imgUrl;
 
     // Methods
     public String getTitle() {
-        return title;
+        return sectionName;
     }
 
     public String getDescription() {
-        return description;
+        return content;
     }
 
     public void displaySection() {
-        System.err.println("Section: " + title);
-        System.err.println(description);
+        System.err.println("Section: " + sectionName + " by " + username);
+        System.err.println(content);
     }
     
     /**

@@ -2,6 +2,7 @@ package com.model;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.UUID;
 
 public class QuestionApplication {
     // Private attributes
@@ -33,14 +34,46 @@ public class QuestionApplication {
 
     // Account methods
     public User mkAccount(String username, String password, LocalDate DOB, String email, String USCID) {
+        UserList userList = UserList.getInstance();
+        User newUser = new User(username, password, email, USCID, DOB, Roles.USER);
+        userList.addUser(newUser);
+        return newUser;
+        DataWriter dataWriter = new DataWriter();
+        dataWriter.saveUsers();
+    }
+
+    public User loginAccount(String username, String password) {
+        UserList userList = UserList.getInstance();
+        for (User user : userList.getInstance().getAllUsers()) {
+            if (user.getUsername().equals(username) && user.getPassword().equals(password)) {
+                this.currentUser = user;
+                return user;
+            }
+        }
         return null;
     }
 
-    public User loginAccount() {
+    public User loginAccount(UUID id, String password) {
+        UserList userList = UserList.getInstance();
+        for (User user : userList.getInstance().getAllUsers()) {
+            if (user.getId().equals(id) && user.getPassword().equals(password)) {
+                this.currentUser = user;
+                return user;
+            }
+        }
         return null;
     }
 
     public boolean logout() {
+        DataWriter dataWriter = new DataWriter();
+        
+        if (currentUser != null) {
+            currentUser = null;
+            dataWriter.saveUsers();
+            dataWriter.saveQuestions();
+            return true;
+        }
+        
         return false;
     }
 

@@ -12,17 +12,28 @@
     "solutions": [{
         "username": "breadPriest",
         "code": "String reverse: ...",
+        "rating": "4.0",
+        "language": "JAVA",
+        "difficulty": "EASY",
+        "image": "https://example.com/image1.jpg",
+        
+
+
+
         "comment": [{
             "username": "PriestOfBread",
-            "content": "lol this is so bad, you should just do: ..."
+            "content": "lol this is so bad, you should just do: ...",
+            "rating": "1.0"
         },
         {
             "username": "KingOfBread",
-            "content": "This is a very inefficient way to reverse a string in Java. You should use: ..."
+            "content": "This is a very inefficient way to reverse a string in Java. You should use: ...",
+            "rating": "2.0"
         },
         {
             "username": "PatriarchOfBread",
-            "content": "u r smaert lol"
+            "content": "u r smaert lol",
+            "rating": "5.0"
         }]
     }],
 

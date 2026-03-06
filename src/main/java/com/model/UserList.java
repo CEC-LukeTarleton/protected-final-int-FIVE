@@ -1,12 +1,15 @@
 package com.model;
 
 import java.util.ArrayList;
+import java.util.UUID;
 
 public class UserList{
-    
     private static UserList userList;
     private ArrayList<User> users;
 
+    /**
+     * Private constructor to prevent instantiation from outside the class. Initializes the users list.
+     */
     private UserList() {
         users = new ArrayList<>();
     }
@@ -32,14 +35,42 @@ public class UserList{
         return null;
     }
 
+    /**
+     * Returns the user object with the specified UUID.
+     * @param id The UUID of the user to retrieve.
+     * @return The User object with the specified UUID, or null if not found.
+     */
+    public User getUser(UUID id) {
+        for (User user : users) {
+            if (user.getGenUUID().equals(id)) {
+                return user;
+            }
+        }
+        return null;
+    }
+
+    public ArrayList<User> getAllUsers() {
+        ArrayList<User> users = new ArrayList<>();
+        for (int i = 0; i < users.size(); i++) {
+            users.add(users.get(i));
+        }
+        return users;
+    }
+
+    /**
+     * Adds a new user to the list.
+     * @param user The user to be added to the list.
+     */
     public void addUser(User user) {
         users.add(user);
     }
 
+    /**
+     * Removes a user from the list.
+     * @param user The user to be removed from the list.
+     */
     public void removeUser(User user) {
-
-
-
+        users.remove(user);
     }
 
 }
