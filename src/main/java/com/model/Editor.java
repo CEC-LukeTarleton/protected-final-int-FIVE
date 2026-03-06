@@ -13,18 +13,6 @@ public class Editor extends User {
         super(username, "", email, "", null, Roles.EDITOR);
     }
 
-<<<<<<< HEAD
-    public void addQuestion(String title, 
-                         String description,
-                         Category category,
-                         Language language,
-                         String questionName,
-                         GoalTime goalTime,
-                         Difficulty difficulty,
-                         String source,
-                         boolean validCompany,
-                         Course course) {
-=======
     public void addQuestion(
                         String username,
                         String title,
@@ -38,7 +26,6 @@ public class Editor extends User {
                         boolean validCompany,
                         Course course,
                         UUID id) {
->>>>>>> 8a116081e98e725766f911678c364c9e0f478a91
 
         Question newQuestion = new Question(username, title, description, category, language, questionName, goalTime, difficulty, source, validCompany, course, id);
         //Add the question to the QuestionList
