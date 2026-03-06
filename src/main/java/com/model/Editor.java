@@ -22,7 +22,7 @@ public class Editor extends User {
                          Difficulty difficulty,
                          String source,
                          boolean validCompany,
-                         String course) {
+                         Course course) {
 
         Question newQuestion = new Question(title, description, category, language, questionName, goalTime, difficulty, source, validCompany, course);
         //Add the question to the QuestionList
