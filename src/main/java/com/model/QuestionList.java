@@ -198,8 +198,24 @@ public class QuestionList {
         return questions.toString();
     }
 
+    /**
+     * Sorts the questions list by programming language
+     * @param questions
+     * @return The language of the first question
+     */
     public Language sortLang(ArrayList<Question> questions) {
-        return null;
+        int n = questions.size();
+        for (int i = 0; i < n-1; i++) {
+            for (int j = 0; j < n - i - 1; j++) {
+                if (questions.get(j).getLanguage().compareTo(questions.get(j+1).getLanguage()) > 0) {
+                    Question temp = questions.get(j);
+                    questions.set(j, questions.get(j + 1));
+                    questions.set(j + 1, temp);
+
+                }
+            }
+        }
+        return questions.isEmpty() ? null : questions.get(0).getLanguage();
     }
 
     public GoalTime sortTime(ArrayList<Question> questions) {
