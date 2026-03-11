@@ -2,8 +2,6 @@ package com.model;
 
 import java.util.ArrayList;
 
-import javafx.scene.chart.PieChart;
-
 public class QuestionList {
     private static QuestionList instance;
     private ArrayList<Question> questionList;
@@ -57,19 +55,14 @@ public class QuestionList {
         QuestionList.getInstance().getAllQuestions().add(question);
     }
 
-
-    protected ArrayList<Question> removeQuestion() {
-        return null;
-    }
-
     /**
      * Removes a question from the list based on its ID. If a question with the specified ID is found, it will be removed from the list.
      * @param question The question to be removed from the list.
      */
     public void removeQuestion(Question question) {
-        for (Question q : QuestionList.getInstance().getQuestion()) {
+        for (Question q : QuestionList.getInstance().getQuestions()) {
             if (q.getID().equals(question.getID())) {
-                QuestionList.getInstance().getQuestion().remove(q);
+                QuestionList.getInstance().getQuestionList().remove(q);
                 return;
             }
         }
@@ -78,18 +71,6 @@ public class QuestionList {
     public ArrayList<Question> editQuestion() {
         return null;
     }
-
-    /**
-     * Current Duplicate MEthod
-     * public Question findQuestion() {
-        for (Question question : QuestionList.getInstance().getAllQuestions()) {
-            if (question.getTitle().equals("")) { //placeholder to find what equals to needs to be
-                return question;
-            }
-        }
-        return null;
-    }
-        **/
 
     public Question findQuestion(String title) {
         for (Question question : QuestionList.getInstance().getAllQuestions()) {
