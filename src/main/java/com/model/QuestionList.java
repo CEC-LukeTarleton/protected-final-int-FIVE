@@ -233,7 +233,17 @@ public class QuestionList {
     }
 
     public Difficulty sortDiffculty(ArrayList<Question> questions) {
-        return null;
+        int n = questions.size();
+        for (int i = 0; i < n-1; i++) {
+            for (int j = 0; j < n - i - 1; j++) {
+                if (questions.get(j).getDifficulty().compareTo(questions.get(j+1).getDifficulty()) > 0) {
+                    Question temp = questions.get(j);
+                    questions.set(j, questions.get(j + 1));
+                    questions.set(j + 1, temp);
+                }
+            }
+        }
+        return questions.isEmpty() ? null : questions.get(0).getDifficulty();
     }
 
 }
