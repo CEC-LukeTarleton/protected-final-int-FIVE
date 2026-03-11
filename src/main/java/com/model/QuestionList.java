@@ -182,7 +182,7 @@ public class QuestionList {
 
     public String sortCourse(ArrayList<Question> questions) {
         for (Question question : questions) {
-            int n = question.getCourse().length();
+            int n = questions.size();
             for (int i = 0; i < n-1; i++) {
                 for (int j = 0; j < n-i-1; j++) {
                     // Compare courses of two adjacent question objects
