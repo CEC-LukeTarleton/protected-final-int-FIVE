@@ -68,7 +68,14 @@ public class QuestionList {
         }
     }
 
-    public ArrayList<Question> editQuestion() {
+    public ArrayList<Question> editQuestion(Question newQuestion) {
+        for (int i = 0; i < questionList.size(); i++ ) {
+            if (questionList.get(i).getID().equals(newQuestion.getID())) {
+                questionList.set(i, newQuestion);
+                addQuestion(newQuestion);
+                return questionList;
+            }
+        }
         return null;
     }
 
