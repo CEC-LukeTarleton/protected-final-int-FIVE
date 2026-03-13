@@ -2,6 +2,7 @@ package com.model;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.Locale;
 import java.util.UUID;
 
 public class QuestionApplication {
@@ -21,10 +22,17 @@ public class QuestionApplication {
 
     // Question search methods
     public ArrayList<Question> findQuestionByTitle(String title) {
-        return QuestionList.getInstance().findQuestionByTitle(title);
+        ArrayList<Question> allQuestions = new ArrayList<>();
+        ArrayList<Question> questions = questionList.getQuestions();
+        for (Question question : questions) {
+            if (question.getTitle().equalsIgnoreCase(title)) {
+                allQuestions.add(question);
+            }
+        }
+        return allQuestions;
     }
 
-    public ArrayList<Question> findQuestionByCategory(String category) {
+    public ArrayList<Question> findQuestionByCategory(Category category) {
         return QuestionList.getInstance().findQuestionByCategory(category);
     }
 
@@ -32,7 +40,7 @@ public class QuestionApplication {
         return QuestionList.getInstance().findQuestionByDifficulty(difficulty);
     }
 
-    public ArrayList<Question> findQuestionByLanguage(String language) {
+    public ArrayList<Question> findQuestionByLanguage(Language language) {
         return QuestionList.getInstance().findQuestionByLanguage(language);
     }
 
@@ -122,7 +130,7 @@ public class QuestionApplication {
         return QuestionList.getInstance().findSolutionByLanguage(language);
     }
 
-    public Solution findSolutionByDifficulty(String difficulty) {
+    public Solution findSolutionByDifficulty(Difficulty difficulty) {
         return QuestionList.getInstance().findSolutionByDifficulty(difficulty);
     }
 
