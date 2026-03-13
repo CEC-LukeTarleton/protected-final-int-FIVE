@@ -54,6 +54,6 @@ public class Editor extends User {
             return; // No question to remove
         }
         // Remove the question from the QuestionList
-        QuestionList.getInstance().removeQuestion();
+        QuestionList.getInstance().removeQuestion(question);
     }
 }

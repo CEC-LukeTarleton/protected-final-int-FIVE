@@ -18,7 +18,7 @@ public class DataLoader extends DataConstants {
      *
      * @return users from JSON file.
      */
-    public ArrayList<User> getUsers() {
+    public static ArrayList<User> getUsers() {
         ArrayList<User> users = new ArrayList<>();
 
         try {

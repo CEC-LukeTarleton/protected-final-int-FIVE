@@ -42,6 +42,7 @@ public class Question {
      * @param source        the origin of the question
      * @param validCompany  whether the question is verified as a real company question
      * @param course        the course associated with the question, if applicable
+     * @param id2 
      */
     public Question(String username,
                     String title,
@@ -53,7 +54,7 @@ public class Question {
                     Difficulty difficulty,
                     String source,
                     boolean validCompany,
-                    Course course
+                    Course course, UUID id2
                     ) {
 
         this.title = title;

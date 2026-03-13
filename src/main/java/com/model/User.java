@@ -261,21 +261,23 @@ public class User{
         return this.Roles == Roles.EDITOR;
     }
 
-    public void approveUser() {
-        if(isAdmin()) {
-            // logic to approve user
+    public void approveUser(User user) {
+        if(isAdmin() || user == null)
+            return;
+        if (user.getRole() == Roles.STUDENT) {
+            user.Roles = Roles.USER;
         }
     }
 
-    public void removeUser() {
+    public void removeUser(User toRemove) {
         if(isAdmin()) {
-            // logic to remove user
+            UserList.getInstance().removeUser(toRemove);
         }
     }
 
-    public void verifySolution() {
+    public void verifySolution(Question question) {
         if(isAdmin() || isEditor()) {
-            // logic to verify solution
+            // code to verify solution
         }
     }
 

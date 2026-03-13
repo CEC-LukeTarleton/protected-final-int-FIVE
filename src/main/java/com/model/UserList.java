@@ -16,7 +16,7 @@ public class UserList{
 
     public static UserList getInstance() {
         if (userList == null) {
-            DataLoader.loadUsers();
+            DataLoader.getUsers();
         }
         return userList;
     }
