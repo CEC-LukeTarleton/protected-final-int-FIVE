@@ -33,7 +33,14 @@ public class QuestionApplication {
     }
 
     public ArrayList<Question> findQuestionByCategory(Category category) {
-        return QuestionList.getInstance().findQuestionByCategory(category);
+        ArrayList<Question> allQuestions = new ArrayList<>();
+        ArrayList<Question> questions = questionList.getQuestions();
+        for (Question question : questions) {
+            if (question.getCategory().equals(category)) {
+                allQuestions.add(question);
+            }
+        }
+        return allQuestions;
     }
 
     public ArrayList<Question> findQuestionByDifficulty(Difficulty difficulty) {
