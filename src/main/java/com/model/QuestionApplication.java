@@ -55,7 +55,14 @@ public class QuestionApplication {
     }
 
     public ArrayList<Question> findQuestionByLanguage(Language language) {
-        return QuestionList.getInstance().findQuestionByLanguage(language);
+        ArrayList<Question> allQuestions = new ArrayList<>();
+        ArrayList<Question> questions = questionList.getQuestions();
+        for (Question question : questions) {
+            if (question.getLanguage().equals(language)) {
+                allQuestions.add(question);
+            }
+        }
+        return allQuestions;
     }
 
     // Account methods
