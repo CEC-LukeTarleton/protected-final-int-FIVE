@@ -57,6 +57,7 @@ public class Question {
                     Course course, UUID id2
                     ) {
 
+        this.username = username;
         this.title = title;
         this.description = description;
         this.category = category;
@@ -200,6 +201,12 @@ public class Question {
     public String addComment(Comment comment) {
         comments.add(comment);
         return "comment added";
+    }
+
+    public String addSolution(Solution solution) {
+        solutions.add(solution);
+        return "solution added"; //confirmation for the user
+
     }
 
     public double getCommentCount() {

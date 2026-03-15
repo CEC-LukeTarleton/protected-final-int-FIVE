@@ -4,9 +4,9 @@
     "description": "idk how to do it lol",
     "language": "JAVA",
     "questionName": "How to reverse a string in Java?",
-    "goalTime": "5_MINUTES",
+    "goalTime": "FIVE_MINUTES",
     "difficulty": "EASY",
-    "category": "JAVA",
+    "category": "JobInterview",
     "source": "Self",
 
     "solutions": [{

@@ -8,7 +8,7 @@ public class QuestionList {
 
     // Constructor
     private QuestionList() {
-        this.questionList = new ArrayList<>();
+        questionList = DataLoader.getQuestions(); 
     }
 
     public ArrayList<Question> getQuestions() {
@@ -17,7 +17,7 @@ public class QuestionList {
 
     public static QuestionList getInstance() {
         if (instance == null) {
-            DataLoader.getQuestions();
+            instance = new QuestionList(); //if instance is null, initialize witin questionlist constructor
         }
         return instance;
     }
@@ -46,7 +46,7 @@ public class QuestionList {
      */
     public void addQuestion(Question question) {
         for (Question ques : QuestionList.getInstance().getAllQuestions()) {
-            if (ques.getID().equals(question.getID())) {
+            if (ques.getID().equals(question.getID())) { //change this; i lowkey dont think we should search based off ID but maybe title or something else?
                 System.out.println("Question with the same ID already exists: " + question.getID());
                 return;
             }

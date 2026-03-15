@@ -18,7 +18,7 @@ public class DataLoader extends DataConstants {
      *
      * @return users from JSON file.
      */
-    public static ArrayList<User> getUsers() {
+    public ArrayList<User> getUsers() {
         ArrayList<User> users = new ArrayList<>();
 
         try {
@@ -63,7 +63,7 @@ public class DataLoader extends DataConstants {
         ArrayList<Question> questions = new ArrayList<>();
         try {
 
-
+            //LOAD QUESTIONS
             FileReader reader = new FileReader(QUESTION_FILE_NAME_STRING);
             JSONArray questionsJSON = (JSONArray) new JSONParser().parse(reader);
 
@@ -93,7 +93,7 @@ public class DataLoader extends DataConstants {
                 //placeholder for course, since we don't have that in our json file yet.
                 //also have title as questionName because i was confused on what the differences would be.
 
-                //get comments for each question.
+                //LOAD COMMENTS
                 JSONArray questionCommentsJSON = (JSONArray) questionJSON.get(QUESTION_COMMENTS);
 
                 if (questionCommentsJSON != null) { //check if null first, if null then theres no comments
@@ -110,9 +110,9 @@ public class DataLoader extends DataConstants {
                         question.addComment(comment);
                     }
                 }
-                questions.add(question); //todo; questionList isn't set up properly currently
+                
 
-                //solutions for each question
+                //LOAD SOLUTIONS
                 JSONArray solutionsJSON = (JSONArray) questionJSON.get(QUESTION_SOLUTIONS);
                 if (solutionsJSON != null) {
                     try {
@@ -129,36 +129,37 @@ public class DataLoader extends DataConstants {
 
 
                             String imStringSol = (String) solutionJSON.get(QUESTION_SOLUTION_IMAGE);
-                            Double rating = (Double) solutionJSON.get(QUESTION_SOLUTION_RATING); //get rating as double for solution
+                            Double rating = Double.parseDouble((String) solutionJSON.get(QUESTION_SOLUTION_RATING)); //get rating as double for solution
 
 
-                            Solution solution = new Solution(code, solutionUsername, languageSol, diffString, imStringSol, rating); //our solution json doesn't match up with our solution constructor, this is a placeholder.
+                            Solution solution = new Solution(code, solutionUsername, languageSol, diffString, imStringSol, rating); 
 
                             //comments for each solution
-                            JSONArray solCommentsJSON = (JSONArray) solutionJSON.get("comment");
+                            JSONArray solCommentsJSON = (JSONArray) solutionJSON.get(QUESTION_SOLUTION_COMMENT);
                             if (solCommentsJSON != null) {
 
                                 for (int m = 0; m < solCommentsJSON.size(); m++) {
                                     JSONObject comJSON = (JSONObject) solCommentsJSON.get(m);
                                     String commentUser = (String) comJSON.get(QUESTION_COMMENTS_USERNAME);
                                     String commentText = (String) comJSON.get(QUESTION_COMMENTS_CONTENT);
-                                    rating = (Double) comJSON.get(QUESTION_COMMENTS_RATING); //get rating as double for comment on solution
+                                    rating = Double.parseDouble((String) comJSON.get(QUESTION_COMMENTS_RATING)); //get rating as double for comment on solution
                                     //maybe comment should just be the same comment in questions?
                                     //if it isn't, then this would just be username and comment text? 
                                     solution.addComment(new Comment(commentUser, commentText, rating)); //same thing here; comment json doesnt match up with solution add comment.
                                 }
                             }
 
-                            //question.addSolution(solution);
+                            question.addSolution(solution);
                         }
 
                     } catch (Exception e) {
                         e.printStackTrace();
                     }
 
+                    
                 }
+        
                 questions.add(question);
-
             }
             return questions;
         }catch (Exception e){
@@ -170,7 +171,6 @@ public class DataLoader extends DataConstants {
     public static void main(String[] args) {
         DataLoader loader = new DataLoader();
         ArrayList<User> users = loader.getUsers(); //users from json file
-        QuestionList question = QuestionList.getInstance(); //questions from json file
         for (User user : users) { //for each user in users, print out their info to test if it works
             System.out.println("Username: " + user.getUsername());
             System.out.println("Email: " + user.getEmail());
@@ -179,9 +179,11 @@ public class DataLoader extends DataConstants {
             System.out.println("DOB: " + user.getDOB());
             System.out.println("----------------------");
         }
-
         
-        for (Question ques : question.getAllQuestions()) { //for each question in questions, print out their info to test if it works
+        
+        ArrayList<Question> questions = loader.getQuestions(); //questions from json file (will be the same as questionList )
+
+        for (Question ques : questions) { //for each question in questions, print out their info to test if it works
             System.out.println("Username: " + ques.getUsername());
             System.out.println("Title: " + ques.getTitle());
             System.out.println("Description: " + ques.getDescription());
@@ -191,6 +193,8 @@ public class DataLoader extends DataConstants {
             System.out.println("Category: " + ques.getCategory());
             System.out.println("Source: " + ques.getSource());
             System.out.println("----------------------");
+
+            
         }
 
     }
