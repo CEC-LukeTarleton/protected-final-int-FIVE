@@ -1,7 +1,5 @@
 package com.model;
-
-import java.util.Scanner;
-
+import java.time.LocalDate;
 public class QuestionUI {
 	private QuestionApplication queApp;
 
@@ -11,49 +9,55 @@ public class QuestionUI {
 
 	public void run() {
 		scenario1();
-		scenario2();
+		//scenario2();
 	}
 
 	public void scenario1() {
 		System.out.println();
+		
+		if(queApp.loginAccount("breadPriest", "###4341") == null) {
 
-		if (!queApp.loginAccount("asmith", "password123")) {
-			System.out.println("Sorry we couldn't login.");
+			System.out.println("Wrong username or password entered.");
+			return;
+
+		}
+
+		if(queApp.loginAccount("breadPriest", "###4341") != null) {
+			System.out.println("breadPriest is now logged in.");
+		}
+		else {
+			System.out.println("Sorry, we couldn't login.");
 			return;
 		}
 
-		System.out.println("Amy Smith is now logged in");
 
-		if (!queApp.findItem("The Cat in the Hat")) {
-			System.out.println("Sorry, we don't have that book");
-		}
-		System.out.println("'The Cat in the Hat' is in the System");
+		queApp.mkAccount("daguyz", "friedcatfish", LocalDate.of(2005, 12, 14), "daguyz@gmail.com");
 
-		if (!queApp.checkout("The Cat in the Hat")) {
-			System.out.println("Sorry, you were not able to checkout that book");
-		}
-		System.out.println("You have successfully checked out 'The Cat in the Hat'");
+		queApp.logout();
+		System.out.println("User has logged out.");
+
+		
 	}
 
-	public void scenario2() {
-		System.out.println();
+	// public void scenario2() {
+	// 	System.out.println();
 
-		if (!queApp.loginAccount("bsmith", "12345")) {
-			System.out.println("Sorry we couldn't login.");
-			return;
-		}
-		System.out.println("Bobby Smith is now logged in");
+	// 	if (!queApp.loginAccount("bsmith", "12345")) {
+	// 		System.out.println("Sorry we couldn't login.");
+	// 		return;
+	// 	}
+	// 	System.out.println("Bobby Smith is now logged in");
 
-		if (!queApp.payFine(5)) {
-			System.out.println("The fine was not successfully paid.");
-		}
-		System.out.println("Fine was successfully paid.");
+	// 	if (!queApp.payFine(5)) {
+	// 		System.out.println("The fine was not successfully paid.");
+	// 	}
+	// 	System.out.println("Fine was successfully paid.");
 
-		if (!queApp.rateItem("The Wizard of Oz", 3)) {
-			System.out.println("Didn't successfully rate the 'Wizard of Oz'");
-		}
-		System.out.println("The Wizard of Oz was successfully rated.");
-	}
+	// 	if (!queApp.rateItem("The Wizard of Oz", 3)) {
+	// 		System.out.println("Didn't successfully rate the 'Wizard of Oz'");
+	// 	}
+	// 	System.out.println("The Wizard of Oz was successfully rated.");
+	//}
 
 	public static void main(String[] args) {
 		QuestionUI libraryInterface = new QuestionUI();

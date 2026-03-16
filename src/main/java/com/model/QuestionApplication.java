@@ -2,9 +2,9 @@ package com.model;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
-import java.util.Locale;
 import java.util.UUID;
 
+//************** were gonna have to redo this class; the questionApp is just the facade--it can't have logic, ill just redo the logins for now
 public class QuestionApplication {
     // Private attributes
     private QuestionList questionList;
@@ -67,21 +67,21 @@ public class QuestionApplication {
 
     // Account methods
     public void mkAccount(String username, String password, LocalDate DOB, String email, String USCID) {
-        UserList userList = UserList.getInstance();
-        User newUser = new User(username, password, email, USCID, DOB, Roles.USER);
-        userList.addUser(newUser);
-        DataWriter dataWriter;
-        dataWriter = new DataWriter();
-        dataWriter.saveUsers();
+        User user = new User(username, password, email, USCID, DOB, Roles.USER);
+        user.mkAccount(username, password, DOB, email, USCID);
+    }
+
+    public void mkAccount(String username, String password, LocalDate DOB, String email) {
+        User user = new User(username, password, email, null, DOB, Roles.USER);
+        user.mkAccount(username, password, DOB, email);
     }
 
     public User loginAccount(String username, String password) {
-        UserList userList = UserList.getInstance();
-        for (User user : userList.getInstance().getAllUsers()) {
-            if (user.getUsername().equals(username) && user.getPassword().equals(password)) {
-                this.currentUser = user;
-                return user;
-            }
+        User user = UserList.getInstance().getUser(username, password);
+        
+        if (user != null) {
+            this.currentUser = user;
+            return this.currentUser;
         }
         return null;
     }

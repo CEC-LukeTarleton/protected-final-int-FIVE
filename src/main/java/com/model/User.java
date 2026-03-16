@@ -77,10 +77,10 @@ public class User{
      * Allows a user to log in using their username and password.
      * @param username the username of the user
      * @param password the password of the user
-     * @return true if the username and password match, false otherwise
+     * @return the User object if the username and password match, null otherwise
      */
-    public boolean loginAccount(String username, String password) {
-        return this.username.equals(username) && this.password.equals(password);
+    public User loginAccount(String username, String password) {
+        return UserList.getInstance().getUser(username, password);
     }
 
     /**
@@ -116,6 +116,11 @@ public class User{
         this.password = password;
         this.email = email;
         this.USCID = USCID;
+
+        UserList userList = UserList.getInstance();
+        User newUser = new User(username, password, email, USCID, DOB, Roles.USER);
+        userList.addUser(newUser);
+        DataWriter.saveUsers();
     }
 
     /**
@@ -130,6 +135,11 @@ public class User{
         this.password = password;
         this.email = email;
         this.USCID = null;
+
+        UserList userList = UserList.getInstance();
+        User newUser = new User(username, password, email, USCID, DOB, Roles.USER);
+        userList.addUser(newUser);
+        DataWriter.saveUsers();
     }
 
     /**

@@ -140,47 +140,8 @@ public class Question {
         return id.toString();
     }
 
-    public void getAllQuestions() {
-        System.out.println("Question");
-        System.out.println("Username: " + username);
-        System.out.println("Title: " + title);
-        System.out.println("Description: " + description);
-        System.out.println("Category: " + category);
-        System.out.println("Language: " + language);
-        System.out.println("Goal Time: " + goalTime);
-        System.out.println("Difficulty: " + difficulty);
-        System.out.println("Source: " + source);
-        System.out.println("Valid Company: " + validCompany);
-        System.out.println("Course: " + course);
-        System.err.println("ID: " + id);
+    
 
-        System.out.println("\nSections");
-        if (sections != null && !sections.isEmpty()) {
-            for (Section section : sections) {
-                System.out.println(section);
-            }
-        } else {
-            System.out.println("No sections avaliable");
-        }
-
-        System.out.println("\nSolutions");
-        if (solutions != null && !solutions.isEmpty()) {
-            for (Solution solution : solutions) {
-                System.out.println(solution);
-            }
-        } else {
-            System.out.println("No solutions available");
-        }
-
-        System.out.println("\nComments");
-        if (comments != null && !comments.isEmpty()) {
-            for (Comment comment : comments) {
-                System.out.println(comment);
-            }
-        } else {
-            System.out.println("No comments available");
-        }
-    }
 
     // Comment methods
     public double displayCommentCount() {

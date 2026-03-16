@@ -14,7 +14,7 @@ public class DataWriter extends DataConstants {
     /**
      * Saves the list of users to a file. This method will serialize the user data and write it to a designated file for persistent storage.
      */
-    public void saveUsers() {
+    public static void saveUsers() {
         JSONArray usersJSON = new JSONArray();
         ArrayList<User> users = UserList.getInstance().getAllUsers();
 
@@ -45,7 +45,7 @@ public class DataWriter extends DataConstants {
     /**
      * Saves the list of questions to a file. This method will serialize the question data and write it to a designated file for persistent storage.
      */
-    public void saveQuestions() {
+    public static void saveQuestions() {
         JSONArray questionsJSON = new JSONArray();
 
         for (Question question: QuestionList.getInstance().getAllQuestions()) {

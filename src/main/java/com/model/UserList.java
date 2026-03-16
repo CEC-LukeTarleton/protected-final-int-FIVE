@@ -11,12 +11,12 @@ public class UserList{
      * Private constructor to prevent instantiation from outside the class. Initializes the users list.
      */
     private UserList() {
-        users = new ArrayList<>();
+        users = DataLoader.getUsers();
     }
 
     public static UserList getInstance() {
         if (userList == null) {
-            DataLoader.getUsers();
+            userList = new UserList(); //if instance is null, initialize witin questionlist constructor
         }
         return userList;
     }
@@ -26,10 +26,13 @@ public class UserList{
      * @param userName The username of the user to retrieve.
      * @return The User object with the specified username, or null if not found.
      */
-    public User getUser(String userName) {
+    public User getUser(String userName, String userPassword) {
         for (User user : users) {
-            if (user.getUsername().equals(userName)) {
-                return user;
+            if (user.getUsername().equals(userName)) { //if you can find the username, then check if the password matches, if it does return user.
+                if (user.getPassword().equals(userPassword)) {
+                    return user;
+                }
+                
             }
         }
         return null;
