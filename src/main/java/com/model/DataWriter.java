@@ -48,7 +48,7 @@ public class DataWriter extends DataConstants {
     public static void saveQuestions() {
         JSONArray questionsJSON = new JSONArray();
 
-        for (Question question: QuestionList.getInstance().getAllQuestions()) {
+        for (Question question: QuestionList.getInstance().getQuestionList()) {
             JSONObject questionJSON = new JSONObject();
             questionJSON.put(QUESTION_COMMENTS, question.getComments());
             questionJSON.put(QUESTION_DESCRIPTION, question.getDescription());
