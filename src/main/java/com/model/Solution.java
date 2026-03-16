@@ -40,6 +40,28 @@ public class Solution {
         this.section = new ArrayList<>();
     }
 
+    /**
+     * Constructor a new Solution (Without Image).
+     *
+     * @param content   the text content of the solution
+     * @param username  the username of the person who submitted the solution
+     * @param language  the programming language used in the solution
+     * @param difficulty the difficulty level of the related questions
+     */
+    public Solution(String content,
+                    String username,
+                    Language language,
+                    Difficulty difficulty,
+                    double rating) {
+        this.content = content;
+        this.username = username;
+        this.language = language;
+        this.difficulty = difficulty;
+        this.rating = rating;
+        this.commentList = new ArrayList<>();
+        this.section = new ArrayList<>();
+    }
+
     public String getContent() {
         return content;
     }
@@ -62,6 +84,11 @@ public class Solution {
 
     public String getImage() {
         return image;
+    }
+
+    public Question getQuestion() {
+        //get the question this solution is attached to.
+        return null;
     }
 
     public boolean approveSolution() {
