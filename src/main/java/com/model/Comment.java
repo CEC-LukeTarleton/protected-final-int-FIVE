@@ -97,14 +97,23 @@ public class Comment {
         return comID;
     }
 
+    /**
+     * Increments the upvote by one
+     */
     public void upvote() {
         this.upVotes++;
     }
 
+    /**
+     * Increments the downvote by one
+     */
     public void downvote() {
         this.downVotes++;
     }
 
+    /**
+     * Displays the author of comment, rating and content
+     */
     public void displayComment() {
         System.out.println(username + " (" + rating + ") " + content);
     }
