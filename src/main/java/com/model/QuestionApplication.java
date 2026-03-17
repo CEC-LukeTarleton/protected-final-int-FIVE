@@ -44,14 +44,7 @@ public class QuestionApplication {
     }
 
     public ArrayList<Question> findQuestionByDifficulty(Difficulty difficulty) {
-        ArrayList<Question> allQuestions = new ArrayList<>();
-        ArrayList<Question> questions = questionList.getQuestions();
-        for (Question question : questions) {
-            if (question.getDifficulty().equals(difficulty)) {
-                allQuestions.add(question);
-            }
-        }
-        return allQuestions;
+        return QuestionList.getInstance().findQuestionByDifficulty(difficulty);
     }
 
     public ArrayList<Question> findQuestionByLanguage(Language language) {
@@ -125,8 +118,8 @@ public class QuestionApplication {
         return null;
     }
 
-    public ArrayList<Question> getAllQuestions() {
-        return QuestionList.getInstance().getAllQuestions();
+    public void displayAllQuestions() {
+        QuestionList.getInstance().displayAllQuestions();
     }
 
     // Question management

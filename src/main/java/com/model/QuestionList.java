@@ -8,13 +8,17 @@ public class QuestionList {
 
     // Constructor
     private QuestionList() {
-        questionList = DataLoader.getQuestions(); 
+        questionList = DataLoader.getQuestions();
     }
 
     public ArrayList<Question> getQuestions() {
         return this.questionList;
     }
 
+    /**
+     * Returns the single & current instance of QuestionList.
+     * @return The instance of QuestionList.
+     */
     public static QuestionList getInstance() {
         if (instance == null) {
             instance = new QuestionList(); //if instance is null, initialize witin questionlist constructor
@@ -22,12 +26,19 @@ public class QuestionList {
         return instance;
     }
 
+    /**
+     * Prints all questions in the QuestionList.
+     */
     public void displayAllQuestions() {
-        for (Question question : QuestionList.getInstance().getAllQuestions()) {
+        for (Question question : QuestionList.getInstance().getQuestionList()) {
             System.out.println(question);
         }
     }
     
+    /**
+     * Returns a list of all questions in the QuestionList.
+     * @return A complete list of all questions found within QuestionList.
+     */
     public ArrayList<Question> getAllQuestions() {
         for (int i = 0; i < questionList.size(); i++) {
             questionList.add(questionList.get(i));
@@ -44,14 +55,14 @@ public class QuestionList {
      * @param question The question to be added to the list.
      */
     public void addQuestion(Question question) {
-        for (Question ques : QuestionList.getInstance().getAllQuestions()) {
+        for (Question ques : QuestionList.getInstance().getQuestionList()) {
             if (ques.getID().equals(question.getID())) { //change this; i lowkey dont think we should search based off ID but maybe title or something else?
                 System.out.println("Question with the same ID already exists: " + question.getID());
                 return;
             }
         }
         // If no duplicate ID is found, add the question to the list
-        QuestionList.getInstance().getAllQuestions().add(question);
+        QuestionList.getInstance().getQuestionList().add(question);
     }
 
     /**
@@ -78,17 +89,23 @@ public class QuestionList {
         return null;
     }
 
-    public Question findQuestion(String title) {
-        for (Question question : QuestionList.getInstance().getAllQuestions()) {
-            if(question.getTitle().equals(title)) {
+    /**
+     * Finds a single question by its title.
+     * @param title The title of the question to find.
+     * @return The question if found, otherwise null.
+     */
+    public Question findQuestionByTitle(String title) {
+        for (Question question : QuestionList.getInstance().getQuestionList()) {
+            if(question.getTitle().equalsIgnoreCase(title)) {
                 return question;
             }
         }
         return null;
     }
+    // Ensure that titles cannot match when making a question. 
 
-    public Question findQuestion(Category category) {
-        for (Question question : QuestionList.getInstance().getAllQuestions()) {
+    public Question findQuestionByCategory(Category category) {
+        for (Question question : QuestionList.getInstance().getQuestionList()) {
             if (question.getCategory().equals(category)) {
                 return question;
             }
@@ -96,8 +113,8 @@ public class QuestionList {
         return null;
     }
 
-    public Question findQuestion(Language language) {
-        for (Question question : QuestionList.getInstance().getAllQuestions()) {
+    public Question findQuestionByLanguage(Language language) {
+        for (Question question : QuestionList.getInstance().getQuestionList()) {
             if (question.getLanguage().equals(language)) {
                 return question;
             }
@@ -105,8 +122,8 @@ public class QuestionList {
         return null;
     }
 
-    public Question findQuestion(GoalTime goalTime) {
-        for (Question question : QuestionList.getInstance().getAllQuestions()) {
+    public Question findQuestionByGoalTime(GoalTime goalTime) {
+        for (Question question : QuestionList.getInstance().getQuestionList()) {
             if (question.getGoalTime().equals(goalTime)) {
                 return question;
             }
@@ -114,8 +131,8 @@ public class QuestionList {
         return null;
     }
 
-    public Question findQuestion(Difficulty difficulty) {
-        for (Question question : QuestionList.getInstance().getAllQuestions()) {
+    public Question findQuestionByDifficulty(Difficulty difficulty) {
+        for (Question question : QuestionList.getInstance().getQuestionList()) {
             if (question.getDifficulty().equals(difficulty)) {
                 return question;
             }
@@ -124,7 +141,7 @@ public class QuestionList {
     }
 
     public Question findQuestionBySource(String source) {
-        for (Question question : QuestionList.getInstance().getAllQuestions()) {
+        for (Question question : QuestionList.getInstance().getQuestionList()) {
             if (question.getSource().equals(source)) {
                 return question;
             }
@@ -133,7 +150,7 @@ public class QuestionList {
     }
 
     public Question findQuestionByCourse(String course) {
-        for (Question question : QuestionList.getInstance().getAllQuestions()) {
+        for (Question question : QuestionList.getInstance().getQuestionList()) {
             if (question.getCourse().equals(course)) {
                 return question;
             }
