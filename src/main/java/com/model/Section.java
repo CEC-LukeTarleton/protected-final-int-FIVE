@@ -7,11 +7,18 @@ public class Section {
     private String content;
     private String imgUrl;
 
-    // Methods
+    /**
+     * Gtes the title of the section
+     * @return The section name
+     */
     public String getTitle() {
         return sectionName;
     }
 
+    /**
+     * Gets the description of the section
+     * @return The text content
+     */
     public String getDescription() {
         return content;
     }
