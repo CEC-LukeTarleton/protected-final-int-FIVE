@@ -61,8 +61,8 @@ public class QuestionApplication {
 
     // Account methods
     public void mkAccount(String username, String password, LocalDate DOB, String email, String USCID) {
-        User user = new User(username, password, email, USCID, DOB, Roles.USER);
-        user.mkAccount(username, password, DOB, email, USCID);
+        UserList.getInstance().mkAccount(username, password, DOB, email, USCID); //call userlist mk account method if account is made with USCID
+
     }
 
     public void mkAccount(String username, String password, LocalDate DOB, String email) {
