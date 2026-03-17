@@ -53,7 +53,6 @@ public class UserList{
     }
 
     public ArrayList<User> getAllUsers() {
-        ArrayList<User> users = new ArrayList<>();
         for (int i = 0; i < users.size(); i++) {
             users.add(users.get(i));
         }

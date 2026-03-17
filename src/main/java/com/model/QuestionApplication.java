@@ -79,6 +79,7 @@ public class QuestionApplication {
     public User loginAccount(String username, String password) {
         User user = UserList.getInstance().getUser(username, password);
         
+        
         if (user != null) {
             this.currentUser = user;
             return this.currentUser;

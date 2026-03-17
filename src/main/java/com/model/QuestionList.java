@@ -29,7 +29,6 @@ public class QuestionList {
     }
     
     public ArrayList<Question> getAllQuestions() {
-        ArrayList<Question> questionList = new ArrayList<>();
         for (int i = 0; i < questionList.size(); i++) {
             questionList.add(questionList.get(i));
         }
