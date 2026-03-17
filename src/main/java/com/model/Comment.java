@@ -81,7 +81,9 @@ public class Comment {
         return downVotes;
     }
 
-    
+    /**
+     * Gets the total number of comments
+     */
     public void getAllComments() {
     }
 
