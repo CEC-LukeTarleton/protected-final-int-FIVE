@@ -1,25 +1,32 @@
 [
     {
-        "username": "breadPriest",
         "password": "###4341",
-        "email": "breadPriestOrion@gmail.com",
-        "favorite_questions": [],
-        "USCID": "Q33302000",
         "role": "ADMIN",
-        "id": "83cda9ed-be81-4eea-abdf-69066a21633c",
-        "dob": "1/12/2006"
-        
-
+        "USCID": "Q33302000",
+        "dob": "2006-01-12",
+        "favorite_questions": "[]",
+        "id": "2fea944d-df30-4b5b-bf6a-886f2bfb28d4",
+        "email": "breadPriestOrion@gmail.com",
+        "username": "breadPriest"
     },
     {
-        "username": "PriestOfBread",
         "password": "###4799341",
-        "email": "THEbreadPriest@gmail.com",
-        "favorite_questions": [],
-        "USCID": "Q33302001",
         "role": "STUDENT",
-        "id": "d7d9d6bc-41cf-44c4-bb81-9d5ed1713a4c",
-        "dob": "8/15/2005"
-
+        "USCID": "Q33302001",
+        "dob": "2005-08-15",
+        "favorite_questions": "[]",
+        "id": "69e2f3ee-c7cb-4513-9ae2-83b6747d2f33",
+        "email": "THEbreadPriest@gmail.com",
+        "username": "PriestOfBread"
+    },
+    {
+        "password": "friedcatfish",
+        "role": "USER",
+        "USCID": "U798034421",
+        "dob": "2005-12-14",
+        "favorite_questions": "[]",
+        "id": "e503d2f8-779c-4a0b-af4b-5a35d7e5b254",
+        "email": "daguyz@gmail.com",
+        "username": "daguyz"
     }
 ]
