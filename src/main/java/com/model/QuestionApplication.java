@@ -92,12 +92,11 @@ public class QuestionApplication {
     }
 
     public boolean logout() {
-        DataWriter dataWriter = new DataWriter();
 
         if (currentUser != null) {
             currentUser = null;
-            dataWriter.saveUsers();
-            dataWriter.saveQuestions();
+            DataWriter.saveUsers();
+            DataWriter.saveQuestions();
             return true;
         }
 

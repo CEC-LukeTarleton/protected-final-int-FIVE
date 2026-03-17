@@ -110,47 +110,6 @@ public class User {
     }
 
     /**
-     * Creates a new account for the user with the provided information.
-     *
-     * @param username the username of the user
-     * @param password the password of the user
-     * @param DOB the date of birth of the user
-     * @param email the email of the user
-     * @param USCID the USC ID of the user
-     */
-    public void mkAccount(String username, String password, LocalDate DOB, String email, String USCID) {
-        this.username = username;
-        this.password = password;
-        this.email = email;
-        this.USCID = USCID;
-
-        UserList userList = UserList.getInstance();
-        User newUser = new User(username, password, email, USCID, DOB, Roles.USER);
-        userList.addUser(newUser);
-        DataWriter.saveUsers();
-    }
-
-    /**
-     * Overloaded mkAccount method for users who are not USC students.
-     *
-     * @param username the username of the user
-     * @param password the password of the user
-     * @param DOB the date of birth of the user
-     * @param email the email of the user
-     */
-    public void mkAccount(String username, String password, LocalDate DOB, String email) {
-        this.username = username;
-        this.password = password;
-        this.email = email;
-        this.USCID = null;
-
-        UserList userList = UserList.getInstance();
-        User newUser = new User(username, password, email, USCID, DOB, Roles.USER);
-        userList.addUser(newUser);
-        DataWriter.saveUsers();
-    }
-
-    /**
      * Checks if the provided username or email and password match the user's
      * credentials.
      *
