@@ -8,7 +8,7 @@ public class Section {
     private String imgUrl;
 
     /**
-     * Gtes the title of the section
+     * Gets the title of the section
      * @return The section name
      */
     public String getTitle() {
