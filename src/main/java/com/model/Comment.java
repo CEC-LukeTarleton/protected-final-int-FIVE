@@ -82,9 +82,11 @@ public class Comment {
     }
 
     /**
-     * Gets the total number of comments
+     * Gets the total number of replies under a comment
+     * @reuturn An ArrayList of Comment objects
      */
-    public void getAllComments() {
+    public ArrayList<Comment> getAllComments() {
+        return this.replies;
     }
 
     public int getID() {
