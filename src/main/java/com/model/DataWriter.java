@@ -16,7 +16,7 @@ public class DataWriter extends DataConstants {
      */
     public static void saveUsers() {
         JSONArray usersJSON = new JSONArray();
-        ArrayList<User> users = UserList.getInstance().getAllUsers();
+        ArrayList<User> users = UserList.getInstance().getUserList();
 
         for (User user: users) {
             JSONObject userJSON = new JSONObject();
