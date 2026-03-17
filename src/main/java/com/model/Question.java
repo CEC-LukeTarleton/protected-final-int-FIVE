@@ -3,13 +3,14 @@ package com.model;
 import java.util.ArrayList;
 import java.util.UUID;
 
-
 /**
- * The Question class represents a coding question in the system.
- * It contains attributes such as title, description, category, language, and difficulty level.
- * The class also includes methods for managing comments and sections related to the question.
+ * The Question class represents a coding question in the system. It contains
+ * attributes such as title, description, category, language, and difficulty
+ * level. The class also includes methods for managing comments and sections
+ * related to the question.
  */
 public class Question {
+
     // Protected attributes
     protected String username;
     protected String title;
@@ -32,30 +33,31 @@ public class Question {
     /**
      * Constructs a new Question instance.
      *
-     * @param title         display's title of the question
-     * @param description   the text description of the question
-     * @param category      the category the question belongs to
-     * @param language      the programming language associated with the question
-     * @param questionName  a unique name for the question
-     * @param goalTime      the recommended time to solve the question
-     * @param difficulty    the difficulty level of the question
-     * @param source        the origin of the question
-     * @param validCompany  whether the question is verified as a real company question
-     * @param course        the course associated with the question, if applicable
-     * @param id2 
+     * @param title display's title of the question
+     * @param description the text description of the question
+     * @param category the category the question belongs to
+     * @param language the programming language associated with the question
+     * @param questionName a unique name for the question
+     * @param goalTime the recommended time to solve the question
+     * @param difficulty the difficulty level of the question
+     * @param source the origin of the question
+     * @param validCompany whether the question is verified as a real company
+     * question
+     * @param course the course associated with the question, if applicable
+     * @param id2
      */
     public Question(String username,
-                    String title,
-                    String description,
-                    Category category,
-                    Language language,
-                    String questionName,
-                    GoalTime goalTime,
-                    Difficulty difficulty,
-                    String source,
-                    boolean validCompany,
-                    Course course, UUID id2
-                    ) {
+            String title,
+            String description,
+            Category category,
+            Language language,
+            String questionName,
+            GoalTime goalTime,
+            Difficulty difficulty,
+            String source,
+            boolean validCompany,
+            Course course, UUID id2
+    ) {
 
         this.username = username;
         this.title = title;
@@ -75,6 +77,7 @@ public class Question {
         this.sections = new ArrayList<>();
         this.comments = new ArrayList<>();
     }
+
     public Question(Question question) {
         this.username = question.username;
         this.title = question.title;
@@ -131,7 +134,7 @@ public class Question {
     public boolean isValidCompany() {
         return validCompany;
     }
-    
+
     public Course getCourse() {
         return course;
     }
@@ -139,9 +142,6 @@ public class Question {
     public String getID() {
         return id.toString();
     }
-
-    
-
 
     // Comment methods
     public double displayCommentCount() {
@@ -218,7 +218,6 @@ public class Question {
     }
 
     // Section methods
-
     public ArrayList<Solution> getSolutions() {
         return solutions;
     }
@@ -227,10 +226,8 @@ public class Question {
     /*
     Make filter/sort for Solutions based on language, difficulty, company, course for Solution since they're being listed under Question.
     (For our instance, the Question class is acting as both a single question and an array/list of solutions, hense our need for sorters/filters!.)
-    */
-    
+     */
     public ArrayList<Section> getSections() {
         return sections;
     }
 }
-

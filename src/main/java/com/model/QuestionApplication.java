@@ -6,6 +6,7 @@ import java.util.UUID;
 
 //************** were gonna have to redo this class; the questionApp is just the facade--it can't have logic, ill just redo the logins for now
 public class QuestionApplication {
+
     // Private attributes
     private QuestionList questionList;
     private UserList userList;
@@ -43,7 +44,7 @@ public class QuestionApplication {
         return allQuestions;
     }
 
-    public ArrayList<Question> findQuestionByDifficulty(Difficulty difficulty) {
+    public Question findQuestionByDifficulty(Difficulty difficulty) {
         return QuestionList.getInstance().findQuestionByDifficulty(difficulty);
     }
 
@@ -71,7 +72,7 @@ public class QuestionApplication {
 
     public User loginAccount(String username, String password) {
         User user = UserList.getInstance().getUser(username, password);
-        
+
         if (user != null) {
             this.currentUser = user;
             return this.currentUser;
@@ -81,7 +82,7 @@ public class QuestionApplication {
 
     public User loginAccount(UUID id, String password) {
         UserList userList = UserList.getInstance();
-        for (User user : userList.getInstance().getAllUsers()) {
+        for (User user : userList.getInstance().getUserList()) {
             if (user.getGenUUID().equals(id) && user.getPassword().equals(password)) {
                 this.currentUser = user;
                 return user;
@@ -92,14 +93,14 @@ public class QuestionApplication {
 
     public boolean logout() {
         DataWriter dataWriter = new DataWriter();
-        
+
         if (currentUser != null) {
             currentUser = null;
             dataWriter.saveUsers();
             dataWriter.saveQuestions();
             return true;
         }
-        
+
         return false;
     }
 
@@ -140,7 +141,7 @@ public class QuestionApplication {
         return null;
     }
 
-    public Solution findSolutionByLanguage(String language) {
+    public Solution findSolutionByLanguage(Language language) {
         return QuestionList.getInstance().findSolutionByLanguage(language);
     }
 

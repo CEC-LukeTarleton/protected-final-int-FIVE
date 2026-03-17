@@ -3,6 +3,7 @@ package com.model;
 import java.util.ArrayList;
 
 public class QuestionList {
+
     private static QuestionList instance;
     private ArrayList<Question> questionList;
 
@@ -17,6 +18,7 @@ public class QuestionList {
 
     /**
      * Returns the single & current instance of QuestionList.
+     *
      * @return The instance of QuestionList.
      */
     public static QuestionList getInstance() {
@@ -34,9 +36,10 @@ public class QuestionList {
             System.out.println(question);
         }
     }
-    
+
     /**
      * Returns a list of all questions in the QuestionList.
+     *
      * @return A complete list of all questions found within QuestionList.
      */
     public ArrayList<Question> getQuestionList() {
@@ -44,7 +47,9 @@ public class QuestionList {
     }
 
     /**
-     * Adds a new question to the list. Before adding, it checks if a question with the same ID already exists in the list.
+     * Adds a new question to the list. Before adding, it checks if a question
+     * with the same ID already exists in the list.
+     *
      * @param question The question to be added to the list.
      */
     public void addQuestion(Question question) {
@@ -59,7 +64,9 @@ public class QuestionList {
     }
 
     /**
-     * Removes a question from the list based on its ID. If a question with the specified ID is found, it will be removed from the list.
+     * Removes a question from the list based on its ID. If a question with the
+     * specified ID is found, it will be removed from the list.
+     *
      * @param question The question to be removed from the list.
      */
     public void removeQuestion(Question question) {
@@ -72,7 +79,7 @@ public class QuestionList {
     }
 
     public ArrayList<Question> editQuestion(Question newQuestion) {
-        for (int i = 0; i < questionList.size(); i++ ) {
+        for (int i = 0; i < questionList.size(); i++) {
             if (questionList.get(i).getID().equals(newQuestion.getID())) {
                 questionList.set(i, newQuestion);
                 addQuestion(newQuestion);
@@ -84,12 +91,13 @@ public class QuestionList {
 
     /**
      * Finds a single question by its title.
+     *
      * @param title The title of the question to find.
      * @return The question if found, otherwise null.
      */
     public Question findQuestionByTitle(String title) {
         for (Question question : QuestionList.getInstance().getQuestionList()) {
-            if(question.getTitle().equalsIgnoreCase(title)) {
+            if (question.getTitle().equalsIgnoreCase(title)) {
                 return question;
             }
         }
@@ -106,6 +114,15 @@ public class QuestionList {
         return null;
     }
 
+    /**
+     * Finds a question by its programming language. It iterates through all
+     * questions in the QuestionList and checks if the language of each question
+     * matches the specified language.
+     *
+     * @param language The programming language to search for in the questions.
+     * @return The first question found that matches the specified language, or
+     * null if nonexistent.
+     */
     public Question findQuestionByLanguage(Language language) {
         for (Question question : QuestionList.getInstance().getQuestionList()) {
             if (question.getLanguage().equals(language)) {
@@ -115,6 +132,15 @@ public class QuestionList {
         return null;
     }
 
+    /**
+     * Finds a question by its goal time. It iterates through all questions in
+     * the QuestionList and checks if the goal time of each question matches the
+     * specified goal time.
+     *
+     * @param goalTime The goal time to search for in the questions.
+     * @return The first question found that matches the specified goal time, or
+     * null if nonexistent.
+     */
     public Question findQuestionByGoalTime(GoalTime goalTime) {
         for (Question question : QuestionList.getInstance().getQuestionList()) {
             if (question.getGoalTime().equals(goalTime)) {
@@ -124,6 +150,15 @@ public class QuestionList {
         return null;
     }
 
+    /**
+     * Finds a question by its difficulty. It iterates through all questions in
+     * the QuestionList and checks if the difficulty of each question matches
+     * the specified difficulty.
+     *
+     * @param difficulty The difficulty level to search for in the questions.
+     * @return The first question found that matches the specified difficulty,
+     * or null if nonexistent.
+     */
     public Question findQuestionByDifficulty(Difficulty difficulty) {
         for (Question question : QuestionList.getInstance().getQuestionList()) {
             if (question.getDifficulty().equals(difficulty)) {
@@ -133,6 +168,15 @@ public class QuestionList {
         return null;
     }
 
+    /**
+     * Finds a question by its source. It iterates through all questions in the
+     * QuestionList and checks if the source of each question matches the
+     * specified source.
+     *
+     * @param source The source to search for in the questions.
+     * @return The first question found that matches the specified source, or
+     * null if nonexistent.
+     */
     public Question findQuestionBySource(String source) {
         for (Question question : QuestionList.getInstance().getQuestionList()) {
             if (question.getSource().equals(source)) {
@@ -142,6 +186,15 @@ public class QuestionList {
         return null;
     }
 
+    /**
+     * Finds a question by its associated course. It iterates through all
+     * questions in the QuestionList and checks if the course of each question
+     * matches the specified course.
+     *
+     * @param course The course to search for in the questions.
+     * @return The first question found that matches the specified course, or
+     * null if nonexistent.
+     */
     public Question findQuestionByCourse(String course) {
         for (Question question : QuestionList.getInstance().getQuestionList()) {
             if (question.getCourse().equals(course)) {
@@ -152,24 +205,24 @@ public class QuestionList {
     }
 
     public ArrayList<Question> filterQuestion(ArrayList<Question> questions,
-                                            String title,
-                                            Category category,
-                                            Language language,
-                                            Difficulty difficulty) {
+            String title,
+            Category category,
+            Language language,
+            Difficulty difficulty) {
         return null;
     }
 
     public String sortTitle(ArrayList<Question> questions) {
         for (Question question : questions) {
             int n = question.getTitle().length();
-            for (int i = 0; i < n-1; i++) {
-                for (int j = 0; j < n-i-1; j++) {
+            for (int i = 0; i < n - 1; i++) {
+                for (int j = 0; j < n - i - 1; j++) {
                     // Compare titles of two adjacent question objects
-                    if (questions.get(j).getTitle().compareToIgnoreCase(questions.get(j+1).getTitle()) > 0) {
+                    if (questions.get(j).getTitle().compareToIgnoreCase(questions.get(j + 1).getTitle()) > 0) {
                         // Swap question objects in the arraylist
                         Question temp = questions.get(j);
-                        questions.set(j, questions.get(j+1));
-                        questions.set(j+1, temp);
+                        questions.set(j, questions.get(j + 1));
+                        questions.set(j + 1, temp);
                     }
                 }
             }
@@ -180,14 +233,14 @@ public class QuestionList {
     public String sortCourse(ArrayList<Question> questions) {
         for (Question question : questions) {
             int n = questions.size();
-            for (int i = 0; i < n-1; i++) {
-                for (int j = 0; j < n-i-1; j++) {
+            for (int i = 0; i < n - 1; i++) {
+                for (int j = 0; j < n - i - 1; j++) {
                     // Compare courses of two adjacent question objects
-                    if (questions.get(j).getCourse().compareTo(questions.get(j+1).getCourse()) > 0) {
+                    if (questions.get(j).getCourse().compareTo(questions.get(j + 1).getCourse()) > 0) {
                         // Swap question objects in the arraylist
                         Question temp = questions.get(j);
-                        questions.set(j, questions.get(j+1));
-                        questions.set(j+1, temp);
+                        questions.set(j, questions.get(j + 1));
+                        questions.set(j + 1, temp);
                     }
                 }
             }
@@ -197,14 +250,15 @@ public class QuestionList {
 
     /**
      * Sorts the questions list by programming language
+     *
      * @param questions
      * @return The language of the first question
      */
     public Language sortLang(ArrayList<Question> questions) {
         int n = questions.size();
-        for (int i = 0; i < n-1; i++) {
+        for (int i = 0; i < n - 1; i++) {
             for (int j = 0; j < n - i - 1; j++) {
-                if (questions.get(j).getLanguage().compareTo(questions.get(j+1).getLanguage()) > 0) {
+                if (questions.get(j).getLanguage().compareTo(questions.get(j + 1).getLanguage()) > 0) {
                     Question temp = questions.get(j);
                     questions.set(j, questions.get(j + 1));
                     questions.set(j + 1, temp);
@@ -217,9 +271,9 @@ public class QuestionList {
 
     public GoalTime sortTime(ArrayList<Question> questions) {
         int n = questions.size();
-        for (int i = 0; i < n-1; i++) {
+        for (int i = 0; i < n - 1; i++) {
             for (int j = 0; j < n - i - 1; j++) {
-                if (questions.get(j).getGoalTime().compareTo(questions.get(j+1).getGoalTime()) > 0) {
+                if (questions.get(j).getGoalTime().compareTo(questions.get(j + 1).getGoalTime()) > 0) {
                     Question temp = questions.get(j);
                     questions.set(j, questions.get(j + 1));
                     questions.set(j + 1, temp);
@@ -229,11 +283,17 @@ public class QuestionList {
         return questions.isEmpty() ? null : questions.get(0).getGoalTime();
     }
 
+    /**
+     * Sorts the questions list by difficulty level
+     *
+     * @param questions The list of questions to be sorted
+     * @return
+     */
     public Difficulty sortDiffculty(ArrayList<Question> questions) {
         int n = questions.size();
-        for (int i = 0; i < n-1; i++) {
+        for (int i = 0; i < n - 1; i++) {
             for (int j = 0; j < n - i - 1; j++) {
-                if (questions.get(j).getDifficulty().compareTo(questions.get(j+1).getDifficulty()) > 0) {
+                if (questions.get(j).getDifficulty().compareTo(questions.get(j + 1).getDifficulty()) > 0) {
                     Question temp = questions.get(j);
                     questions.set(j, questions.get(j + 1));
                     questions.set(j + 1, temp);
@@ -241,6 +301,146 @@ public class QuestionList {
             }
         }
         return questions.isEmpty() ? null : questions.get(0).getDifficulty();
+    }
+
+    /**
+     * Finds a solution by its content. It iterates through all questions and
+     * their associated solutions, checking if the solution's content matches
+     * the specified content.
+     *
+     * @param content The content to search for in the solutions.
+     * @return The first solution found that matches the specified content, or
+     * null if no such
+     */
+    public Solution findSolutionByContent(String content) {
+        for (Question question : QuestionList.getInstance().getQuestionList()) {
+            for (Solution solution : question.getSolutions()) {
+                if (solution.getContent().equals(content)) {
+                    return solution;
+                }
+            }
+        }
+        return null;
+    }
+
+    /**
+     * Finds a solution by its username. It iterates through all questions and
+     * their associated solutions, checking if the solution's username matches
+     * the specified username.
+     *
+     * @param username The username to search for in the solutions.
+     * @return The first solution found that matches the specified username, or
+     * null if no such solution exists.
+     */
+    public Solution findSolutionByUsername(String username) {
+        for (Question question : QuestionList.getInstance().getQuestionList()) {
+            for (Solution solution : question.getSolutions()) {
+                if (solution.getUsername().equals(username)) {
+                    return solution;
+                }
+            }
+        }
+        return null;
+    }
+
+    /**
+     * Finds a solution by its rating. It iterates through all questions and
+     * their associated solutions, checking if the solution's rating matches the
+     * specified rating.
+     *
+     * @param rating The rating to search for in the solutions.
+     * @return The first solution found that matches the specified rating, or
+     * null if no such solution exists.
+     */
+    public Solution findSolutionByRating(double rating) {
+        for (Question question : QuestionList.getInstance().getQuestionList()) {
+            for (Solution solution : question.getSolutions()) {
+                if (solution.getRating() == rating) {
+                    return solution;
+                }
+            }
+        }
+        return null;
+    }
+
+    /**
+     * Finds a solution by its associated question. It iterates through all
+     * questions and their associated solutions, checking if the solution
+     * belongs to the specified question.
+     *
+     * @param question The question to search for in the solutions.
+     * @return The first solution found that is associated with the specified
+     * question, or null if no such solution exists.
+     */
+    public Solution findSolutionByLanguage(Language language) {
+        for (Question question : QuestionList.getInstance().getQuestionList()) {
+            for (Solution solution : question.getSolutions()) {
+                if (solution.getLanguage().equals(language)) {
+                    return solution;
+                }
+            }
+        }
+        return null;
+    }
+
+    /**
+     * Finds a solution by difficulty. It iterates through all questions and
+     * their associated solutions, checking if the solution's difficulty matches
+     * the specified difficulty.
+     *
+     * @param difficulty The difficulty level to search for in the solutions.
+     * @return The first solution found that matches the specified difficulty,
+     * or null if no such solution exists.
+     */
+    public Solution findSolutionByDifficulty(Difficulty difficulty) {
+        for (Question question : QuestionList.getInstance().getQuestionList()) {
+            for (Solution solution : question.getSolutions()) {
+                if (solution.getDifficulty().equals(difficulty)) {
+                    return solution;
+                }
+            }
+        }
+        return null;
+    }
+
+    /**
+     * Finds a solution by company name. It iterates through all questions and
+     * their associated solutions, checking if the solution's content contains
+     * the specified company name.
+     *
+     * @param company The company name to search for in the solutions.
+     * @return The first solution found that contains the specified company
+     * name, or null if no such solution exists.
+     */
+    public Solution findSolutionByCompany(String company) {
+        for (Question question : QuestionList.getInstance().getQuestionList()) {
+            for (Solution solution : question.getSolutions()) {
+                if (solution.getContent().contains(company)) {
+                    return solution;
+                }
+            }
+        }
+        return null;
+    }
+
+    /**
+     * Finds a solution by course name. It iterates through all questions and
+     * their associated solutions, checking if the solution's content contains
+     * the specified course name.
+     *
+     * @param course The course name to search for in the solutions.
+     * @return The first solution found that contains the specified course name,
+     * or null if no
+     */
+    public Solution findSolutionByCourse(String course) {
+        for (Question question : QuestionList.getInstance().getQuestionList()) {
+            for (Solution solution : question.getSolutions()) {
+                if (solution.getContent().contains(course)) {
+                    return solution;
+                }
+            }
+        }
+        return null;
     }
 
 }

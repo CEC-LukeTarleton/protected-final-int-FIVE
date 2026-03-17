@@ -5,8 +5,8 @@ import java.util.ArrayList;
 import java.util.UUID;
 
 // Hello
+public class User {
 
-public class User{
     // Attributes
     private String username;
     private String password;
@@ -16,7 +16,6 @@ public class User{
     private Roles Roles;
     private UUID id;
     private LocalDate DOB;
-    
 
     // Constructor
     public User(String username, String password, String email, String USCID, LocalDate DOB, Roles Roles) {
@@ -32,6 +31,7 @@ public class User{
 
     /**
      * If the user already has a UUID, read in that UUID.
+     *
      * @param id
      * @param username
      * @param password
@@ -50,11 +50,12 @@ public class User{
         this.Roles = Roles;
         this.favoriteQuestion = new ArrayList<>();
 
-        
     }
 
     /**
-     * A user may not be a USC student, so overload a constructor that accounts for that.
+     * A user may not be a USC student, so overload a constructor that accounts
+     * for that.
+     *
      * @param id
      * @param username
      * @param password
@@ -70,14 +71,17 @@ public class User{
         this.DOB = DOB;
         this.Roles = Roles;
         this.favoriteQuestion = new ArrayList<>();
-        
+
     }
+
     // Account Login Methods (Overloaded)
     /**
      * Allows a user to log in using their username and password.
+     *
      * @param username the username of the user
      * @param password the password of the user
-     * @return the User object if the username and password match, null otherwise
+     * @return the User object if the username and password match, null
+     * otherwise
      */
     public User loginAccount(String username, String password) {
         return UserList.getInstance().getUser(username, password);
@@ -85,6 +89,7 @@ public class User{
 
     /**
      * Allows a user to log in using their email and password.
+     *
      * @param email the email of the user
      * @param password the password of the user
      * @return true if the email and password match, false otherwise
@@ -95,6 +100,7 @@ public class User{
 
     /**
      * Allows a user to log in using their USCID and password.
+     *
      * @param USCID the USC ID of the user
      * @param password the password of the user
      * @return true if the USCID and password match, false otherwise
@@ -105,6 +111,7 @@ public class User{
 
     /**
      * Creates a new account for the user with the provided information.
+     *
      * @param username the username of the user
      * @param password the password of the user
      * @param DOB the date of birth of the user
@@ -125,6 +132,7 @@ public class User{
 
     /**
      * Overloaded mkAccount method for users who are not USC students.
+     *
      * @param username the username of the user
      * @param password the password of the user
      * @param DOB the date of birth of the user
@@ -143,7 +151,9 @@ public class User{
     }
 
     /**
-     * Checks if the provided username or email and password match the user's credentials.
+     * Checks if the provided username or email and password match the user's
+     * credentials.
+     *
      * @param nameOrEmail the username or email of the user
      * @param password the password of the user
      * @return true if the credentials match, false otherwise
@@ -157,6 +167,7 @@ public class User{
 
     /**
      * Checks if the provided UUID and password match the user's credentials.
+     *
      * @param id the UUID of the user
      * @param password the password of the user
      * @return true if the credentials match, false otherwise
@@ -175,6 +186,7 @@ public class User{
     // Getters
     /**
      * Returns the username of the user.
+     *
      * @return the username of the user
      */
     public String getUsername() {
@@ -183,6 +195,7 @@ public class User{
 
     /**
      * Returns the email of the user.
+     *
      * @return the email of the user
      */
     public String getEmail() {
@@ -191,6 +204,7 @@ public class User{
 
     /**
      * Returns the password of the user.
+     *
      * @return the password of the user
      */
     public String getPassword() {
@@ -199,6 +213,7 @@ public class User{
 
     /**
      * Returns the USCID of the user.
+     *
      * @return the USCID of the user
      */
     public String getUSCID() {
@@ -207,6 +222,7 @@ public class User{
 
     /**
      * Returns the UUID of the user.
+     *
      * @return the UUID of the user
      */
     public UUID getGenUUID() {
@@ -215,6 +231,7 @@ public class User{
 
     /**
      * Returns the date of birth of the user.
+     *
      * @return the date of birth of the user
      */
     public LocalDate getDOB() {
@@ -223,6 +240,7 @@ public class User{
 
     /**
      * Returns the role of the user.
+     *
      * @return the role of the user
      */
     public Roles getRole() {
@@ -231,7 +249,7 @@ public class User{
 
     // Favorite Question Methods
     public void addFavoriteQuestion(Question question) {
-        if(!favoriteQuestion.contains(question)) {
+        if (!favoriteQuestion.contains(question)) {
             favoriteQuestion.add(question);
         }
     }
@@ -241,7 +259,13 @@ public class User{
     }
 
     public ArrayList<Question> viewFavoriteQuestion(Question question) {
-        return new ArrayList<>(favoriteQuestion);
+        ArrayList<Question> questions = new ArrayList<>();
+        for (Question q : favoriteQuestion) {
+            if (q.equals(question)) {
+                questions.add(q);
+            }
+        }
+        return questions;
     }
 
     public ArrayList<Question> getFavoriteQuestions() {
@@ -251,12 +275,13 @@ public class User{
     /**
      * Returns the question that appears immediately before the given question
      * in the user's viewing history.
+     *
      * @param question
      * @return
      */
     public Question getPreviousQuestion(Question question) {
         int index = favoriteQuestion.indexOf(question);
-        if(index > 0) {
+        if (index > 0) {
             return favoriteQuestion.get(index - 1);
         }
         return null;
@@ -272,24 +297,24 @@ public class User{
     }
 
     public void approveUser(User user) {
-        if(isAdmin() || user == null)
+        if (isAdmin() || user == null) {
             return;
+        }
         if (user.getRole() == Roles.STUDENT) {
             user.Roles = Roles.USER;
         }
     }
 
     public void removeUser(User toRemove) {
-        if(isAdmin()) {
+        if (isAdmin()) {
             UserList.getInstance().removeUser(toRemove);
         }
     }
 
     public void verifySolution(Question question) {
-        if(isAdmin() || isEditor()) {
+        if (isAdmin() || isEditor()) {
             // code to verify solution
         }
     }
 
 }
-
