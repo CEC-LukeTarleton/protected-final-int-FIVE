@@ -89,6 +89,10 @@ public class Comment {
         return this.replies;
     }
 
+    /**
+     * Gets the unqiue comment ID
+     * @return The int count of downvotes
+     */
     public int getID() {
         return comID;
     }
@@ -115,6 +119,10 @@ public class Comment {
         return true;
     }
 
+    /**
+     * Gets a list of nested reply comments
+     * @return An ArrayList containing replies for a Comment
+     */
     public ArrayList<Comment> getReplies() {
         return replies;
     }
