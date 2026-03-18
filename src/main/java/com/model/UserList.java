@@ -114,13 +114,8 @@ public class UserList {
      * @param email the email of the user
      */
     public void mkAccount(String username, String password, LocalDate DOB, String email) {
-        this.username = username;
-        this.password = password;
-        this.email = email;
-        this.USCID = null;
-
-        UserList userList = UserList.getInstance();
-        User newUser = new User(username, password, email, USCID, DOB, Roles.USER);
+        
+        User newUser = new User(username, password, email, DOB, Roles.USER);
         userList.addUser(newUser);
         DataWriter.saveUsers();
     }

@@ -17,17 +17,6 @@ public class User {
     private UUID id;
     private LocalDate DOB;
 
-    // Constructor
-    public User(String username, String password, String email, String USCID, LocalDate DOB, Roles Roles) {
-        this.id = UUID.randomUUID(); //generate a new UUID if the user doesn't already have one
-        this.username = username;
-        this.password = password;
-        this.email = email;
-        this.USCID = USCID;
-        this.Roles = Roles;
-        this.favoriteQuestion = new ArrayList<>();
-        this.DOB = DOB;
-    }
 
     /**
      * If the user already has a UUID, read in that UUID.
@@ -41,7 +30,13 @@ public class User {
      * @param Roles
      */
     public User(UUID id, String username, String password, String email, String USCID, LocalDate DOB, Roles Roles) {
-        this.id = id; //read in the UUID already assigned with this user.
+
+        if (id == null) {
+            this.id = UUID.randomUUID(); //generate a new UUID if the user doesn't have one already.
+        } else {
+            this.id = id; //read in the UUID already assigned with this user.
+        }
+        
         this.username = username;
         this.password = password;
         this.email = email;
