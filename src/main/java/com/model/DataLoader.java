@@ -187,6 +187,32 @@ public class DataLoader extends DataConstants {
             System.out.println("Source: " + ques.getSource());
             System.out.println("----------------------");
 
+            for(Solution sol : ques.getSolutions()) { //for each solution in question, print out their info to test if it works
+                System.out.println("Solution Username: " + sol.getUsername());
+                System.out.println("Solution Content: " + sol.getContent());
+                System.out.println("Solution Language: " + sol.getLanguage());
+                System.out.println("Solution Difficulty: " + sol.getDifficulty());
+                System.out.println("Solution Image: " + sol.getImage());
+                System.out.println("Solution Rating: " + sol.getRating());
+                System.out.println("----------------------");
+
+                for(Comment comment : sol.getComments()) { //for each comment in solution, print out their info to test if it works
+                    System.out.println("Comment Username: " + comment.getUsername());
+                    System.out.println("Comment Content: " + comment.getContent());
+                    System.out.println("Comment Rating: " + comment.getUpvotes()); //maybe change this to rating instead of upvotes/downvotes?
+                    System.out.println("----------------------");
+                }
+            }
+
+            System.out.println("Comments: ");
+            for (Comment comment : ques.getComments()) { //for each comment in question, print out their info to test if it works
+                System.out.println("Comment Username: " + comment.getUsername());
+                System.out.println("Comment Content: " + comment.getContent());
+                System.out.println("Comment Upvotes: " + comment.getUpvotes());
+                System.out.println("Comment Downvotes: " + comment.getDownvotes());
+                System.out.println("----------------------");
+            }
+
         }
 
     }
