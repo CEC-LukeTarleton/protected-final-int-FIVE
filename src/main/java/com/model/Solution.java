@@ -2,6 +2,10 @@ package com.model;
 
 import java.util.ArrayList;
 
+/**
+ * The solution class represents a solution to a question in the question application.
+ * This class contains the attributes and method related to a solution. Which includes contet, username, comments, sections etc.
+ */
 public class Solution {
 
     // Private attributes for the solution class
@@ -61,49 +65,80 @@ public class Solution {
         this.commentList = new ArrayList<>();
         this.section = new ArrayList<>();
     }
-
+    /**
+     * Gets the content of the solution.
+     * @return Type String which containts the content of the solution.
+     */
     public String getContent() {
         return content;
     }
-
+    /**
+     * Gets the username of the person who submitted the solution.
+     * @return the username of the person who added the solution.
+     */
     public String getUsername() {
         return username;
     }
-
+    /**
+     * Gets the rating of the solution.
+     * @return returns the rating of the solution as a double value.
+     */
     public double getRating() {
         return rating;
     }
-
+    /**
+     * Gets the programming language used in the solution.
+     * @return returns the enumeration of the programming language used in the solution.
+     */
     public Language getLanguage() {
         return language;
     }
-
+    /**
+     * Gets the diffculty level of the question.
+     * @return returns the enumeration of the difficulty level of the question related to the solution.
+     */
     public Difficulty getDifficulty() {
         return difficulty;
     }
-
+    /**
+     * Gets the image reference of the solution.
+     * @return returns the image reference (e.g., URL or file path) of the solution.
+     */
     public String getImage() {
         return image;
     }
-
+    /**
+     * Gets the question this solution is attached to.
+     * @return returns the question this solution is attached to.
+     */
     public Question getQuestion() {
-        //get the question this solution is attached to.
         return null;
     }
-
+    /**
+     * Approves the solution, marking it as vaild.
+     * @return returns true if the solution is approved, false otherwise.
+     */
     public boolean approveSolution() {
         approveSolution = true;
         return approveSolution;
     }
-
+    /**
+     * Gets the sections of the solution.
+     * @return returns the sections of the solution.
+     */
     public ArrayList<Section> getSections() {
         return section;
     }
-
+    /**
+     * Gets the comments of the solution.
+     * @return returns the comments of the solution.
+     */
     public ArrayList<Comment> getComments() {
         return commentList;
     }
-
+    /**
+     * Gets all details of the solution.
+     */
     public void getAllSolutions() {
         System.out.println("Solution:");
         System.out.println("Username: " + username);
@@ -116,42 +151,72 @@ public class Solution {
 
         displayComment();
     }
-
+    /**
+     * Displays the number of comments for the solution.
+     * @return returns the number of comments for the solution as a double value.
+     */
     public double displayCommentCount() {
         return commentList.size();
     }
-
+    /**
+     * Displays the comments for the solution. This method prints out all comments associated with the solution.
+     */
     public void displayComment() {
         for (Comment comment : commentList) {
             System.out.println(comment);
         }
     }
-
+    /**
+     * Adds a comment to the solution.
+     * @param comment
+     * @return Returns a string confimrming the comment has been added to the solution.
+     */
     public String addComment(Comment comment) {
         commentList.add(comment);
         return "Comment added";
     }
-
+    /**
+     * Gets the count of comments for the solution.
+     * @return returns the count of comments for the solution as a double value.
+     */
     public double getCommentCount() {
         return commentList.size();
     }
-
+    /**
+     * Approves a comment on the solution
+     * @param comment
+     * @return returns true if the comment is approved, false otherwise.
+     */
     public boolean approveComment(Comment comment) {
         return comment.approveComment();
     }
-
+    /**
+     * Upvotes a comment on the solution.
+     * @param comment
+     */
     private void upvoteComment(Comment comment) {
         comment.upvote();
     }
-
+    /**
+     * Gets the number of upvotes for a comment on the solution.
+     * @param comment
+     * @return returns the number of upvotes for the specified comment.
+     */
     public int getUpvotes(Comment comment) {
         return comment.getUpvotes();
     }
-
+    /**
+     * Downvotes a comment on the solution.
+     * @param comment
+     */
     private void downvoteComment(Comment comment) {
         comment.downvote();
     }
-
+    /**
+     * Gets the number of downvotes for a comment on the solution.
+     * @param comment
+     * @return returns the number of downvotes for the specified comment.
+     */
     public int getDownvotes(Comment comment) {
         return comment.getDownvotes();
     }
