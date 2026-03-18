@@ -32,6 +32,8 @@ public class UserList {
      * found.
      */
     public User getUser(String userName, String userPassword) {
+        //since the first thing we check for will always be a string, and username, email, and USCID
+        //are all strings, check for all 3 of these in here.
         for (User user : users) {
             if (user.getUsername().equals(userName)) { //if you can find the username, then check if the password matches, if it does return user.
                 if (user.getPassword().equals(userPassword)) {
@@ -39,8 +41,24 @@ public class UserList {
                 }
 
             }
+            //if you can't find the username, maybe they tried to log in with email instead::: 
+
+            if (user.getEmail().equals(userName)) {
+                if (user.getPassword().equals(userPassword)) {
+                    return user;
+                }
+
+            }
+
+            //if you can't find email. try USCID:::
+            if (user.getUSCID().equals(userName)) { 
+                if (user.getPassword().equals(userPassword)) {
+                    return user;
+                }
+            }
+
         }
-        return null;
+        return null; //if you can't find the username, email, or USCID, return null.
     }
 
     /**
@@ -89,7 +107,7 @@ public class UserList {
         users.remove(user);
     }
 
-      /**
+    /**
      * Creates a new account for the user with the provided information.
      *
      * @param username the username of the user
@@ -98,9 +116,9 @@ public class UserList {
      * @param email the email of the user
      * @param USCID the USC ID of the user
      */
-    public void mkAccount(String username, String password, LocalDate DOB, String email, String USCID) {
+    public void mkAccount(UUID id, String username, String password, LocalDate DOB, String email, String USCID) {
 
-        User newUser = new User(username, password, email, USCID, DOB, Roles.USER);
+        User newUser = new User(id, username, password, email, USCID, DOB, Roles.USER);
         userList.addUser(newUser);
         DataWriter.saveUsers();
     }
@@ -113,12 +131,11 @@ public class UserList {
      * @param DOB the date of birth of the user
      * @param email the email of the user
      */
-    public void mkAccount(String username, String password, LocalDate DOB, String email) {
-        
-        User newUser = new User(username, password, email, DOB, Roles.USER);
+    public void mkAccount(UUID id, String username, String password, LocalDate DOB, String email) {
+
+        User newUser = new User(id, username, password, email, DOB, Roles.USER);
         userList.addUser(newUser);
         DataWriter.saveUsers();
     }
-
 
 }

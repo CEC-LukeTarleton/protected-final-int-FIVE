@@ -31,7 +31,7 @@ public class QuestionUI {
 		}
 
 
-		queApp.mkAccount("daguyz", "friedcatfish", LocalDate.of(2005, 12, 14), "daguyz@gmail.com", "U798034421");
+		queApp.mkAccount("neif", "whatiwant", LocalDate.of(2005, 12, 14), "nifemi@gmail.com", "U123456789");
 
 		queApp.logout();
 		System.out.println("User has logged out.");

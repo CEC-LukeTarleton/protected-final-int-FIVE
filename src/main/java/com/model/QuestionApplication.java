@@ -60,13 +60,29 @@ public class QuestionApplication {
     }
 
     // Account methods
+
+    /**
+     * mkAccount method for usc students.
+     * @param username
+     * @param password
+     * @param DOB
+     * @param email
+     * @param USCID
+     */
     public void mkAccount(String username, String password, LocalDate DOB, String email, String USCID) {
-        UserList.getInstance().mkAccount(username, password, DOB, email, USCID); //call userlist mk account method if account is made with USCID
+        UserList.getInstance().mkAccount(null, username, password, DOB, email, USCID); //call userlist mk account method if account is made with USCID
 
     }
 
+    /**
+     * Overloaded mkAccount method for non usc students.
+     * @param username
+     * @param password
+     * @param DOB
+     * @param email
+     */
     public void mkAccount(String username, String password, LocalDate DOB, String email) {
-        UserList.getInstance().mkAccount(username, password, DOB, email); //call userlist mk account method if account is made without USCID
+        UserList.getInstance().mkAccount(null, username, password, DOB, email); //call userlist mk account method if account is made without USCID
     }
 
     public User loginAccount(String username, String password) {

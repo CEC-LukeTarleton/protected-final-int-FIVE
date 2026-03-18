@@ -2,7 +2,6 @@ package com.model;
 
 import java.io.FileReader;
 import java.time.LocalDate;
-import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.UUID;
 
@@ -39,10 +38,9 @@ public class DataLoader extends DataConstants {
                 UUID id = UUID.fromString(((String) personJSON.get(USER_ID)));
 
                 String dobString = (String) personJSON.get(USER_DOB); //parse dob
-                DateTimeFormatter formatter = DateTimeFormatter.ofPattern("M/d/yyyy"); //FORMAT the DOB string to match the pattern desired mm/dd/yyyy.
-                LocalDate dob = LocalDate.parse(dobString, formatter); //convert string to LocalDate for dob
+                LocalDate dob = LocalDate.parse(dobString); //convert string to LocalDate for dob
 
-                User user = new User(username, password, email, USCID, dob, role);
+                User user = new User(id, username, password, email, USCID, dob, role);
                 users.add(user);
             }
 
@@ -110,7 +108,6 @@ public class DataLoader extends DataConstants {
                         question.addComment(comment);
                     }
                 }
-                
 
                 //LOAD SOLUTIONS
                 JSONArray solutionsJSON = (JSONArray) questionJSON.get(QUESTION_SOLUTIONS);
@@ -127,12 +124,10 @@ public class DataLoader extends DataConstants {
                             String diffFromSol = (String) solutionJSON.get(QUESTION_SOLUTION_DIFFICULTY);
                             Difficulty diffString = Difficulty.valueOf(diffFromSol); //convert string to enum for difficulty in solution
 
-
                             String imStringSol = (String) solutionJSON.get(QUESTION_SOLUTION_IMAGE);
                             Double rating = Double.parseDouble((String) solutionJSON.get(QUESTION_SOLUTION_RATING)); //get rating as double for solution
 
-
-                            Solution solution = new Solution(code, solutionUsername, languageSol, diffString, imStringSol, rating); 
+                            Solution solution = new Solution(code, solutionUsername, languageSol, diffString, imStringSol, rating);
 
                             //comments for each solution
                             JSONArray solCommentsJSON = (JSONArray) solutionJSON.get(QUESTION_SOLUTION_COMMENT);
@@ -156,13 +151,12 @@ public class DataLoader extends DataConstants {
                         e.printStackTrace();
                     }
 
-                    
                 }
-        
+
                 questions.add(question);
             }
             return questions;
-        }catch (Exception e){
+        } catch (Exception e) {
             e.printStackTrace();
         }
         return questions;
@@ -179,8 +173,7 @@ public class DataLoader extends DataConstants {
             System.out.println("DOB: " + user.getDOB());
             System.out.println("----------------------");
         }
-        
-        
+
         ArrayList<Question> questions = loader.getQuestions(); //questions from json file (will be the same as questionList )
 
         for (Question ques : questions) { //for each question in questions, print out their info to test if it works
@@ -193,7 +186,6 @@ public class DataLoader extends DataConstants {
             System.out.println("Category: " + ques.getCategory());
             System.out.println("Source: " + ques.getSource());
             System.out.println("----------------------");
-
 
         }
 

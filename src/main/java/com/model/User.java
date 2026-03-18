@@ -4,7 +4,9 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.UUID;
 
-// Hello
+/**
+ * The User class represents a user of the question application.
+ */
 public class User {
 
     // Attributes
@@ -19,7 +21,7 @@ public class User {
 
 
     /**
-     * If the user already has a UUID, read in that UUID.
+     * If the user already has a UUID, read in that UUID. else, generate a new UUID for the user.
      *
      * @param id
      * @param username
@@ -36,7 +38,7 @@ public class User {
         } else {
             this.id = id; //read in the UUID already assigned with this user.
         }
-        
+
         this.username = username;
         this.password = password;
         this.email = email;
@@ -59,7 +61,13 @@ public class User {
      * @param Roles
      */
     public User(UUID id, String username, String password, String email, LocalDate DOB, Roles Roles) {
-        this.id = id; //read in the UUID already assigned with this user.
+        
+        if (id == null) {
+            this.id = UUID.randomUUID(); //generate a new UUID if the user doesn't have one already.
+        } else {
+            this.id = id; //read in the UUID already assigned with this user.
+        }
+
         this.username = username;
         this.password = password;
         this.email = email;
@@ -87,10 +95,10 @@ public class User {
      *
      * @param email the email of the user
      * @param password the password of the user
-     * @return true if the email and password match, false otherwise
+     * @return the User object if the email and password match, null otherwise
      */
-    public boolean loginAccountByEmail(String email, String password) {
-        return this.email.equals(email) && this.password.equals(password);
+    public User loginAccountByEmail(String email, String password) {
+        return UserList.getInstance().getUser(email, password);
     }
 
     /**
@@ -100,8 +108,8 @@ public class User {
      * @param password the password of the user
      * @return true if the USCID and password match, false otherwise
      */
-    public boolean loginAccountByUSCID(String USCID, String password) {
-        return this.USCID.equals(USCID) && this.password.equals(password);
+    public User loginAccountByUSCID(String USCID, String password) {
+        return UserList.getInstance().getUser(USCID, password);
     }
 
     /**
