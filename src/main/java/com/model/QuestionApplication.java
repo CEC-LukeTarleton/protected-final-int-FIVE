@@ -1,5 +1,6 @@
 package com.model;
 
+import java.lang.reflect.Array;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.UUID;
@@ -119,10 +120,30 @@ public class QuestionApplication {
     }
 
     // Favorite question methods
-    public void favoriteQuestion() {
+    
+    /**
+     * Adds a question to the user's list of favorite questions.
+      * if it is not already in the list of favorite questions.
+      * 
+      * @param question the question to be added to the list of favorite questions
+      */
+    public void addFavoriteQuestion(Question question) {
+        ArrayList<Question> favoriteQuestion = currentUser.getFavoriteQuestions();
+        if (question != null && !favoriteQuestion.contains(question)) {
+            favoriteQuestion.add(question);
+        }
     }
 
-    public void removeFavoriteQuestion() {
+    /**
+     * Removes a question from the user's list of favorite questions if it is in the list.
+      * 
+      * @param question the question to be removed from the list of favorite questions
+     */
+    public void removeFavoriteQuestion(Question question) {
+        ArrayList<Question> favoriteQuestion = currentUser.getFavoriteQuestions();
+        if (favoriteQuestion.contains(question)) {
+            favoriteQuestion.remove(question);
+        }
     }
 
     public void viewFavoriteQuestion(Question quest) {
