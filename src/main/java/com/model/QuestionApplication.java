@@ -67,8 +67,7 @@ public class QuestionApplication {
     }
 
     public void mkAccount(String username, String password, LocalDate DOB, String email) {
-        User user = new User(username, password, email, null, DOB, Roles.USER);
-        user.mkAccount(username, password, DOB, email);
+        UserList.getInstance().mkAccount(username, password, DOB, email); //call userlist mk account method if account is made without USCID
     }
 
     public User loginAccount(String username, String password) {
