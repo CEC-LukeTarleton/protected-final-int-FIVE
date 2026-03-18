@@ -279,9 +279,8 @@ public class QuestionList {
 
     /**
      * Sorts the questions list by programming language
-     *
-     * @param questions
-     * @return The language of the first question
+     * @param questions The list of questions to sort
+     * @return The language of the first question in the sorted list
      */
     public Language sortLang(ArrayList<Question> questions) {
         int n = questions.size();
