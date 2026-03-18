@@ -1,67 +1,67 @@
 package com.model;
+
 import java.time.LocalDate;
+
 public class QuestionUI {
-	private QuestionApplication queApp;
 
-	QuestionUI() {
-		queApp = new QuestionApplication();
-	}
+    private QuestionApplication queApp;
 
-	public void run() {
-		scenario1();
-		//scenario2();
-	}
+    QuestionUI() {
+        queApp = new QuestionApplication();
+    }
 
-	public void scenario1() {
-		System.out.println();
-		
-		if(queApp.loginAccount("breadPriest", "###4341") == null) {
+    public void run() {
+        scenario1();
+        //scenario2();
+    }
 
-			System.out.println("Wrong username or password entered.");
-			return;
+    public void scenario1() {
+        System.out.println();
 
-		}
+        if (queApp.loginAccount("breadPriest", "###4341") == null) {
 
-		if(queApp.loginAccount("breadPriest", "###4341") != null) {
-			System.out.println("breadPriest is now logged in.");
-		}
-		else {
-			System.out.println("Sorry, we couldn't login.");
-			return;
-		}
+            System.out.println("Wrong username or password entered.");
+            return;
 
+        }
 
-		queApp.mkAccount("neif", "whatiwant", LocalDate.of(2005, 12, 14), "nifemi@gmail.com", "U123456789");
+        if (queApp.loginAccount("breadPriest", "###4341") != null) {
+            System.out.println("breadPriest is now logged in.");
+            queApp.addQuestion("neif", "coding with numbers",
+                    "add two numbers together and return the result", Category.Other, Language.JAVA,
+                    "Easy Introduction to Adding in Java!", Difficulty.EASY, 
+                    GoalTime.FIVE_MINUTES, false, "Source: Me", null);
+        } else {
+            System.out.println("Sorry, we couldn't login.");
+            return;
+        }
 
-		queApp.logout();
-		System.out.println("User has logged out.");
+        queApp.mkAccount("neif", "whatiwant", LocalDate.of(2005, 12, 14), "nifemi@gmail.com", "U123456789");
 
-		
-	}
+        queApp.logout();
+        System.out.println("User has logged out.");
 
-	// public void scenario2() {
-	// 	System.out.println();
+    }
 
-	// 	if (!queApp.loginAccount("bsmith", "12345")) {
-	// 		System.out.println("Sorry we couldn't login.");
-	// 		return;
-	// 	}
-	// 	System.out.println("Bobby Smith is now logged in");
+    // public void scenario2() {
+    // 	System.out.println();
+    // 	if (!queApp.loginAccount("bsmith", "12345")) {
+    // 		System.out.println("Sorry we couldn't login.");
+    // 		return;
+    // 	}
+    // 	System.out.println("Bobby Smith is now logged in");
+    // 	if (!queApp.payFine(5)) {
+    // 		System.out.println("The fine was not successfully paid.");
+    // 	}
+    // 	System.out.println("Fine was successfully paid.");
+    // 	if (!queApp.rateItem("The Wizard of Oz", 3)) {
+    // 		System.out.println("Didn't successfully rate the 'Wizard of Oz'");
+    // 	}
+    // 	System.out.println("The Wizard of Oz was successfully rated.");
+    //}
+    public static void main(String[] args) {
+        QuestionUI libraryInterface = new QuestionUI();
+        libraryInterface.run();
 
-	// 	if (!queApp.payFine(5)) {
-	// 		System.out.println("The fine was not successfully paid.");
-	// 	}
-	// 	System.out.println("Fine was successfully paid.");
-
-	// 	if (!queApp.rateItem("The Wizard of Oz", 3)) {
-	// 		System.out.println("Didn't successfully rate the 'Wizard of Oz'");
-	// 	}
-	// 	System.out.println("The Wizard of Oz was successfully rated.");
-	//}
-
-	public static void main(String[] args) {
-		QuestionUI libraryInterface = new QuestionUI();
-		libraryInterface.run();
-
-	}
+    }
 }

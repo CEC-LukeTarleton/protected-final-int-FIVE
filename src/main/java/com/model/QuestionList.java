@@ -59,15 +59,37 @@ public class QuestionList {
      *
      * @param question The question to be added to the list.
      */
-    public void addQuestion(Question question) {
+    public void addQuestion(String username, String title,
+            String description,
+            Category category,
+            Language language,
+            String questionName,
+            Difficulty difficulty,
+            GoalTime goalTime,
+            boolean validCompany,
+            String source,
+            Course course) {
+                //theres no questions at this current moment, so add without checking (highly unlikely but yk)
+                if (QuestionList.getInstance().getAllQuestions() == null) { 
+                    Question question = new Question(username, title, description, category, language, questionName, goalTime, difficulty, source, validCompany, course, null);
+                    QuestionList.getInstance().getQuestionList().add(question);
+                    System.out.println("Question added successfully: " + questionName);
+                    DataWriter.saveQuestions();
+                    return;
+                }
+
+
         for (Question ques : QuestionList.getInstance().getQuestionList()) {
-            if (ques.getID().equals(question.getID())) { //change this; i lowkey dont think we should search based off ID but maybe title or something else?
-                System.out.println("Question with the same ID already exists: " + question.getID());
+            if (ques.questionName.equalsIgnoreCase(questionName)) {
+                System.out.println("Question with the same title already exists: " + questionName);
                 return;
             }
         }
-        // If no duplicate ID is found, add the question to the list
+        // If no duplicate title is found, add the question to the list
+        Question question = new Question(username, title, description, category, language, questionName, goalTime, difficulty, source, validCompany, course, null);
         QuestionList.getInstance().getQuestionList().add(question);
+        System.out.println("Question added successfully: " + questionName);
+        DataWriter.saveQuestions();
     }
 
     /**

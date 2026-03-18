@@ -101,76 +101,102 @@ public class Question {
     // Getter Methods for Question attributes
     /**
      * Gets the title of the question.
+     *
      * @return type string representing the title of the question
      */
     public String getTitle() {
         return title;
     }
+
     /**
-     *  Gets the username of the user who posted the question.
+     * Gets the username of the user who posted the question.
+     *
      * @return type string representing the username of the user.
      */
     public String getUsername() {
         return username;
     }
+
     /**
      * Gets the description of the question.
+     *
      * @return type string represetning the desctiption of the question.
      */
     public String getDescription() {
         return description;
     }
+
     /**
      * Gets the category of the question.
-     * @return type Category which is an enumeration representing the category of the question.
+     *
+     * @return type Category which is an enumeration representing the category
+     * of the question.
      */
     public Category getCategory() {
         return category;
     }
+
     /**
      * Gets the programming language of the question.
-     * @return type Language which is an enumeration representing the programming language associated with the question.
+     *
+     * @return type Language which is an enumeration representing the
+     * programming language associated with the question.
      */
     public Language getLanguage() {
         return language;
     }
+
     /**
      * Gets the unique goal time of how long the question should take to solve.
+     *
      * @return type goalTime which is an enmumeration represtning that time.
      */
     public GoalTime getGoalTime() {
         return goalTime;
     }
+
     /**
      * Gets the difficulty level of the question.
-     * @return type Difficulty which is an enumeration representing the difficulty level of the question.
+     *
+     * @return type Difficulty which is an enumeration representing the
+     * difficulty level of the question.
      */
     public Difficulty getDifficulty() {
         return difficulty;
     }
+
     /**
-     * Gets the source of the question. or in other words, where the question is from.
+     * Gets the source of the question. or in other words, where the question is
+     * from.
+     *
      * @return type String representing the source of the question.
      */
     public String getSource() {
         return source;
     }
+
     /**
      * Gets the validity of the company associated with the question.
+     *
      * @return type boolean representing whether the company is valid.
      */
     public boolean isValidCompany() {
         return validCompany;
     }
+
     /**
      * Gets the course assocaited with the question.
-     * @return type Course which is an enumeration representing the course associated with the question.
+     *
+     * @return type Course which is an enumeration representing the course
+     * associated with the question.
      */
     public Course getCourse() {
         return course;
     }
+
     /**
      * Gets the unique student ID of the user who posted the question.
+     *
      * @return tyoe String representing the student ID of the user.
      */
     public String getID() {
@@ -180,12 +206,14 @@ public class Question {
     // Comment methods
     /**
      * Displays the total number of comments associated with the question.
+     *
      * @return type double representing the total number of comments.
      */
     public double displayCommentCount() {
         System.out.println("Total Comments: " + comments.size());
         return comments.size();
     }
+
     /**
      * Displays the contents of all comments associated with the question.
      */
@@ -194,42 +222,55 @@ public class Question {
             System.out.println(comment);
         }
     }
+
     /**
      * Gets the list of comments associated with the question.
-     * @return  type ArrayList<Comment> which is a list of Comments associated with the question.
+     *
+     * @return type ArrayList<Comment> which is a list of Comments associated
+     * with the question.
      */
     public ArrayList<Comment> getComments() {
         return comments;
     }
+
     /**
      * Adds a comment to the current question.
+     *
      * @param comment the comment that is added to the question.
      * @return type String confirming the comment was added.
-    **/
+    *
+     */
     public String addComment(Comment comment) {
         comments.add(comment);
         return "comment added";
     }
+
     /**
      * adds a solution to the current question.
+     *
      * @param solution the solution that is added to the question.
-     * @return  type String confirming the solution was added.
+     * @return type String confirming the solution was added.
      */
     public String addSolution(Solution solution) {
         solutions.add(solution);
         return "solution added";
     }
+
     /**
      * Gets the total number of comments associated with the question.
+     *
      * @return returns type double representing the total number of comments.
      */
     public double getCommentCount() {
         return comments.size();
     }
+
     /**
      * Gets the content of a specific comment based on its index in the list.
+     *
      * @param index the index of the comment to retrieve.
-     * @return the content of the comment at the specified index, or an error message if the index is invalid.
+     * @return the content of the comment at the specified index, or an error
+     * message if the index is invalid.
      */
     public String getComment(int index) {
         if (index >= 0 && index < comments.size()) {
@@ -242,6 +283,7 @@ public class Question {
     // Functions of a comment:
     /**
      * Approves if a comment can be added to the question.
+     *
      * @param index the index of the comment to approve.
      * @return true if the comment was approved, false otherwise.
      */
@@ -252,8 +294,10 @@ public class Question {
         }
         return false;
     }
+
     /**
      * Upvotes a comment associated with the question.
+     *
      * @param index the index of the comment to upvote.
      */
     private void upvoteComment(int index) {
@@ -261,10 +305,14 @@ public class Question {
             comments.get(index).upvote();
         }
     }
+
     /**
-     * Gets the total number of upvotes for a specific comment based on its index in the list.
+     * Gets the total number of upvotes for a specific comment based on its
+     * index in the list.
+     *
      * @param index the index of comment to retrieve upvotes for.
-     * @return type int representing the total number of upvotes for the specific comment.
+     * @return type int representing the total number of upvotes for the
+     * specific comment.
      */
     public int getUpvotes(int index) {
         if (index >= 0 && index < comments.size()) {
@@ -272,8 +320,10 @@ public class Question {
         }
         return 0;
     }
+
     /**
      * Downvotes a comment associated with the question.
+     *
      * @param index the index of the comment to downvote.
      */
     private void downvoteComment(int index) {
@@ -281,10 +331,14 @@ public class Question {
             comments.get(index).downvote();
         }
     }
+
     /**
-     * Gets the total number of downvotes for a specific comment based on its index in the list.
+     * Gets the total number of downvotes for a specific comment based on its
+     * index in the list.
+     *
      * @param index the index of comment to retrieve downvotes for.
-     * @return type int representing the total number of downvotes for the specific comment.
+     * @return type int representing the total number of downvotes for the
+     * specific comment.
      */
     public int getDownvotes(int index) {
         if (index >= 0 && index < comments.size()) {

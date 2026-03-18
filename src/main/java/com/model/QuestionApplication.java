@@ -1,6 +1,5 @@
 package com.model;
 
-import java.lang.reflect.Array;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.UUID;
@@ -22,48 +21,10 @@ public class QuestionApplication {
         this.currentQuestion = null;
     }
 
-    // Question search methods
-    public ArrayList<Question> findQuestionByTitle(String title) {
-        ArrayList<Question> allQuestions = new ArrayList<>();
-        ArrayList<Question> questions = questionList.getQuestions();
-        for (Question question : questions) {
-            if (question.getTitle().equalsIgnoreCase(title)) {
-                allQuestions.add(question);
-            }
-        }
-        return allQuestions;
-    }
-
-    public ArrayList<Question> findQuestionByCategory(Category category) {
-        ArrayList<Question> allQuestions = new ArrayList<>();
-        ArrayList<Question> questions = questionList.getQuestions();
-        for (Question question : questions) {
-            if (question.getCategory().equals(category)) {
-                allQuestions.add(question);
-            }
-        }
-        return allQuestions;
-    }
-
-    public Question findQuestionByDifficulty(Difficulty difficulty) {
-        return QuestionList.getInstance().findQuestionByDifficulty(difficulty);
-    }
-
-    public ArrayList<Question> findQuestionByLanguage(Language language) {
-        ArrayList<Question> allQuestions = new ArrayList<>();
-        ArrayList<Question> questions = questionList.getQuestions();
-        for (Question question : questions) {
-            if (question.getLanguage().equals(language)) {
-                allQuestions.add(question);
-            }
-        }
-        return allQuestions;
-    }
-
     // Account methods
-
     /**
      * mkAccount method for usc students.
+     *
      * @param username
      * @param password
      * @param DOB
@@ -77,6 +38,7 @@ public class QuestionApplication {
 
     /**
      * Overloaded mkAccount method for non usc students.
+     *
      * @param username
      * @param password
      * @param DOB
@@ -119,14 +81,52 @@ public class QuestionApplication {
         return false;
     }
 
+    // Question search methods
+    public ArrayList<Question> findQuestionByTitle(String title) {
+        ArrayList<Question> allQuestions = new ArrayList<>();
+        ArrayList<Question> questions = questionList.getQuestions();
+        for (Question question : questions) {
+            if (question.getTitle().equalsIgnoreCase(title)) {
+                allQuestions.add(question);
+            }
+        }
+        return allQuestions;
+    }
+
+    public ArrayList<Question> findQuestionByCategory(Category category) {
+        ArrayList<Question> allQuestions = new ArrayList<>();
+        ArrayList<Question> questions = questionList.getQuestions();
+        for (Question question : questions) {
+            if (question.getCategory().equals(category)) {
+                allQuestions.add(question);
+            }
+        }
+        return allQuestions;
+    }
+
+    public Question findQuestionByDifficulty(Difficulty difficulty) {
+        return QuestionList.getInstance().findQuestionByDifficulty(difficulty);
+    }
+
+    public ArrayList<Question> findQuestionByLanguage(Language language) {
+        ArrayList<Question> allQuestions = new ArrayList<>();
+        ArrayList<Question> questions = questionList.getQuestions();
+        for (Question question : questions) {
+            if (question.getLanguage().equals(language)) {
+                allQuestions.add(question);
+            }
+        }
+        return allQuestions;
+    }
+
     // Favorite question methods
-    
     /**
-     * Adds a question to the user's list of favorite questions.
-      * if it is not already in the list of favorite questions.
-      * 
-      * @param question the question to be added to the list of favorite questions
-      */
+     * Adds a question to the user's list of favorite questions. if it is not
+     * already in the list of favorite questions.
+     *
+     * @param question the question to be added to the list of favorite
+     * questions
+     */
     public void addFavoriteQuestion(Question question) {
         ArrayList<Question> favoriteQuestion = currentUser.getFavoriteQuestions();
         if (question != null && !favoriteQuestion.contains(question)) {
@@ -135,9 +135,11 @@ public class QuestionApplication {
     }
 
     /**
-     * Removes a question from the user's list of favorite questions if it is in the list.
-      * 
-      * @param question the question to be removed from the list of favorite questions
+     * Removes a question from the user's list of favorite questions if it is in
+     * the list.
+     *
+     * @param question the question to be removed from the list of favorite
+     * questions
      */
     public void removeFavoriteQuestion(Question question) {
         ArrayList<Question> favoriteQuestion = currentUser.getFavoriteQuestions();
@@ -158,7 +160,20 @@ public class QuestionApplication {
     }
 
     // Question management
-    public void addQuestion() {
+    public void addQuestion(String username,
+            String title,
+            String description,
+            Category category,
+            Language language,
+            String questionName,
+            Difficulty difficulty,
+            GoalTime goalTime,
+            boolean validCompany,
+            String source,
+            Course course) {
+
+        QuestionList.getInstance().addQuestion(username, title, description, category, language, questionName, difficulty, goalTime, true, source, course);
+
     }
 
     public void editQuestion(Question quest) {
