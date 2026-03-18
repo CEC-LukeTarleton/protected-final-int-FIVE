@@ -108,13 +108,6 @@ public class Solution {
         return image;
     }
     /**
-     * Gets the question this solution is attached to.
-     * @return returns the question this solution is attached to.
-     */
-    public Question getQuestion() {
-        return null;
-    }
-    /**
      * Approves the solution, marking it as vaild.
      * @return returns true if the solution is approved, false otherwise.
      */
