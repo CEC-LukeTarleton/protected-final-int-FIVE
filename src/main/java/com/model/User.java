@@ -222,6 +222,11 @@ public class User {
         return questions;
     }
 
+    /**
+     * Returns the list of favorite questions that user has marked as favorite.
+     * This method allows users to view their collection of favorite questions.
+     * @return the list of favorite questions
+     */
     public ArrayList<Question> getFavoriteQuestions() {
         return favoriteQuestion;
     }
@@ -242,14 +247,32 @@ public class User {
     }
 
     // Role / Admin Methods
+    
+    /**
+     * Checks if the user is an administrator.
+     *
+     * @return true if the user is an administrator, false otherwise
+     */
     public boolean isAdmin() {
         return this.Roles == Roles.ADMIN;
     }
 
+    /**
+     * Checks if the user is an editor.
+     *
+     * @return true if the user is an editor, false otherwise
+     */
     public boolean isEditor() {
         return this.Roles == Roles.EDITOR;
     }
 
+    /**
+     * Attempts to approve a user by upgrading their role.
+     * Onlu non-admin users can be approved, and only if the target user
+     * currently has the STUDENT role.
+     * 
+     * @param user the user to be approved, ignored if null or if user is an admin
+     */
     public void approveUser(User user) {
         if (isAdmin() || user == null) {
             return;
@@ -259,16 +282,28 @@ public class User {
         }
     }
 
+    /**
+     * Removes a user from the system.
+     * Only administrators are allowed to remove users.
+     * 
+     * @param toRemove the user to remove
+     */
     public void removeUser(User toRemove) {
         if (isAdmin()) {
             UserList.getInstance().removeUser(toRemove);
         }
     }
 
-    public void verifySolution(Question question) {
-        if (isAdmin() || isEditor()) {
+    /**
+     * Verifies the solution to a given question.
+     * Only administrators and editors are allowed to verify solutions.
+     * 
+     * @param question the question for which to verify the solution
+     */
+    //public void verifySolution(Question question) {
+        //if (isAdmin() || isEditor()) {
             // code to verify solution
-        }
-    }
+       // }
+  //  }
 
 }

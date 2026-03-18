@@ -49,6 +49,11 @@ public class Editor extends User {
         //question.setDifficulty(Difficulty.CHALLENGING);
     }
     
+    /**
+     * Allows an Editor to remove an existing question.
+     * 
+     * @param question the question to be removed, ignored if null
+     */
     public void removeQuestion(Question question) {
         if (question == null) {
             return; // No question to remove
