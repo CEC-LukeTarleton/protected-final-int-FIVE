@@ -118,7 +118,16 @@ public class QuestionApplication {
         }
     }
 
-    public void removeFavoriteQuestion() {
+    /**
+     * Removes a question from the user's list of favorite questions if it is in the list.
+      * 
+      * @param question the question to be removed from the list of favorite questions
+     */
+    public void removeFavoriteQuestion(Question question) {
+        ArrayList<Question> favoriteQuestion = currentUser.getFavoriteQuestions();
+        if (favoriteQuestion.contains(question)) {
+            favoriteQuestion.remove(question);
+        }
     }
 
     public void viewFavoriteQuestion(Question quest) {
