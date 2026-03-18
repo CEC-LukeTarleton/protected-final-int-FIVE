@@ -297,6 +297,11 @@ public class QuestionList {
         return questions.isEmpty() ? null : questions.get(0).getLanguage();
     }
 
+    /**
+     * Sorts the question list by GoalTime
+     * @param questions The list of questions to sort
+     * @return The goal time of the first question in the sorted list
+     */
     public GoalTime sortTime(ArrayList<Question> questions) {
         int n = questions.size();
         for (int i = 0; i < n - 1; i++) {
