@@ -8,6 +8,18 @@ public class Section {
     private String imgUrl;
 
     /**
+     * Makes a new Section with the username, title, and text
+     * @param username The username of the user for the section
+     * @param sectionName The name of the section
+     * @param content The explantion of the secton
+     */
+    public Section(String username, String sectionName, String content) {
+        this.username = username;
+        this.sectionName = sectionName;
+        this.content = content;
+    }
+
+    /**
      * Gets the title of the section
      * @return The section name
      */
