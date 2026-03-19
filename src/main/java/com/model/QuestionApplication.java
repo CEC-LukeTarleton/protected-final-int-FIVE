@@ -160,7 +160,7 @@ public class QuestionApplication {
     }
 
     // Question management
-    public void addQuestion(String username,
+    public Question addQuestion(String username,
             String title,
             String description,
             Category category,
@@ -171,7 +171,7 @@ public class QuestionApplication {
             String source,
             Course course) {
 
-        QuestionList.getInstance().addQuestion(username, title, description, category, language, difficulty, goalTime, true, source, course);
+        return QuestionList.getInstance().addQuestion(username, title, description, category, language, difficulty, goalTime, true, source, course);
 
     }
 
@@ -219,7 +219,9 @@ public class QuestionApplication {
     }
 
     // Comment management
-    public void addComment() {
+    public void addComment(String username, String content, double rating) {
+       // QuestionList.getInstance().addComment(username, content, rating);
+
     }
 
     public void removeComment(Comment comment) {

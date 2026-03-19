@@ -5,7 +5,7 @@
             {
                 "rating": 5.0,
                 "content": "this question gave me difficulty",
-                "username": "kingbread"
+                "username": "breadPriest"
             },
             {
                 "rating": 4.5,
@@ -24,7 +24,6 @@
                 "username": "breadPriest"
             }
         ],
-        "description": "Here we will go over how to subtract two numbers in Java and return the result",
         "language": "JAVA",
         "source": "Self",
         "title": "Substracting in Java",

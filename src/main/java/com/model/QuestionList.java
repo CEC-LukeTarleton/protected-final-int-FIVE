@@ -57,7 +57,7 @@ public class QuestionList {
      *
      * @param question The question to be added to the list.
      */
-    public void addQuestion(String username, String title,
+    public Question addQuestion(String username, String title,
             String description,
             Category category,
             Language language,
@@ -72,13 +72,13 @@ public class QuestionList {
             QuestionList.getInstance().getQuestionList().add(question);
             System.out.println("Question added successfully: " + title);
             DataWriter.saveQuestions();
-            return;
+            return question;
         }
 
         for (Question ques : QuestionList.getInstance().getQuestionList()) {
             if (ques.title.equalsIgnoreCase(title)) {
                 System.out.println("Question with the same title already exists: " + title);
-                return;
+                return null;
             }
         }
         // If no duplicate title is found, add the question to the list
@@ -86,6 +86,7 @@ public class QuestionList {
         QuestionList.getInstance().getQuestionList().add(question);
         System.out.println("Question added successfully: " + title);
         DataWriter.saveQuestions();
+        return question;
     }
 
     /**
