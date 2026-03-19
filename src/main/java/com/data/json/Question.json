@@ -5,7 +5,7 @@
             {
                 "rating": 5.0,
                 "content": "this question gave me difficulty",
-                "username": "breadPriest"
+                "username": "kingbread"
             },
             {
                 "rating": 4.5,
@@ -24,10 +24,10 @@
                 "username": "breadPriest"
             }
         ],
-        "description": "idk how to do it lol",
+        "description": "Here we will go over how to subtract two numbers in Java and return the result",
         "language": "JAVA",
         "source": "Self",
-        "title": "question on how to reverse a string in Java",
+        "title": "Substracting in Java",
         "goalTime": "FIVE_MINUTES",
         "category": "JobInterview",
         "username": "breadPriest"
