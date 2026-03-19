@@ -235,7 +235,7 @@ public class Question {
      * @return type String confirming the comment was added.
      *
      */
-    public String addComment(Comment comment) {
+    public String addComment(UUID id, Comment comment) {
         comments.add(comment);
         return "comment added";
     }

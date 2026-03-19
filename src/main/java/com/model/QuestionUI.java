@@ -27,8 +27,11 @@ public class QuestionUI {
             System.out.println("breadPriest is now logged in.");
             queApp.addQuestion("neif", "Easy Introduction to Adding in Java!",
                     "add two numbers together and return the result", Category.Other, Language.JAVA,
-                     Difficulty.EASY,
+                    Difficulty.EASY,
                     GoalTime.FIVE_MINUTES, false, "Source: Me", null);
+
+            queApp.addComment("neif", "This is a comment on the question!", 4.5);
+
         } else {
             System.out.println("Sorry, we couldn't login.");
             return;
