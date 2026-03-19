@@ -3,6 +3,7 @@ package com.model;
 public class QuestionUI {
 
     private QuestionApplication queApp;
+    private Question currentQuestion;
 
     QuestionUI() {
         queApp = new QuestionApplication();
@@ -25,7 +26,7 @@ public class QuestionUI {
 
         if (queApp.loginAccount("breadPriest", "###4341") != null) {
             System.out.println("breadPriest is now logged in.");
-            queApp.addQuestion("neif", "Easy Introduction to Adding in Java!",
+            currentQuestion = queApp.addQuestion("neif", "Easy Introduction to Adding in Java!",
                     "add two numbers together and return the result", Category.Other, Language.JAVA,
                     Difficulty.EASY,
                     GoalTime.FIVE_MINUTES, false, "Source: Me", null);
