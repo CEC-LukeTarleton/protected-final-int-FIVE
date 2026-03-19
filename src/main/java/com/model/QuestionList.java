@@ -512,7 +512,7 @@ public class QuestionList {
             System.out.println(challenge);
         }
     }
-/** 
+
     // Daily Tassk Stuff:
     private static dailyTask instance;
     private ArrayList<TaskList> task;
