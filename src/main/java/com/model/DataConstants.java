@@ -16,10 +16,9 @@ public class DataConstants {
     //question.json
     protected static final String QUESTION_FILE_NAME_STRING = "src/main/java/com/data/json/question.json";
     protected static final String QUESTION_USERNAME = "username";
-    protected static final String QUESTION_SEARCH_TITLE = "title"; //this is more like a search
+    protected static final String QUESTION_TITLE = "title";
     protected static final String QUESTION_DESCRIPTION = "description";
     protected static final String QUESTION_LANGUAGE = "language";
-    protected static final String QUESTION_TITLE = "questionName";
     protected static final String QUESTION_GOAL_TIME = "goalTime";
     protected static final String QUESTION_DIFFICULTY = "difficulty";
     protected static final String QUESTION_CATEGORY = "category";

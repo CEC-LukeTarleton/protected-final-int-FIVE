@@ -61,7 +61,6 @@ public class QuestionList {
             String description,
             Category category,
             Language language,
-            String questionName,
             Difficulty difficulty,
             GoalTime goalTime,
             boolean validCompany,
@@ -69,23 +68,23 @@ public class QuestionList {
             Course course) {
         //theres no questions at this current moment, so add without checking (highly unlikely but yk)
         if (QuestionList.getInstance().getAllQuestions() == null) {
-            Question question = new Question(username, title, description, category, language, questionName, goalTime, difficulty, source, validCompany, course, null);
+            Question question = new Question(username, title, description, category, language, goalTime, difficulty, source, validCompany, course, null);
             QuestionList.getInstance().getQuestionList().add(question);
-            System.out.println("Question added successfully: " + questionName);
+            System.out.println("Question added successfully: " + title);
             DataWriter.saveQuestions();
             return;
         }
 
         for (Question ques : QuestionList.getInstance().getQuestionList()) {
-            if (ques.questionName.equalsIgnoreCase(questionName)) {
-                System.out.println("Question with the same title already exists: " + questionName);
+            if (ques.title.equalsIgnoreCase(title)) {
+                System.out.println("Question with the same title already exists: " + title);
                 return;
             }
         }
         // If no duplicate title is found, add the question to the list
-        Question question = new Question(username, title, description, category, language, questionName, goalTime, difficulty, source, validCompany, course, null);
+        Question question = new Question(username, title, description, category, language, goalTime, difficulty, source, validCompany, course, null);
         QuestionList.getInstance().getQuestionList().add(question);
-        System.out.println("Question added successfully: " + questionName);
+        System.out.println("Question added successfully: " + title);
         DataWriter.saveQuestions();
     }
 
@@ -108,7 +107,7 @@ public class QuestionList {
         for (int i = 0; i < questionList.size(); i++) {
             if (questionList.get(i).getID().equals(newQuestion.getID())) {
                 questionList.set(i, newQuestion);
-                addQuestion(newQuestion);
+                //addQuestion(newQuestion);
                 return questionList;
             }
         }

@@ -17,7 +17,6 @@ public class Question {
     protected String description;
     protected Category category;
     protected Language language;
-    protected String questionName;
     protected GoalTime goalTime;
     protected Difficulty difficulty;
     protected String source;
@@ -37,7 +36,6 @@ public class Question {
      * @param description the text description of the question
      * @param category the category the question belongs to
      * @param language the programming language associated with the question
-     * @param questionName a unique name for the question
      * @param goalTime the recommended time to solve the question
      * @param difficulty the difficulty level of the question
      * @param source the origin of the question
@@ -51,7 +49,6 @@ public class Question {
             String description,
             Category category,
             Language language,
-            String questionName,
             GoalTime goalTime,
             Difficulty difficulty,
             String source,
@@ -64,7 +61,6 @@ public class Question {
         this.description = description;
         this.category = category;
         this.language = language;
-        this.questionName = questionName;
         this.goalTime = goalTime;
         this.difficulty = difficulty;
         this.source = source;
@@ -84,7 +80,6 @@ public class Question {
         this.description = question.description;
         this.category = question.category;
         this.language = question.language;
-        this.questionName = question.questionName;
         this.goalTime = question.goalTime;
         this.difficulty = question.difficulty;
         this.source = question.source;

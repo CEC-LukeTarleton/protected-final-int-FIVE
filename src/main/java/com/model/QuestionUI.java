@@ -25,9 +25,9 @@ public class QuestionUI {
 
         if (queApp.loginAccount("breadPriest", "###4341") != null) {
             System.out.println("breadPriest is now logged in.");
-            queApp.addQuestion("neif", "coding with numbers",
+            queApp.addQuestion("neif", "Easy Introduction to Adding in Java!",
                     "add two numbers together and return the result", Category.Other, Language.JAVA,
-                    "Easy Introduction to Adding in Java!", Difficulty.EASY,
+                     Difficulty.EASY,
                     GoalTime.FIVE_MINUTES, false, "Source: Me", null);
         } else {
             System.out.println("Sorry, we couldn't login.");

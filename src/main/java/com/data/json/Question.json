@@ -1,12 +1,45 @@
 [
     {
         "difficulty": "EASY",
+        "comments": [
+            {
+                "rating": 5.0,
+                "content": "this question gave me difficulty",
+                "username": "breadPriest"
+            },
+            {
+                "rating": 4.5,
+                "content": "yeah what that breadpriest guy said",
+                "username": "PriestOfBread"
+            }
+        ],
+        "solutions": [
+            {
+                "difficulty": "EASY",
+                "image": "https:\/\/example.com\/image1.jpg",
+                "code": "String reverse: ...",
+                "rating": 4.0,
+                "language": "JAVA",
+                "comment": [],
+                "username": "breadPriest"
+            }
+        ],
+        "description": "idk how to do it lol",
+        "language": "JAVA",
+        "source": "Self",
+        "title": "question on how to reverse a string in Java",
+        "goalTime": "FIVE_MINUTES",
+        "category": "JobInterview",
+        "username": "breadPriest"
+    },
+    {
+        "difficulty": "EASY",
         "comments": [],
         "solutions": [],
         "description": "add two numbers together and return the result",
         "language": "JAVA",
-        "questionName": "coding with numbers",
         "source": "Source: Me",
+        "title": "Easy Introduction to Adding in Java!",
         "goalTime": "FIVE_MINUTES",
         "category": "Other",
         "username": "neif"

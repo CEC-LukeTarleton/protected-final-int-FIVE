@@ -165,14 +165,13 @@ public class QuestionApplication {
             String description,
             Category category,
             Language language,
-            String questionName,
             Difficulty difficulty,
             GoalTime goalTime,
             boolean validCompany,
             String source,
             Course course) {
 
-        QuestionList.getInstance().addQuestion(username, title, description, category, language, questionName, difficulty, goalTime, true, source, course);
+        QuestionList.getInstance().addQuestion(username, title, description, category, language, difficulty, goalTime, true, source, course);
 
     }
 

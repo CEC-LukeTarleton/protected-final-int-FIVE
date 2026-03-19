@@ -54,23 +54,25 @@ public class DataWriter extends DataConstants {
             JSONObject questionJSON = new JSONObject();
 
             //these need to be type casted to string; so call .name on the enums to get the string of their name
-            questionJSON.put(QUESTION_USERNAME, question.getUsername());
-            questionJSON.put(QUESTION_DESCRIPTION, question.getDescription());
-            questionJSON.put(QUESTION_LANGUAGE, question.getLanguage().name());
-            questionJSON.put(QUESTION_TITLE, question.getTitle());
-            questionJSON.put(QUESTION_GOAL_TIME, question.getGoalTime().name());
-            questionJSON.put(QUESTION_DIFFICULTY, question.getDifficulty().name());
-            questionJSON.put(QUESTION_CATEGORY, question.getCategory().name());
-            questionJSON.put(QUESTION_SOURCE, question.getSource());
+
+            //i believe using my data constants is causing issues. im just gonna type the strings in for now.
+            questionJSON.put("username", question.getUsername());
+            questionJSON.put("title", question.getTitle());
+            questionJSON.put("description", question.getDescription());
+            questionJSON.put("language", question.getLanguage().name());
+            questionJSON.put("goalTime", question.getGoalTime().name());
+            questionJSON.put("difficulty", question.getDifficulty().name());
+            questionJSON.put("category", question.getCategory().name());
+            questionJSON.put("source", question.getSource());
 
             //need to implement a way to save solutions and comments.
             //WRITING COMMENTS
             JSONArray commentsArray = new JSONArray(); //way easier than object, stores multiple comments for each question
             for (Comment comment : question.getComments()) {
                 JSONObject commentJSON = new JSONObject();
-                commentJSON.put(QUESTION_COMMENTS_USERNAME, comment.getUsername());
-                commentJSON.put(QUESTION_COMMENTS_RATING, comment.getRating());
-                commentJSON.put(QUESTION_COMMENTS_CONTENT, comment.getContent());
+                commentJSON.put("username", comment.getUsername());
+                commentJSON.put("rating", comment.getRating());
+                commentJSON.put("content", comment.getContent());
                 commentsArray.add(commentJSON);
 
             }
@@ -82,31 +84,31 @@ public class DataWriter extends DataConstants {
                 JSONArray solArray = new JSONArray(); //need a way to store all the solutions.
             for (Solution solution : question.getSolutions()) {
                 JSONObject solutionJSON = new JSONObject();
-                solutionJSON.put(QUESTION_SOLUTION_USERNAME, solution.getUsername());
-                solutionJSON.put(QUESTION_SOLUTION_CODE, solution.getContent());
-                solutionJSON.put(QUESTION_SOLUTION_RATING, solution.getRating());
-                solutionJSON.put(QUESTION_SOLUTION_LANGUAGE, solution.getLanguage().name());
-                solutionJSON.put(QUESTION_SOLUTION_DIFFICULTY, solution.getDifficulty().name());
-                solutionJSON.put(QUESTION_SOLUTION_IMAGE, solution.getImage());
+                solutionJSON.put("username", solution.getUsername());
+                solutionJSON.put("code", solution.getContent());
+                solutionJSON.put("rating", solution.getRating());
+                solutionJSON.put("language", solution.getLanguage().name());
+                solutionJSON.put("difficulty", solution.getDifficulty().name());
+                solutionJSON.put("image", solution.getImage());
 
                 //WRITING COMMENTS UNDER SOLUTION
                 JSONArray solutionCommentsJSON = new JSONArray(); 
                 for (Comment comment : solution.getComments()) {
                     JSONObject commentJSON = new JSONObject();
-                    commentJSON.put(QUESTION_COMMENTS_USERNAME, comment.getUsername());
-                    commentJSON.put(QUESTION_COMMENTS_CONTENT, comment.getContent());
-                    commentJSON.put(QUESTION_COMMENTS_RATING, comment.getRating());
+                    commentJSON.put("username", comment.getUsername());
+                    commentJSON.put("content", comment.getContent());
+                    commentJSON.put("rating", comment.getRating());
                     solutionCommentsJSON.add(commentJSON); //add comments to solution comments array
 
                 }
-                solutionJSON.put(QUESTION_SOLUTION_COMMENT, solutionCommentsJSON); //add the solution comments array to the solution JSON object
+                solutionJSON.put("comment", solutionCommentsJSON); //add the solution comments array to the solution JSON object
 
                 solArray.add(solutionJSON); //add the solution JSON object to the solutions array
 
                 
             }
             
-            questionJSON.put(QUESTION_SOLUTIONS, solArray); //add the solutions array to the question JSON object
+            questionJSON.put("solutions", solArray); //add the solutions array to the question JSON object
 
             questionsJSONList.add(questionJSON);
         }

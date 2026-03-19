@@ -86,7 +86,7 @@ public class DataLoader extends DataConstants {
                 String source = (String) questionJSON.get(QUESTION_SOURCE); //this is just a string already
 
                 Question question = new Question(username, title, description,
-                        category, language, title, goalTime,
+                        category, language, goalTime,
                         difficulty, source, true, null, UUID.randomUUID()); //placeholder for course, since we don't have that in our json file yet.
                 //placeholder for course, since we don't have that in our json file yet.
                 //also have title as questionName because i was confused on what the differences would be.
@@ -101,7 +101,7 @@ public class DataLoader extends DataConstants {
                         String commentUsername = (String) commentJSON.get(QUESTION_COMMENTS_USERNAME);
                         String commentRating = (String) commentJSON.get(QUESTION_COMMENTS_RATING);
                         String commentComment = (String) commentJSON.get(QUESTION_COMMENTS_CONTENT);
-
+                        
                         double commentRate = Double.parseDouble(commentRating); //convert string to double for rating
 
                         Comment comment = new Comment(commentUsername, commentComment, commentRate);
