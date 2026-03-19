@@ -1,7 +1,7 @@
 package com.model;
 
 public class DataConstants {
-
+    
     //user.json
     protected static final String USER_FILE_NAME = "src/main/java/com/data/json/user.json";
     protected static final String USER_USERNAME = "username";
@@ -32,7 +32,7 @@ public class DataConstants {
     protected static final String QUESTION_SOLUTION_CODE = "code";
     protected static final String QUESTION_SOLUTION_LANGUAGE = "language";
     protected static final String QUESTION_SOLUTION_DIFFICULTY = "difficulty";
-    protected static final String QUESTION_SOLUTION_COMMENT = "comment";
+    protected static final String QUESTION_SOLUTION_COMMENT = "solComments";
     protected static final String QUESTION_SOLUTION_IMAGE = "image";
     protected static final String QUESTION_SOLUTION_RATING ="rating";
 
@@ -49,6 +49,8 @@ public class DataConstants {
     protected static final String QUESTION_COMMENTS_USERNAME = "username";
     protected static final String QUESTION_COMMENTS_RATING = "rating";
     protected static final String QUESTION_COMMENTS_CONTENT = "content";
+
+
 
 
 }

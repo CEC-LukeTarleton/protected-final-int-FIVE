@@ -43,10 +43,8 @@ public class QuestionList {
      * @return A complete list of all questions found within QuestionList.
      */
     public ArrayList<Question> getAllQuestions() {
-        for (int i = 0; i < questionList.size(); i++) {
-            questionList.add(questionList.get(i));
-        }
-        return questionList;
+
+        return questionList; //questlionList will have all the questions, so just return it.
     }
 
     public ArrayList<Question> getQuestionList() {
@@ -69,15 +67,14 @@ public class QuestionList {
             boolean validCompany,
             String source,
             Course course) {
-                //theres no questions at this current moment, so add without checking (highly unlikely but yk)
-                if (QuestionList.getInstance().getAllQuestions() == null) { 
-                    Question question = new Question(username, title, description, category, language, questionName, goalTime, difficulty, source, validCompany, course, null);
-                    QuestionList.getInstance().getQuestionList().add(question);
-                    System.out.println("Question added successfully: " + questionName);
-                    DataWriter.saveQuestions();
-                    return;
-                }
-
+        //theres no questions at this current moment, so add without checking (highly unlikely but yk)
+        if (QuestionList.getInstance().getAllQuestions() == null) {
+            Question question = new Question(username, title, description, category, language, questionName, goalTime, difficulty, source, validCompany, course, null);
+            QuestionList.getInstance().getQuestionList().add(question);
+            System.out.println("Question added successfully: " + questionName);
+            DataWriter.saveQuestions();
+            return;
+        }
 
         for (Question ques : QuestionList.getInstance().getQuestionList()) {
             if (ques.questionName.equalsIgnoreCase(questionName)) {
@@ -279,6 +276,7 @@ public class QuestionList {
 
     /**
      * Sorts the questions list by programming language
+     *
      * @param questions The list of questions to sort
      * @return The language of the first question in the sorted list
      */
@@ -299,6 +297,7 @@ public class QuestionList {
 
     /**
      * Sorts the question list by GoalTime
+     *
      * @param questions The list of questions to sort
      * @return The goal time of the first question in the sorted list
      */

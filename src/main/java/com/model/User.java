@@ -19,9 +19,9 @@ public class User {
     private UUID id;
     private LocalDate DOB;
 
-
     /**
-     * If the user already has a UUID, read in that UUID. else, generate a new UUID for the user.
+     * If the user already has a UUID, read in that UUID. else, generate a new
+     * UUID for the user.
      *
      * @param id
      * @param username
@@ -61,7 +61,7 @@ public class User {
      * @param Roles
      */
     public User(UUID id, String username, String password, String email, LocalDate DOB, Roles Roles) {
-        
+
         if (id == null) {
             this.id = UUID.randomUUID(); //generate a new UUID if the user doesn't have one already.
         } else {
@@ -77,7 +77,7 @@ public class User {
     }
 
     /**
-     *  A constructor for an empty user (Initialization)
+     * A constructor for an empty user (Initialization)
      */
     public User() {
         this.id = null;
@@ -88,6 +88,7 @@ public class User {
         this.Roles = null;
         this.favoriteQuestion = null;
     }
+    //^^ idk if we need this lowkey, i would imagine a user can't create an account/exist if they dont have a username, password, etc
 
     // Account Login Methods (Overloaded)
     /**
@@ -245,6 +246,7 @@ public class User {
     /**
      * Returns the list of favorite questions that user has marked as favorite.
      * This method allows users to view their collection of favorite questions.
+     *
      * @return the list of favorite questions
      */
     public ArrayList<Question> getFavoriteQuestions() {
@@ -267,7 +269,6 @@ public class User {
     }
 
     // Role / Admin Methods
-    
     /**
      * Checks if the user is an administrator.
      *
@@ -287,11 +288,12 @@ public class User {
     }
 
     /**
-     * Attempts to approve a user by upgrading their role.
-     * Onlu non-admin users can be approved, and only if the target user
-     * currently has the STUDENT role.
-     * 
-     * @param user the user to be approved, ignored if null or if user is an admin
+     * Attempts to approve a user by upgrading their role. Onlu non-admin users
+     * can be approved, and only if the target user currently has the STUDENT
+     * role.
+     *
+     * @param user the user to be approved, ignored if null or if user is an
+     * admin
      */
     public void approveUser(User user) {
         if (isAdmin() || user == null) {
@@ -303,9 +305,9 @@ public class User {
     }
 
     /**
-     * Removes a user from the system.
-     * Only administrators are allowed to remove users.
-     * 
+     * Removes a user from the system. Only administrators are allowed to remove
+     * users.
+     *
      * @param toRemove the user to remove
      */
     public void removeUser(User toRemove) {
@@ -315,15 +317,14 @@ public class User {
     }
 
     /**
-     * Verifies the solution to a given question.
-     * Only administrators and editors are allowed to verify solutions.
-     * 
+     * Verifies the solution to a given question. Only administrators and
+     * editors are allowed to verify solutions.
+     *
      * @param question the question for which to verify the solution
      */
     //public void verifySolution(Question question) {
-        //if (isAdmin() || isEditor()) {
-            // code to verify solution
-       // }
-  //  }
-
+    //if (isAdmin() || isEditor()) {
+    // code to verify solution
+    // }
+    //  }
 }

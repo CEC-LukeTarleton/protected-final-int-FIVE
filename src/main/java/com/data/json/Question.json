@@ -1,64 +1,14 @@
 [
     {
-        "username": "breadPriest",
-        "title": "question on how to reverse a string in Java",
-        "description": "idk how to do it lol",
-        "language": "JAVA",
-        "questionName": "How to reverse a string in Java?",
-        "goalTime": "FIVE_MINUTES",
         "difficulty": "EASY",
-        "category": "JobInterview",
-        "source": "Self",
-        "solutions": [
-            {
-                "username": "breadPriest",
-                "code": "String reverse: ...",
-                "rating": "4.0",
-                "language": "JAVA",
-                "difficulty": "EASY",
-                "image": "https://example.com/image1.jpg",
-                "comment": [
-                    {
-                        "username": "PriestOfBread",
-                        "content": "lol this is so bad, you should just do: ...",
-                        "rating": "1.0"
-                    },
-                    {
-                        "username": "KingOfBread",
-                        "content": "This is a very inefficient way to reverse a string in Java. You should use: ...",
-                        "rating": "2.0"
-                    },
-                    {
-                        "username": "PatriarchOfBread",
-                        "content": "u r smaert lol",
-                        "rating": "5.0"
-                    }
-                ]
-            }
-        ],
-        "sections": [
-            {
-                "username": "breadPriest",
-                "sectionName": "Introduction",
-                "content": "In this section, we will discuss the basics of reversing a string in Java."
-            },
-            {
-                "username": "PriestOfBread",
-                "sectionName": "Methods",
-                "content": "There are several methods to reverse a string in Java, including using StringBuilder, recursion, and iteration."
-            }
-        ],
-        "comments": [
-            {
-                "username": "breadPriest",
-                "rating": "5.0",
-                "content": "this question gave me difficulty"
-            },
-            {
-                "username": "PriestOfBread",
-                "rating": "4.5",
-                "content": "yeah what that breadpriest guy said"
-            }
-        ]
+        "comments": [],
+        "solutions": [],
+        "description": "add two numbers together and return the result",
+        "language": "JAVA",
+        "questionName": "coding with numbers",
+        "source": "Source: Me",
+        "goalTime": "FIVE_MINUTES",
+        "category": "Other",
+        "username": "neif"
     }
 ]

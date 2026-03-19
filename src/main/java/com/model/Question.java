@@ -238,7 +238,7 @@ public class Question {
      *
      * @param comment the comment that is added to the question.
      * @return type String confirming the comment was added.
-    *
+     *
      */
     public String addComment(Comment comment) {
         comments.add(comment);
