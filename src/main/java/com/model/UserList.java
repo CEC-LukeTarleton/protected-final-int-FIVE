@@ -116,8 +116,8 @@ public class UserList {
      * @param email the email of the user
      * @param USCID the USC ID of the user
      */
-    public void mkAccount(UUID id, String username, String password, LocalDate DOB, String email, String USCID) {
-
+    public void mkAccount(String username, String password, LocalDate DOB, String email, String USCID) {
+        UUID id = 
         User newUser = new User(id, username, password, email, USCID, DOB, Roles.USER);
         userList.addUser(newUser);
         DataWriter.saveUsers();

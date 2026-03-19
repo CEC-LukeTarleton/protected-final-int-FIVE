@@ -74,7 +74,19 @@ public class User {
         this.DOB = DOB;
         this.Roles = Roles;
         this.favoriteQuestion = new ArrayList<>();
+    }
 
+    /**
+     *  A constructor for an empty user (Initialization)
+     */
+    public User() {
+        this.id = null;
+        this.username = "";
+        this.password = "";
+        this.email = "";
+        this.DOB = null;
+        this.Roles = null;
+        this.favoriteQuestion = null;
     }
 
     // Account Login Methods (Overloaded)
