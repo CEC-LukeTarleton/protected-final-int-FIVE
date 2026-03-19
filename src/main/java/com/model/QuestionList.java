@@ -11,6 +11,8 @@ public class QuestionList {
     private int dailyStreak;
     private static dailyChallenge instance;
     private ArrayList<ChallengeList> challenge;
+    private static dailyTask instance;
+    private ArrayList<TaskList> task;
 */
 
     // Constructor
@@ -514,8 +516,6 @@ public class QuestionList {
     }
 
     // Daily Tassk Stuff:
-    private static dailyTask instance;
-    private ArrayList<TaskList> task;
 
     public String displayDailyTask() {
     for (TaskList task : displayDailyTask().getInstance().getDailyTask()) {
