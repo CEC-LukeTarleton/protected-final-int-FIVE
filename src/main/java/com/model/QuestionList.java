@@ -474,4 +474,27 @@ public class QuestionList {
         return null;
     }
 
+    /***
+     * current day streak: int = 8
+     * daily steak varibale : int + 1
+     * daily challenge : based on skill level and prefecnces
+     * daily challenge include question and muiltiple solutions
+     * binary search tree filter
+     * 
+     * 
+     */
+
+    private int currentStreak = 8;
+    private int dailyStreak;
+
+    public String displayDailyChallenge() {
+        
+    }
+
+    public String displayDailyTask() {
+
+    }
+
+
+
 }
