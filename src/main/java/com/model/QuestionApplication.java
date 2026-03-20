@@ -236,7 +236,4 @@ public class QuestionApplication {
 
     public void removeUser() {
     }
-
-    public void verifySolution() {
-    }
 }
