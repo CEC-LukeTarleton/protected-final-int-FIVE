@@ -499,17 +499,6 @@ public class QuestionList {
      * private int currentStreak = 8; private int dailyStreak; private static
      * dailyChallenge instance; private ArrayList<ChallengeList> challenge;
      */
-    // public static ChallengeList getInstance() {
-    //     if (instance == null) {
-    //         instance = new ChallengeList(); //if instance is null, initialize witin challegneList constructor
-    //     }
-    //     return instance;
-    // }
-    // public String displayDailyChallenge() {
-    //     for (ChallengeList challenge : displayDailyChallenge().getInstance().getDailyChallenge()) {
-    //         System.out.println(challenge);
-    //     }
-    // }
     // // Daily Tassk Stuff:
     // public String displayDailyTask() {
     // for (TaskList task : displayDailyTask().getInstance().getDailyTask()) {

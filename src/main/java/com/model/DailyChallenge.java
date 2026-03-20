@@ -26,5 +26,11 @@ public class DailyChallenge {
         }
         return instance;
     }
+
+    public String displayDailyChallenge() {
+        for (ChallengeList challenge : displayDailyChallenge().getInstance().getDailyChallenge()) {
+            System.out.println(challenge);
+        }
+    }
     
 }
