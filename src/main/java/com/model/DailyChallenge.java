@@ -27,6 +27,14 @@ public class DailyChallenge {
         return instance;
     }
 
+    /**
+     * Gets the current number the user has consecutively completed a daily task in the app
+     * @return The current streak count
+     */
+    public int getStreak() {
+        return currentStreak;
+    }
+
     public String displayDailyChallenge() {
         for (ChallengeList challenge : displayDailyChallenge().getInstance().getDailyChallenge()) {
             System.out.println(challenge);
