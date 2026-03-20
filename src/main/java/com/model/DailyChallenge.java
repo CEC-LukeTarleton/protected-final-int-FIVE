@@ -7,8 +7,10 @@ public class DailyChallenge {
     private int dailyStreak;
     private static dailyChallenge instance;
     private ArrayList<ChallengeList> challenge;
+    /**
     private static dailyTask instance;
     private ArrayList<TaskList> task;
+    */
 
     private String ChallengeList() {
         challengeList = DataLoader.getChallengeList();
@@ -16,6 +18,13 @@ public class DailyChallenge {
 
     public ArrayList<ChallengeList> getChallengeList() {
         return this.ChallengeList;
+    }
+
+    public static ChallengeList getInstance() {
+        if (instance == null) {
+            instance = new ChallengeList(); //if instance is null, initialize witin challegneList constructor
+        }
+        return instance;
     }
     
 }
