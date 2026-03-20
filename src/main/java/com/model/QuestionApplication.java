@@ -11,6 +11,7 @@ public class QuestionApplication {
     private QuestionList questionList;
     private UserList userList;
     private User currentUser;
+    private DailyChallenge dailyChallenge;
 
     // Constructor
     public QuestionApplication() {
