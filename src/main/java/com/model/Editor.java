@@ -27,9 +27,9 @@ public class Editor extends User {
                         Course course,
                         UUID id) {
 
-        Question newQuestion = new Question(username, title, description, category, language, questionName, goalTime, difficulty, source, validCompany, course, id);
+        Question newQuestion = new Question(username, title, description, category, language, goalTime, difficulty, source, validCompany, course, id);
         //Add the question to the QuestionList
-        QuestionList.getInstance().addQuestion(newQuestion);
+        QuestionList.getInstance().editQuestion(newQuestion);
     }
 
     /**

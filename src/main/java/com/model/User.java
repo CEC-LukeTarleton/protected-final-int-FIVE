@@ -16,7 +16,7 @@ public class User {
     private String USCID;
     private ArrayList<Question> favoriteQuestion;
     private Roles Roles;
-    private UUID id;
+    protected UUID id;
     private LocalDate DOB;
 
     /**
@@ -315,16 +315,4 @@ public class User {
             UserList.getInstance().removeUser(toRemove);
         }
     }
-
-    /**
-     * Verifies the solution to a given question. Only administrators and
-     * editors are allowed to verify solutions.
-     *
-     * @param question the question for which to verify the solution
-     */
-    //public void verifySolution(Question question) {
-    //if (isAdmin() || isEditor()) {
-    // code to verify solution
-    // }
-    //  }
 }

@@ -148,7 +148,19 @@ public class QuestionApplication {
         }
     }
 
-    public void viewFavoriteQuestion(Question quest) {
+    /**
+     * Allows the user to view their list of favorite questions. This method can be
+     * used to display the user's favorite questions or to retrieve the list for other reasons.
+     * 
+     * @param question the question to be viewed.
+     */
+    public void viewFavoriteQuestion(Question question) {
+        ArrayList<Question> favoriteQuestion = currentUser.getFavoriteQuestions();
+        for (Question q : favoriteQuestion) {
+            if (q.equals(question)) {
+                System.out.println(q);
+            }
+        }
     }
 
     public Question getPreviousQuestion() {
@@ -270,8 +282,5 @@ public class QuestionApplication {
     }
 
     public void removeUser() {
-    }
-
-    public void verifySolution() {
     }
 }
