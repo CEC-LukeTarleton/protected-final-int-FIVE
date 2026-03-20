@@ -35,6 +35,13 @@ public class DailyChallenge {
         return currentStreak;
     }
 
+    /**
+     * Incremnts the users streak by one
+     */
+    public void incrementStreak() {
+        this.currentStreak++;
+    }
+
     public String displayDailyChallenge() {
         for (ChallengeList challenge : displayDailyChallenge().getInstance().getDailyChallenge()) {
             System.out.println(challenge);
