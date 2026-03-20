@@ -10,5 +10,12 @@ public class DailyChallenge {
     private static dailyTask instance;
     private ArrayList<TaskList> task;
 
+    private String ChallengeList() {
+        challengeList = DataLoader.getChallengeList();
+    }
+
+    public ArrayList<ChallengeList> getChallengeList() {
+        return this.ChallengeList;
+    }
     
 }
