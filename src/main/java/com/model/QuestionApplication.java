@@ -206,7 +206,36 @@ public class QuestionApplication {
         return QuestionList.getInstance().findSolutionByCourse(course);
     }
 
-    public void addSolution() {
+    /**
+     * Adds a solution to the current question. WITH IMAGE
+     *
+     * @param currQuestion
+     * @param username
+     * @param content
+     * @param language
+     * @param difficulty
+     * @param image
+     */
+    public void addSolution(Question currQuestion, String username, String content, Language language, Difficulty difficulty, String image) {
+        if (currQuestion == null) { //curr question cant be null
+            System.out.println("No question selected to add a solution to.");
+            return;
+        }
+
+        Solution solution;
+
+        if (image != null) { //if image is not null, create solution with image, call other constructor that doesnt use image
+            solution = new Solution(content, username, language, difficulty, image, 0); //rating will always be 0, since its JUST being made.
+        } else {
+            solution = new Solution(content, username, language, difficulty, 0); 
+        }
+        currQuestion.addSolution(solution);
+        DataWriter.saveQuestions();
+    }
+
+    public void addSolution(Question currQuestion, String username, String content, Language language, Difficulty difficulty) {
+        addSolution(currQuestion, username, content, language, difficulty, null); //call the other add solution method with image as null
+        //helps with simplicity.
     }
 
     public void removeSolution(Solution solution) {
@@ -219,8 +248,14 @@ public class QuestionApplication {
     }
 
     // Comment management
-    public void addComment(String username, String content, double rating) {
-       // QuestionList.getInstance().addComment(username, content, rating);
+    public void addComment(Question currQuestion, String username, String content, double rating) {
+        if (currQuestion == null) { //curr question cant be null
+            System.out.println("No question selected to comment on.");
+            return;
+        }
+        Comment comment = new Comment(username, content, rating);
+        currQuestion.addComment(comment);
+        DataWriter.saveQuestions();
 
     }
 

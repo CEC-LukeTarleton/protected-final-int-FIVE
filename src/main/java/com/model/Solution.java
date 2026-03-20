@@ -9,7 +9,7 @@ import java.util.ArrayList;
 public class Solution {
 
     // Private attributes for the solution class
-    private boolean approveSolution;
+    // private boolean approveSolution; might not need anymore.
     private String username;
     private String image;
     private String content;
@@ -111,10 +111,10 @@ public class Solution {
      * Approves the solution, marking it as vaild.
      * @return returns true if the solution is approved, false otherwise.
      */
-    public boolean approveSolution() {
-        approveSolution = true;
-        return approveSolution;
-    }
+    // public boolean approveSolution() { might not need rn
+    //     approveSolution = true;
+    //     return approveSolution;
+    // }
     /**
      * Gets the sections of the solution.
      * @return returns the sections of the solution.
@@ -138,7 +138,7 @@ public class Solution {
         System.out.println("Language: " + language);
         System.out.println("Difficulty: " + difficulty);
         System.out.println("Content: " + content);
-        System.out.println("Approved: " + approveSolution);
+        // System.out.println("Approved: " + approveSolution);
         System.out.println("Rating: " + rating);
         System.out.println("Total Comments: " + commentList.size());
 

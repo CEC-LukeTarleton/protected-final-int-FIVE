@@ -6,14 +6,12 @@ public class QuestionList {
 
     private static QuestionList instance;
     private ArrayList<Question> questionList;
-/** 
-    private int currentStreak = 8;
-    private int dailyStreak;
-    private static dailyChallenge instance;
-    private ArrayList<ChallengeList> challenge;
-    private static dailyTask instance;
-    private ArrayList<TaskList> task;
-*/
+
+    /**
+     * private int currentStreak = 8; private int dailyStreak; private static
+     * dailyChallenge instance; private ArrayList<ChallengeList> challenge;
+     * private static dailyTask instance; private ArrayList<TaskList> task;
+     */
 
     // Constructor
     private QuestionList() {
@@ -56,7 +54,7 @@ public class QuestionList {
     }
 
     public ArrayList<Question> getQuestionList() {
-        return this.questionList;
+        return questionList;
     }
 
     /**
@@ -75,7 +73,7 @@ public class QuestionList {
             String source,
             Course course) {
         //theres no questions at this current moment, so add without checking (highly unlikely but yk)
-        if (QuestionList.getInstance().getAllQuestions() == null) {
+        if (QuestionList.getInstance().getAllQuestions().isEmpty()) {
             Question question = new Question(username, title, description, category, language, goalTime, difficulty, source, validCompany, course, null);
             QuestionList.getInstance().getQuestionList().add(question);
             System.out.println("Question added successfully: " + title);
@@ -136,6 +134,22 @@ public class QuestionList {
             }
         }
         return null;
+    }
+
+    /**
+     * Finds a single question by its UUID ID. It iterates through all questions in the list
+     * @param id
+     * @return question object.
+     */
+    public Question findQuestionByUUID(Question q) { 
+        for (Question question : QuestionList.getInstance().getQuestionList()) {
+            if (question.getID().equals(q.getID())) {
+                return question;
+            }
+        }
+        return null;
+
+
     }
     // Ensure that titles cannot match when making a question. 
 
@@ -483,63 +497,50 @@ public class QuestionList {
         return null;
     }
 
-    /***
-     * daily challenge : based on skill level and prefecnces
-     * daily challenge include question and muiltiple solutions
-     * 
-     *private int currentStreak = 8;
-    private int dailyStreak;
-    private static dailyChallenge instance;
-    private ArrayList<ChallengeList> challenge;
+    /**
+     * *
+     * daily challenge : based on skill level and prefecnces daily challenge
+     * include question and muiltiple solutions
+     *
+     * private int currentStreak = 8; private int dailyStreak; private static
+     * dailyChallenge instance; private ArrayList<ChallengeList> challenge;
      */
-
-    private ChallengeList() {
-        challengeList = DataLoader.getChallengeList();
-    }
-
-    public ArrayList<ChallengeList> getChallengeList() {
-        return this.ChallengeList;
-    }
-
-    public static ChallengeList getInstance() {
-        if (instance == null) {
-            instance = new ChallengeList(); //if instance is null, initialize witin challegneList constructor
-        }
-        return instance;
-    }
-
-
-
-    public String displayDailyChallenge() {
-        for (ChallengeList challenge : displayDailyChallenge().getInstance().getDailyChallenge()) {
-            System.out.println(challenge);
-        }
-    }
-
-    // Daily Tassk Stuff:
-
-    public String displayDailyTask() {
-    for (TaskList task : displayDailyTask().getInstance().getDailyTask()) {
-            System.out.println(task);
-        }
-    }
-
-    /** 
+    // private ChallengeList() {
+    //     challengeList = DataLoader.getChallengeList();
+    // }
+    // public ArrayList<ChallengeList> getChallengeList() {
+    //     return this.ChallengeList;
+    // }
+    // public static ChallengeList getInstance() {
+    //     if (instance == null) {
+    //         instance = new ChallengeList(); //if instance is null, initialize witin challegneList constructor
+    //     }
+    //     return instance;
+    // }
+    // public String displayDailyChallenge() {
+    //     for (ChallengeList challenge : displayDailyChallenge().getInstance().getDailyChallenge()) {
+    //         System.out.println(challenge);
+    //     }
+    // }
+    // // Daily Tassk Stuff:
+    // public String displayDailyTask() {
+    // for (TaskList task : displayDailyTask().getInstance().getDailyTask()) {
+    //         System.out.println(task);
+    //     }
+    // }
+    // /** 
     // Constructor
-    private QuestionList() {
-        questionList = DataLoader.getQuestions();
-    }
-
-    public ArrayList<Question> getQuestions() {
-        return this.questionList;
-    }
-
-    public static QuestionList getInstance() {
-        if (instance == null) {
-            instance = new QuestionList(); //if instance is null, initialize witin questionlist constructor
-        }
-        return instance;
-    }
-    */
+    // private QuestionList() {
+    //     questionList = DataLoader.getQuestions();
+    // }
+    // public ArrayList<Question> getQuestions() {
+    //     return this.questionList;
+    // }
+    // public static QuestionList getInstance() {
+    //     if (instance == null) {
+    //         instance = new QuestionList(); //if instance is null, initialize witin questionlist constructor
+    //     }
+    //     return instance;
+    // }
+    // */
 }
-

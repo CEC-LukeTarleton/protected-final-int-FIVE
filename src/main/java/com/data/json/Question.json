@@ -3,41 +3,26 @@
         "difficulty": "EASY",
         "comments": [
             {
-                "rating": 5.0,
-                "content": "this question gave me difficulty",
-                "username": "breadPriest"
-            },
-            {
                 "rating": 4.5,
-                "content": "yeah what that breadpriest guy said",
-                "username": "PriestOfBread"
+                "content": "This is a comment on the question!",
+                "username": "neif"
             }
         ],
         "solutions": [
             {
                 "difficulty": "EASY",
-                "image": "https:\/\/example.com\/image1.jpg",
-                "code": "String reverse: ...",
-                "rating": 4.0,
+                "image": null,
+                "code": "This is a solution to the question!",
+                "rating": 0.0,
                 "language": "JAVA",
                 "comment": [],
-                "username": "breadPriest"
+                "username": "neif"
             }
         ],
-        "language": "JAVA",
-        "source": "Self",
-        "title": "Substracting in Java",
-        "goalTime": "FIVE_MINUTES",
-        "category": "JobInterview",
-        "username": "breadPriest"
-    },
-    {
-        "difficulty": "EASY",
-        "comments": [],
-        "solutions": [],
         "description": "add two numbers together and return the result",
         "language": "JAVA",
         "source": "Source: Me",
+        "id": "0591631c-1eb3-4cb8-ba1a-5377fef32c53",
         "title": "Easy Introduction to Adding in Java!",
         "goalTime": "FIVE_MINUTES",
         "category": "Other",

@@ -190,7 +190,7 @@ public class Question {
     }
 
     /**
-     * Gets the unique student ID of the user who posted the question.
+     * Gets the unique student ID of a specific question.
      *
      * @return tyoe String representing the student ID of the user.
      */
@@ -235,7 +235,7 @@ public class Question {
      * @return type String confirming the comment was added.
      *
      */
-    public String addComment(UUID id, Comment comment) {
+    public String addComment(Comment comment) {
         comments.add(comment);
         return "comment added";
     }

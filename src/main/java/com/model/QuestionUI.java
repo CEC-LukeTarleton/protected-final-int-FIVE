@@ -3,7 +3,7 @@ package com.model;
 public class QuestionUI {
 
     private QuestionApplication queApp;
-    private Question currentQuestion;
+    private Question currentQuestion; // need this to track the current question.
 
     QuestionUI() {
         queApp = new QuestionApplication();
@@ -31,7 +31,9 @@ public class QuestionUI {
                     Difficulty.EASY,
                     GoalTime.FIVE_MINUTES, false, "Source: Me", null);
 
-            queApp.addComment("neif", "This is a comment on the question!", 4.5);
+            queApp.addComment(currentQuestion, "neif", "This is a comment on the question!", 4.5);
+
+            queApp.addSolution(currentQuestion, "neif", "This is a solution to the question!", Language.JAVA, Difficulty.EASY);
 
         } else {
             System.out.println("Sorry, we couldn't login.");
