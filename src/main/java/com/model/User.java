@@ -16,7 +16,7 @@ public class User {
     private String USCID;
     private ArrayList<Question> favoriteQuestion;
     private Roles Roles;
-    private UUID id;
+    protected UUID id;
     private LocalDate DOB;
 
     /**
