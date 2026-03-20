@@ -8,24 +8,61 @@
                 "username": "neif"
             }
         ],
-        "solutions": [
-            {
-                "difficulty": "EASY",
-                "image": null,
-                "code": "This is a solution to the question!",
-                "rating": 0.0,
-                "language": "JAVA",
-                "comment": [],
-                "username": "neif"
-            }
-        ],
+        "solutions": [],
         "description": "add two numbers together and return the result",
         "language": "JAVA",
         "source": "Source: Me",
-        "id": "0591631c-1eb3-4cb8-ba1a-5377fef32c53",
+        "id": "5758826a-d02a-4bfd-97fd-fef7952d3554",
         "title": "Easy Introduction to Adding in Java!",
         "goalTime": "FIVE_MINUTES",
         "category": "Other",
+        "sections": [
+            {
+                "sectionName": "Section!!",
+                "imgUrl": "null",
+                "content": "This is the content of a section!"
+            }
+        ],
+        "username": "neif"
+    },
+    {
+        "difficulty": "EASY",
+        "comments": [
+            {
+                "rating": 4.0,
+                "content": "Pretty straightforward, just loop through!",
+                "username": "breadPriest"
+            }
+        ],
+        "solutions": [],
+        "description": "Given an array of integers, return the largest value.",
+        "language": "JAVA",
+        "source": "Practice",
+        "id": "4a51a83d-85e2-4897-a95c-6142623381ff",
+        "title": "Find the Maximum in an Array",
+        "goalTime": "FIVE_MINUTES",
+        "category": "Other",
+        "sections": [],
+        "username": "neif"
+    },
+    {
+        "difficulty": "EASY",
+        "comments": [
+            {
+                "rating": 4.5,
+                "content": "You can use a for loop or StringBuilder.",
+                "username": "breadPriest"
+            }
+        ],
+        "solutions": [],
+        "description": "Write a function that reverses a string.",
+        "language": "JAVA",
+        "source": "Practice",
+        "id": "7bc30773-b989-4668-8f32-c33b989e251d",
+        "title": "Reverse a String",
+        "goalTime": "FIVE_MINUTES",
+        "category": "Other",
+        "sections": [],
         "username": "neif"
     }
 ]

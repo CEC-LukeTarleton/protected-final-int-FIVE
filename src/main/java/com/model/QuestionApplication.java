@@ -11,14 +11,13 @@ public class QuestionApplication {
     private QuestionList questionList;
     private UserList userList;
     private User currentUser;
-    private Question currentQuestion;
 
     // Constructor
     public QuestionApplication() {
         this.questionList = QuestionList.getInstance();
         this.userList = UserList.getInstance();
         this.currentUser = null;
-        this.currentQuestion = null;
+
     }
 
     // Account methods
@@ -149,9 +148,10 @@ public class QuestionApplication {
     }
 
     /**
-     * Allows the user to view their list of favorite questions. This method can be
-     * used to display the user's favorite questions or to retrieve the list for other reasons.
-     * 
+     * Allows the user to view their list of favorite questions. This method can
+     * be used to display the user's favorite questions or to retrieve the list
+     * for other reasons.
+     *
      * @param question the question to be viewed.
      */
     public void viewFavoriteQuestion(Question question) {
@@ -161,6 +161,17 @@ public class QuestionApplication {
                 System.out.println(q);
             }
         }
+    }
+
+    /**
+     * Allows the user to view a specific question. This method can be used to
+     *
+     * @param question
+     */
+    public void viewQuestion(Question question) { //*******this needs to be done next in order to advance */
+        //thinking that this method will set the current question in the UI to the question being viewed.
+        //this will allow the user to then add sections, solutions, and comments to the question being viewed.
+        //will the question to be viewed be hardcoded in?
     }
 
     public Question getPreviousQuestion() {
@@ -195,6 +206,17 @@ public class QuestionApplication {
     }
 
     public void commentQuestion() {
+    }
+
+    // Section management
+    public void addSection(Question currQuestion, String sectionName, String content, String imgUrl) {
+        if (currQuestion == null) { //curr question cant be null
+            System.out.println("No question selected to add a section to.");
+            return;
+        }
+        Section section = new Section(sectionName, content, imgUrl);
+        currQuestion.addSection(section);
+        DataWriter.saveQuestions();
     }
 
     // Solution management
@@ -239,7 +261,7 @@ public class QuestionApplication {
         if (image != null) { //if image is not null, create solution with image, call other constructor that doesnt use image
             solution = new Solution(content, username, language, difficulty, image, 0); //rating will always be 0, since its JUST being made.
         } else {
-            solution = new Solution(content, username, language, difficulty, 0); 
+            solution = new Solution(content, username, language, difficulty, 0);
         }
         currQuestion.addSolution(solution);
         DataWriter.saveQuestions();

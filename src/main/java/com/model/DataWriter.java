@@ -54,7 +54,6 @@ public class DataWriter extends DataConstants {
             JSONObject questionJSON = new JSONObject();
 
             //these need to be type casted to string; so call .name on the enums to get the string of their name
-
             //i believe using my data constants is causing issues. im just gonna type the strings in for now.
             questionJSON.put("username", question.getUsername());
             questionJSON.put("title", question.getTitle());
@@ -67,6 +66,27 @@ public class DataWriter extends DataConstants {
             questionJSON.put("id", question.getID().toString());
 
             //need to implement a way to save solutions and comments.
+            //WRITING SOLUTIONS
+            JSONArray sectionsArray = new JSONArray();
+
+            for (Section s : question.getSections()) {
+                JSONObject sectionObj = new JSONObject();
+                sectionObj.put("sectionName", s.getTitle());
+                sectionObj.put("content", s.getDescription());
+
+                if(s.getImgUrl() != null){
+                    sectionObj.put("imgUrl", s.getImgUrl());
+                } else {
+                    sectionObj.put("imgUrl", "null");
+                }
+
+
+                
+                sectionsArray.add(sectionObj);
+            }
+
+            questionJSON.put("sections", sectionsArray);
+
             //WRITING COMMENTS
             JSONArray commentsArray = new JSONArray(); //way easier than object, stores multiple comments for each question
             for (Comment comment : question.getComments()) {
@@ -77,12 +97,10 @@ public class DataWriter extends DataConstants {
                 commentsArray.add(commentJSON);
 
             }
-                questionJSON.put(QUESTION_COMMENTS, commentsArray); //after the comments array has added everything necessary, add it to the question JSON object
-           
-            
-                //WRITING SOLUTION
+            questionJSON.put(QUESTION_COMMENTS, commentsArray); //after the comments array has added everything necessary, add it to the question JSON object
 
-                JSONArray solArray = new JSONArray(); //need a way to store all the solutions.
+            //WRITING SOLUTION
+            JSONArray solArray = new JSONArray(); //need a way to store all the solutions.
             for (Solution solution : question.getSolutions()) {
                 JSONObject solutionJSON = new JSONObject();
                 solutionJSON.put("username", solution.getUsername());
@@ -93,7 +111,7 @@ public class DataWriter extends DataConstants {
                 solutionJSON.put("image", solution.getImage());
 
                 //WRITING COMMENTS UNDER SOLUTION
-                JSONArray solutionCommentsJSON = new JSONArray(); 
+                JSONArray solutionCommentsJSON = new JSONArray();
                 for (Comment comment : solution.getComments()) {
                     JSONObject commentJSON = new JSONObject();
                     commentJSON.put("username", comment.getUsername());
@@ -106,9 +124,8 @@ public class DataWriter extends DataConstants {
 
                 solArray.add(solutionJSON); //add the solution JSON object to the solutions array
 
-                
             }
-            
+
             questionJSON.put("solutions", solArray); //add the solutions array to the question JSON object
 
             questionsJSONList.add(questionJSON);

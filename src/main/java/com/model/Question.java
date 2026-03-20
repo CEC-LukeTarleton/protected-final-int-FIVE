@@ -241,6 +241,16 @@ public class Question {
     }
 
     /**
+     * Adds a section to the given question.
+     * @param section
+     * @return string indicated section was added
+     */
+    public String addSection(Section section) {
+        sections.add(section);
+        return "section added";
+    }
+
+    /**
      * adds a solution to the current question.
      *
      * @param solution the solution that is added to the question.

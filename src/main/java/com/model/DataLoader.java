@@ -91,6 +91,21 @@ public class DataLoader extends DataConstants {
                 //placeholder for course, since we don't have that in our json file yet.
                 //also have title as questionName because i was confused on what the differences would be.
 
+                //LOAD SECTIONS
+                JSONArray questionSectionsJSON = (JSONArray) questionJSON.get(QUESTION_SECTIONS);
+                if (questionSectionsJSON != null) { //check if null first, if null then theres no sections
+
+                    for (int j = 0; j < questionSectionsJSON.size(); j++) {
+                        JSONObject sectionJSON = (JSONObject) questionSectionsJSON.get(j);
+                        String sectionName = (String) sectionJSON.get(QUESTION_SECTIONS_SECTIONNAME);
+                        String sectionContent = (String) sectionJSON.get(QUESTION_SECTIONS_CONTENT);
+                        String imgUrl = (String) sectionJSON.get("image");
+
+                        Section section = new Section(sectionName, sectionContent, imgUrl);
+                        question.addSection(section);
+                    }
+                }
+
                 //LOAD COMMENTS
                 JSONArray questionCommentsJSON = (JSONArray) questionJSON.get(QUESTION_COMMENTS);
 
@@ -99,10 +114,8 @@ public class DataLoader extends DataConstants {
                     for (int j = 0; j < questionCommentsJSON.size(); j++) {
                         JSONObject commentJSON = (JSONObject) questionCommentsJSON.get(j);
                         String commentUsername = (String) commentJSON.get(QUESTION_COMMENTS_USERNAME);
-                        String commentRating = (String) commentJSON.get(QUESTION_COMMENTS_RATING);
                         String commentComment = (String) commentJSON.get(QUESTION_COMMENTS_CONTENT);
-                        
-                        double commentRate = Double.parseDouble(commentRating); //convert string to double for rating
+                        double commentRate = (double) commentJSON.get(QUESTION_COMMENTS_RATING); //get rating as double for comment on question
 
                         Comment comment = new Comment(commentUsername, commentComment, commentRate);
                         question.addComment(comment);

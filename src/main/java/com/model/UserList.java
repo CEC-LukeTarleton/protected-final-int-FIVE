@@ -51,7 +51,7 @@ public class UserList {
             }
 
             //if you can't find email. try USCID:::
-            if (user.getUSCID().equals(userName)) { 
+            if (user.getUSCID().equals(userName)) {
                 if (user.getPassword().equals(userPassword)) {
                     return user;
                 }
@@ -117,6 +117,11 @@ public class UserList {
      * @param USCID the USC ID of the user
      */
     public void mkAccount(UUID id, String username, String password, LocalDate DOB, String email, String USCID) {
+
+        if (UserList.getInstance().getUser(username, password) != null);
+        {
+            System.out.println("An account with that username already exists. Please choose a different username.");
+        }
 
         User newUser = new User(id, username, password, email, USCID, DOB, Roles.USER); //a UUID will be generated in newUser, as for now its null.
         userList.addUser(newUser);

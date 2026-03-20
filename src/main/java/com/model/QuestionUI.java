@@ -1,4 +1,5 @@
 package com.model;
+import java.time.LocalDate;
 
 public class QuestionUI {
 
@@ -35,12 +36,43 @@ public class QuestionUI {
 
             queApp.addSolution(currentQuestion, "neif", "This is a solution to the question!", Language.JAVA, Difficulty.EASY);
 
+            queApp.addSection(currentQuestion, "Section!!", "This is the content of a section!", null);
+
         } else {
             System.out.println("Sorry, we couldn't login.");
             return;
         }
 
-        // queApp.mkAccount("neif", "whatiwant", LocalDate.of(2005, 12, 14), "nifemi@gmail.com", "U123456789");
+        Question q1 = queApp.addQuestion(
+                "neif",
+                "Find the Maximum in an Array",
+                "Given an array of integers, return the largest value.",
+                Category.Other,
+                Language.JAVA,
+                Difficulty.EASY,
+                GoalTime.FIVE_MINUTES,
+                false,
+                "Practice",
+                null
+        );
+
+        Question q2 = queApp.addQuestion(
+                "neif",
+                "Reverse a String",
+                "Write a function that reverses a string.",
+                Category.Other,
+                Language.JAVA,
+                Difficulty.EASY,
+                GoalTime.FIVE_MINUTES,
+                false,
+                "Practice",
+                null
+        );
+
+        queApp.addComment(q2, "breadPriest", "You can use a for loop or StringBuilder.", 4.5);
+        queApp.addComment(q1, "breadPriest", "Pretty straightforward, just loop through!", 4.0);
+
+        queApp.mkAccount("neif", "whatiwant", LocalDate.of(2005, 12, 14), "nifemi@gmail.com", "U123456789");
         queApp.logout();
         System.out.println("User has logged out.");
 

@@ -2,26 +2,24 @@ package com.model;
 
 public class Section {
     // Attributes
-    private String username;
     private String sectionName;
     private String content;
     private String imgUrl;
 
     /**
      * Makes a new Section with the username, title, and text
-     * @param username The username of the user for the section
      * @param sectionName The name of the section
      * @param content The explantion of the secton
      */
-    public Section(String username, String sectionName, String content) {
-        this.username = username;
+    public Section(String sectionName, String content, String imgUrl) {
         this.sectionName = sectionName;
         this.content = content;
+        this.imgUrl = imgUrl;
     }
 
     /**
      * Gets the title of the section
-     * @return The section name
+     * @return The section name (think of this as like a header for a specific part of the question.
      */
     public String getTitle() {
         return sectionName;
@@ -34,9 +32,17 @@ public class Section {
     public String getDescription() {
         return content;
     }
+    
+    /**
+     * Gets the image url of the section
+     * @return img url
+     */
+    public String getImgUrl(){  
+        return imgUrl;
+    }
 
     public void displaySection() {
-        System.err.println("Section: " + sectionName + " by " + username);
+        System.err.println(sectionName);
         System.err.println(content);
     }
     
