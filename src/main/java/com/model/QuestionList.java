@@ -7,12 +7,6 @@ public class QuestionList {
     private static QuestionList instance;
     private ArrayList<Question> questionList;
 
-    /**
-     * private int currentStreak = 8; private int dailyStreak; private static
-     * dailyChallenge instance; private ArrayList<ChallengeList> challenge;
-     * private static dailyTask instance; private ArrayList<TaskList> task;
-     */
-
     // Constructor
     private QuestionList() {
         questionList = DataLoader.getQuestions();
