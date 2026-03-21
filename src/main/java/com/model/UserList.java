@@ -51,7 +51,7 @@ public class UserList {
             }
 
             //if you can't find email. try USCID:::
-            if (user.getUSCID().equals(userName)) {
+            if (user.getUSCID() != null && user.getUSCID().equals(userName)) { //well, check if they have a USCID first.
                 if (user.getPassword().equals(userPassword)) {
                     return user;
                 }
@@ -70,6 +70,15 @@ public class UserList {
     public User getUser(UUID id) {
         for (User user : users) {
             if (user.getGenUUID().equals(id)) {
+                return user;
+            }
+        }
+        return null;
+    }
+
+    public User findDupUser(String username) {
+        for (User user : users) {
+            if (user.getUsername().equals(username)) {
                 return user;
             }
         }
@@ -116,11 +125,12 @@ public class UserList {
      * @param email the email of the user
      * @param USCID the USC ID of the user
      */
-    public void mkAccount(UUID id, String username, String password, LocalDate DOB, String email, String USCID) {
+    public void mkAccount(UUID id, String username, String password, LocalDate DOB, String email, String USCID, Roles role) {
 
-        if (UserList.getInstance().getUser(username, password) != null);
+        if (UserList.getInstance().findDupUser(username) != null)
         {
             System.out.println("An account with that username already exists. Please choose a different username.");
+            return;
         }
 
         User newUser = new User(id, username, password, email, USCID, DOB, Roles.USER); //a UUID will be generated in newUser, as for now its null.
@@ -136,11 +146,17 @@ public class UserList {
      * @param DOB the date of birth of the user
      * @param email the email of the user
      */
-    public void mkAccount(UUID id, String username, String password, LocalDate DOB, String email) {
-
-        User newUser = new User(id, username, password, email, DOB, Roles.USER);
+    public void mkAccount(UUID id, String username, String password, LocalDate DOB, String email, Roles role) {
+        if (UserList.getInstance().findDupUser(username) != null)
+        {
+            System.out.println("An account with that username already exists. Please choose a different username.");
+            return;
+            
+        } 
+        User newUser = new User(id, username, password, email, DOB, role);
         userList.addUser(newUser);
         DataWriter.saveUsers();
     }
+    
 
 }

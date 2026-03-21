@@ -31,8 +31,8 @@ public class QuestionApplication {
      * @param email
      * @param USCID
      */
-    public void mkAccount(String username, String password, LocalDate DOB, String email, String USCID) {
-        UserList.getInstance().mkAccount(null, username, password, DOB, email, USCID); //call userlist mk account method if account is made with USCID
+    public void mkAccount(String username, String password, LocalDate DOB, String email, String USCID, Roles role) {
+        UserList.getInstance().mkAccount(null, username, password, DOB, email, USCID, role); //call userlist mk account method if account is made with USCID
 
     }
 
@@ -44,8 +44,8 @@ public class QuestionApplication {
      * @param DOB
      * @param email
      */
-    public void mkAccount(String username, String password, LocalDate DOB, String email) {
-        UserList.getInstance().mkAccount(null, username, password, DOB, email); //call userlist mk account method if account is made without USCID
+    public void mkAccount(String username, String password, LocalDate DOB, String email, Roles role) {
+        UserList.getInstance().mkAccount(null, username, password, DOB, email, role); //call userlist mk account method if account is made without USCID
     }
 
     public User loginAccount(String username, String password) {
@@ -226,7 +226,7 @@ public class QuestionApplication {
     }
 
     // Question management
-    public Question addQuestion(String username,
+    public Question addQuestion(User user,
             String title,
             String description,
             Category category,
@@ -237,7 +237,7 @@ public class QuestionApplication {
             String source,
             Course course) {
 
-        return QuestionList.getInstance().addQuestion(username, title, description, category, language, difficulty, goalTime, true, source, course);
+        return QuestionList.getInstance().addQuestion(user, title, description, category, language, difficulty, goalTime, true, source, course);
 
     }
 
@@ -250,8 +250,8 @@ public class QuestionApplication {
             DataWriter.saveQuestions();
     }
 
-    public void removeQuestion(Question quest) {
-        QuestionList.getInstance().removeQuestion(quest);
+    public void removeQuestion(Question quest, User user) {
+        QuestionList.getInstance().removeQuestion(quest, user);
     }
 
     // Section management

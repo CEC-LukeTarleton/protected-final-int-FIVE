@@ -57,7 +57,7 @@ public class QuestionList {
      *
      * @param question The question to be added to the list.
      */
-    public Question addQuestion(String username, String title,
+    public Question addQuestion(User user, String title,
             String description,
             Category category,
             Language language,
@@ -67,8 +67,14 @@ public class QuestionList {
             String source,
             Course course) {
         //theres no questions at this current moment, so add without checking (highly unlikely but yk)
+        if (user.isEditor() != true || user.isAdmin() != true) { //check if the user is a editor or admin, if not they cant add questions
+            System.out.println("Only editors and admins can add questions; Create an editor account to begin publishing questions!");
+            return null;
+        }
+        
+
         if (QuestionList.getInstance().getAllQuestions().isEmpty()) {
-            Question question = new Question(username, title, description, category, language, goalTime, difficulty, source, validCompany, course, null);
+            Question question = new Question(user.getUsername(), title, description, category, language, goalTime, difficulty, source, validCompany, course, null);
             QuestionList.getInstance().getQuestionList().add(question);
             System.out.println("Question added successfully: " + title);
             DataWriter.saveQuestions();
@@ -82,7 +88,7 @@ public class QuestionList {
             }
         }
         // If no duplicate title is found, add the question to the list
-        Question question = new Question(username, title, description, category, language, goalTime, difficulty, source, validCompany, course, null);
+        Question question = new Question(user.getUsername(), title, description, category, language, goalTime, difficulty, source, validCompany, course, null);
         QuestionList.getInstance().getQuestionList().add(question);
         System.out.println("Question added successfully: " + title);
         DataWriter.saveQuestions();
@@ -95,7 +101,11 @@ public class QuestionList {
      *
      * @param question The question to be removed from the list.
      */
-    public void removeQuestion(Question question) {
+    public void removeQuestion(Question question, User user) {
+        if (user.isAdmin() != true || user.isEditor() != true) { //check if the user is a editor or admin, if not they cant remove questions
+            System.out.println("Only editors and admins can remove questions.");
+            return;
+        }
         for (Question q : QuestionList.getInstance().getQuestions()) {
             if (q.getID().equals(question.getID())) {
                 QuestionList.getInstance().getQuestionList().remove(q);
@@ -104,11 +114,17 @@ public class QuestionList {
         }
     }
 
-    public ArrayList<Question> editQuestion(Question newQuestion) {
+    public ArrayList<Question> editQuestion(Question newQuestion, User user) {
+            if (user.isAdmin() != true || user.isEditor() != true) { //check if the user is a editor or admin, if not they cant edit questions
+                System.out.println("Only editors and admins can edit questions.");
+                return null;
+            }
+
+            //need to do this properly, this doesnt correctly rn (at least how i would expect an edit question method to.)
+
         for (int i = 0; i < questionList.size(); i++) {
             if (questionList.get(i).getID().equals(newQuestion.getID())) {
                 questionList.set(i, newQuestion);
-                //addQuestion(newQuestion);
                 return questionList;
             }
         }
