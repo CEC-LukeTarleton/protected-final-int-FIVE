@@ -362,5 +362,14 @@ public class QuestionApplication {
         } else {
             System.out.println("Only admins can remove user accounts.");
         }
+
+    }
+
+    /**
+     * Grabs the current daily streak from DailyChallenge
+     * @return The current streak count
+     */
+    public int getStreakCount() {
+        return DailyChallenge.getInstance().getStreak();
     }
 }
