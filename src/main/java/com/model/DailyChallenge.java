@@ -2,7 +2,10 @@ package com.model;
 
 import java.util.ArrayList;
 import java.util.Random;
-
+    /**
+     * The Daily Challenge Class manages selcting daily challenges 
+     * and tracking the users streak progress.
+     */
 public class DailyChallenge {
     private int currentStreak = 8;
     private int dailyStreak;
@@ -10,14 +13,15 @@ public class DailyChallenge {
     private ArrayList<ChallengeList> challenges;
     private ChallengeList todayChallenge;
     /**
-    private static dailyTask instance;
-    private ArrayList<TaskList> task;
-    */
-
+     * Daily Challenge consturctor intializing the challenge list using DataLoader
+     */
     private DailyChallenge() {
         challenges = DataLoader.getChallengeList();
     }
-
+    /**
+     * returns instance of Daily Challenge. If no instance exstis then one is created.
+     * @return retursn type instance of DailyChallenge
+     */
     public static DailyChallenge getInstance() {
         if (instance == null) {
             instance = new DailyChallenge(); //if instance is null, initialize witin DailyChallenge constructor
@@ -72,7 +76,7 @@ public class DailyChallenge {
      * @return Type ChallengeList which is a random challenge form that list
      */
     public ChallengeList getRandomDailyChallenge() {
-        ArrayList<ChallengeList daily = getDailyChallenges();
+        ArrayList<ChallengeList> daily = getDailyChallenges();
 
         Random rand = new Random();
         return daily.get(rand.nextInt(daily.size()));
