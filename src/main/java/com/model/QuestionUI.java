@@ -45,7 +45,7 @@ public class QuestionUI {
         if (currentUser != null) {
             //Jimmy notices his  8 day streak
             System.out.println("Welcome, "   + currentUser.getUsername() + "!");
-            System.out.println("Your current daily streak:  " + queApp.getStreak());
+            System.out.println("Your current daily streak:  " + queApp.getStreakCount());
         }
     }
 
