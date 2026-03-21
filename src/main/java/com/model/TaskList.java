@@ -1,7 +1,7 @@
 package com.model;
 
 public class TaskList {
-    private String taskDesciption;
+    private String taskDescription;
     private boolean isDaily;
 
     /**
@@ -10,7 +10,7 @@ public class TaskList {
      * @param isDaily A boolean for whether the task is a daily task
      */
     public TaskList(String taskDescription, boolean isDaily) {
-        this.taskDesciption = taskDescription;
+        this.taskDescription = taskDescription;
         this.isDaily = isDaily;
     }
 
