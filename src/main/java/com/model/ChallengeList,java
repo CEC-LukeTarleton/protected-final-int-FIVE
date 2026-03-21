@@ -14,6 +14,6 @@ public class ChallengeList {
     }
 
     public boolean isDaily() {
-
+        return isDaily;
     }
 }
