@@ -10,5 +10,12 @@ public class DailyTask {
         tasks = DataLoader.getTaskList();
     }
 
-    
+    public static DailyTask getInstance() {
+        if (instance == null) {
+            instance = new DailyTask(); //if instance is null, initialize witin DailyChallenge constructor
+        }
+        return instance;
+    }
+
+
 }
