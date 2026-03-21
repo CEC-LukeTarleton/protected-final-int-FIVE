@@ -6,17 +6,17 @@ public class DailyChallenge {
     private int currentStreak = 8;
     private int dailyStreak;
     private static dailyChallenge instance;
-    private ArrayList<ChallengeList> challenge;
+    private ArrayList<challegneList> challenge;
     /**
     private static dailyTask instance;
     private ArrayList<TaskList> task;
     */
 
-    private String ChallengeList() {
+    private DailyChallenge() {
         challengeList = DataLoader.getChallengeList();
     }
 
-    public ArrayList<ChallengeList> getChallengeList() {
+    public ArrayList<challegneList> getChallengeList() {
         return this.ChallengeList;
     }
 
