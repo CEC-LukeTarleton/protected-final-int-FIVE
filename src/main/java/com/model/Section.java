@@ -7,7 +7,7 @@ public class Section {
     private String imgUrl;
 
     /**
-     * Makes a new Section with the username, title, and text
+     * Makes a new Section with the title and text
      * @param sectionName The name of the section
      * @param content The explantion of the secton
      */

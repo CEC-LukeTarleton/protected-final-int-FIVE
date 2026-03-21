@@ -64,6 +64,7 @@ public class DataWriter extends DataConstants {
             questionJSON.put("category", question.getCategory().name());
             questionJSON.put("source", question.getSource());
             questionJSON.put("id", question.getID().toString());
+            questionJSON.put("course", question.getCourse().name());
 
             //need to implement a way to save solutions and comments.
             //WRITING SOLUTIONS

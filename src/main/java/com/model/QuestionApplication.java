@@ -2,7 +2,6 @@ package com.model;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
-import java.util.UUID;
 
 //************** were gonna have to redo this class; the questionApp is just the facade--it can't have logic, ill just redo the logins for now
 public class QuestionApplication {
@@ -12,6 +11,7 @@ public class QuestionApplication {
     private UserList userList;
     private User currentUser;
     private DailyChallenge dailyChallenge;
+    private ArrayList<Question> searchResults;
 
     // Constructor
     public QuestionApplication() {
@@ -49,22 +49,11 @@ public class QuestionApplication {
     }
 
     public User loginAccount(String username, String password) {
-        User user = UserList.getInstance().getUser(username, password);
+        User user = UserList.getInstance().getUser(username, password); //if the username is actually an uscID or email, the get user method  will still work
 
         if (user != null) {
             this.currentUser = user;
             return this.currentUser;
-        }
-        return null;
-    }
-
-    public User loginAccount(UUID id, String password) {
-        UserList userList = UserList.getInstance();
-        for (User user : userList.getInstance().getUserList()) {
-            if (user.getGenUUID().equals(id) && user.getPassword().equals(password)) {
-                this.currentUser = user;
-                return user;
-            }
         }
         return null;
     }
@@ -83,40 +72,52 @@ public class QuestionApplication {
 
     // Question search methods
     public ArrayList<Question> findQuestionByTitle(String title) {
-        ArrayList<Question> allQuestions = new ArrayList<>();
-        ArrayList<Question> questions = questionList.getQuestions();
-        for (Question question : questions) {
-            if (question.getTitle().equalsIgnoreCase(title)) {
-                allQuestions.add(question);
-            }
-        }
-        return allQuestions;
+        searchResults = QuestionList.getInstance().findQuestionByTitle(title);
+        return searchResults;
+
     }
 
     public ArrayList<Question> findQuestionByCategory(Category category) {
-        ArrayList<Question> allQuestions = new ArrayList<>();
-        ArrayList<Question> questions = questionList.getQuestions();
-        for (Question question : questions) {
-            if (question.getCategory().equals(category)) {
-                allQuestions.add(question);
-            }
-        }
-        return allQuestions;
+        searchResults = QuestionList.getInstance().findQuestionByCategory(category);
+        return searchResults;
     }
 
-    public Question findQuestionByDifficulty(Difficulty difficulty) {
-        return QuestionList.getInstance().findQuestionByDifficulty(difficulty);
+    public ArrayList<Question> findQuestionByDifficulty(Difficulty difficulty) {
+        searchResults = QuestionList.getInstance().findQuestionByDifficulty(difficulty);
+        return searchResults;
     }
 
     public ArrayList<Question> findQuestionByLanguage(Language language) {
-        ArrayList<Question> allQuestions = new ArrayList<>();
-        ArrayList<Question> questions = questionList.getQuestions();
-        for (Question question : questions) {
-            if (question.getLanguage().equals(language)) {
-                allQuestions.add(question);
-            }
+        searchResults = QuestionList.getInstance().findQuestionByLanguage(language);
+        return searchResults;
+    }
+
+    public ArrayList<Question> findQuestionByGoalTime(GoalTime goalTime) {
+        searchResults = QuestionList.getInstance().findQuestionByGoalTime(goalTime);
+        return searchResults;
+    }
+
+    public ArrayList<Question> findQuestionByCourse(Course course) {
+        searchResults = QuestionList.getInstance().findQuestionByCourse(course);
+        return searchResults;
+    }
+
+    /**
+     * Allows the user to select a question from the last search results and
+     * view its details
+     *
+     * @param index
+     * @return the question that the user selected to view, or null if the
+     * selection is invalid
+     */
+    public Question selectFromLastSearch(int index) {
+        if (index < 1 || index > searchResults.size()) { //while this doesnt matter rn since its hardcoded, this will help in the future with user input.
+            System.out.println("Invalid selection.");
+            return null;
         }
-        return allQuestions;
+
+        Question selected = searchResults.get(index - 1); //index - 1 becuase arraylist begins at 0 
+        return viewQuestion(selected);
     }
 
     // Favorite question methods
@@ -128,10 +129,20 @@ public class QuestionApplication {
      * questions
      */
     public void addFavoriteQuestion(Question question) {
-        ArrayList<Question> favoriteQuestion = currentUser.getFavoriteQuestions();
-        if (question != null && !favoriteQuestion.contains(question)) {
-            favoriteQuestion.add(question);
+        if (currentUser == null) {
+            System.out.println("Create an account or log in to add questions to favorites.");
+            return;
         }
+
+        ArrayList<Question> favorites = currentUser.getFavoriteQuestions();
+        if (favorites.contains(question)) {
+            System.out.println("Question \"" + question.getTitle() + "\" is already in favorites.");
+            return;
+        }
+
+        currentUser.addFavoriteQuestion(question);
+        System.out.println("Added \"" + question.getTitle() + "\" to favorites.");
+        DataWriter.saveUsers(); // save after modification
     }
 
     /**
@@ -142,10 +153,20 @@ public class QuestionApplication {
      * questions
      */
     public void removeFavoriteQuestion(Question question) {
-        ArrayList<Question> favoriteQuestion = currentUser.getFavoriteQuestions();
-        if (favoriteQuestion.contains(question)) {
-            favoriteQuestion.remove(question);
+        if (currentUser == null) {
+            System.out.println("Create an account or log in to add questions to favorites.");
+            return;
         }
+
+        ArrayList<Question> favorites = currentUser.getFavoriteQuestions();
+        if (!favorites.contains(question)) {
+            System.out.println("Question \"" + question.getTitle() + "\" is not in favorites.");
+            return;
+        }
+
+        currentUser.removeFavoriteQuestion(question);
+        System.out.println("Removed \"" + question.getTitle() + "\" from favorites.");
+        DataWriter.saveUsers(); // save after modification
     }
 
     /**
@@ -155,12 +176,25 @@ public class QuestionApplication {
      *
      * @param question the question to be viewed.
      */
-    public void viewFavoriteQuestion(Question question) {
-        ArrayList<Question> favoriteQuestion = currentUser.getFavoriteQuestions();
-        for (Question q : favoriteQuestion) {
-            if (q.equals(question)) {
-                System.out.println(q);
-            }
+    public void viewFavoriteQuestions() {
+        if (currentUser == null) {
+            System.out.println("No user is logged in.");
+            return;
+        }
+
+        ArrayList<Question> favorites = currentUser.getFavoriteQuestions();
+        if (favorites.isEmpty()) {
+            System.out.println("You have no favorite questions.");
+            return;
+        }
+
+        System.out.println("=== Your Favorite Questions ===");
+        int index = 1;
+        for (Question q : favorites) {
+            System.out.println(index + ". " + q.getTitle() + " by " + q.getUsername());
+            q.displaySummary(1); // show username + description neatly
+            System.out.println("---------------------------");
+            index++;
         }
     }
 
@@ -169,16 +203,24 @@ public class QuestionApplication {
      *
      * @param question
      */
-    public void viewQuestion(Question question) { //*******this needs to be done next in order to advance */
+    public Question viewQuestion(Question question) { //*******this needs to be done next in order to advance */
         //thinking that this method will set the current question in the UI to the question being viewed.
         //this will allow the user to then add sections, solutions, and comments to the question being viewed.
         //will the question to be viewed be hardcoded in?
+
+        if (question == null) {
+            System.out.println("Question not found.");
+            return null;
+        }
+
+        question.displayFull();
+        return question;
+
     }
 
-    public Question getPreviousQuestion() {
-        return null;
-    }
-
+    // public Question getPreviousQuestion() {
+    //     return null;
+    // }
     public void displayAllQuestions() {
         QuestionList.getInstance().displayAllQuestions();
     }
@@ -200,13 +242,16 @@ public class QuestionApplication {
     }
 
     public void editQuestion(Question quest) {
+        if(currentUser == null || currentUser.getUsername() != quest.getUsername()) {
+            System.out.println("Only the author of the question can edit it.");
+            return;
+        }
+            QuestionList.getInstance().editQuestion(quest);
+            DataWriter.saveQuestions();
     }
 
     public void removeQuestion(Question quest) {
         QuestionList.getInstance().removeQuestion(quest);
-    }
-
-    public void commentQuestion() {
     }
 
     // Section management
@@ -305,8 +350,7 @@ public class QuestionApplication {
         if (currentUser != null && currentUser.getRole() == Roles.ADMIN) {
             // Logic to approve a user account
             return;
-        } 
-        else {
+        } else {
             System.out.println("Only admins can approve user accounts.");
         }
     }
@@ -315,8 +359,7 @@ public class QuestionApplication {
         if (currentUser != null && currentUser.getRole() == Roles.ADMIN) {
             // Logic to remove a user account
             return;
-        } 
-        else {
+        } else {
             System.out.println("Only admins can remove user accounts.");
         }
     }

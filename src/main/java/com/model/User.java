@@ -233,16 +233,6 @@ public class User {
         favoriteQuestion.remove(question);
     }
 
-    public ArrayList<Question> viewFavoriteQuestion(Question question) {
-        ArrayList<Question> questions = new ArrayList<>();
-        for (Question q : favoriteQuestion) {
-            if (q.equals(question)) {
-                questions.add(q);
-            }
-        }
-        return questions;
-    }
-
     /**
      * Returns the list of favorite questions that user has marked as favorite.
      * This method allows users to view their collection of favorite questions.

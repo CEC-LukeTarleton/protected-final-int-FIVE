@@ -85,9 +85,12 @@ public class DataLoader extends DataConstants {
 
                 String source = (String) questionJSON.get(QUESTION_SOURCE); //this is just a string already
 
+                String courseString = (String) questionJSON.get("course"); //this is just a string already
+                Course courseEnum = Course.valueOf(courseString); //convert string to enum for source
+
                 Question question = new Question(username, title, description,
                         category, language, goalTime,
-                        difficulty, source, true, null, UUID.randomUUID()); //placeholder for course, since we don't have that in our json file yet.
+                        difficulty, source, true, courseEnum, UUID.randomUUID()); //placeholder for course, since we don't have that in our json file yet.
                 //placeholder for course, since we don't have that in our json file yet.
                 //also have title as questionName because i was confused on what the differences would be.
 

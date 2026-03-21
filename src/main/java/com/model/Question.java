@@ -1,5 +1,6 @@
 package com.model;
 
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.UUID;
 
@@ -23,6 +24,7 @@ public class Question {
     protected boolean validCompany;
     protected Course course;
     protected UUID id;
+    protected LocalDate date; //add this to constructors; but how?
 
     // Private attributes
     private ArrayList<Solution> solutions;
@@ -186,6 +188,9 @@ public class Question {
      * associated with the question.
      */
     public Course getCourse() {
+        if(course == null){
+            return Course.NA;
+        }
         return course;
     }
 
@@ -242,6 +247,7 @@ public class Question {
 
     /**
      * Adds a section to the given question.
+     *
      * @param section
      * @return string indicated section was added
      */
@@ -367,6 +373,27 @@ public class Question {
      */
     public ArrayList<Section> getSections() {
         return sections;
+    }
+
+    /**
+     * essentially a toString: displays the title, username, and description of the question in a formatted way.
+     */
+    public void displayFull() {
+        System.out.println("======================================");
+        System.out.println(this.title + " by " + this.username);
+        System.out.println();
+        System.out.println(this.description);
+    }
+
+    /**
+     * This is what the user will see first; essentially just title n username of question but with an index at the beginning.
+     * @param index the index of the question in the list of questions, used for display purposes.
+     */
+    public void displaySummary(int index) {
+
+        System.out.println(index + ". " + this.title + " by " + this.username);
+
+
     }
 
 }

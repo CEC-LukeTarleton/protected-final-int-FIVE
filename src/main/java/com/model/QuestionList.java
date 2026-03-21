@@ -116,26 +116,44 @@ public class QuestionList {
     }
 
     /**
-     * Finds a single question by its title.
+     * Finds all questions by a specific title.
      *
      * @param title The title of the question to find.
-     * @return The question if found, otherwise null.
+     * @return The list of questions with that title.
      */
-    public Question findQuestionByTitle(String title) {
+    public ArrayList<Question> findQuestionByTitle(String title) {
+        int index = 1;
+        ArrayList<Question> questionsByTitle = new ArrayList<>();
         for (Question question : QuestionList.getInstance().getQuestionList()) {
-            if (question.getTitle().equalsIgnoreCase(title)) {
-                return question;
+            if (question.getTitle().contains(title)) {
+                questionsByTitle.add(question); //if you find a question with that title ANYWHERE in it, add to the list of questions w that title
             }
         }
-        return null;
+
+        if (questionsByTitle.isEmpty()) {
+            System.out.println("No questions found with title: " + title);
+        } else {
+
+            System.out.println("Questions found with title " + title + ":");
+            for (Question q : questionsByTitle) {
+                q.displaySummary(index);
+                index++;
+            }
+            System.out.println("======================================");
+            return questionsByTitle;
+        }
+
+        return questionsByTitle;
     }
 
     /**
-     * Finds a single question by its UUID ID. It iterates through all questions in the list
+     * Finds a single question by its UUID ID. It iterates through all questions
+     * in the list
+     *
      * @param id
      * @return question object.
      */
-    public Question findQuestionByUUID(Question q) { 
+    public Question findQuestionByUUID(Question q) {
         for (Question question : QuestionList.getInstance().getQuestionList()) {
             if (question.getID().equals(q.getID())) {
                 return question;
@@ -143,17 +161,32 @@ public class QuestionList {
         }
         return null;
 
-
     }
     // Ensure that titles cannot match when making a question. 
 
-    public Question findQuestionByCategory(Category category) {
+    public ArrayList<Question> findQuestionByCategory(Category category) {
+        int index = 1;
+        ArrayList<Question> questionsByCategory = new ArrayList<>();
         for (Question question : QuestionList.getInstance().getQuestionList()) {
-            if (question.getCategory().equals(category)) {
-                return question;
+            if (question.getCategory() == category) {
+                questionsByCategory.add(question); //if you find a question with that category, add to list
             }
         }
-        return null;
+
+        if (questionsByCategory.isEmpty()) {
+            System.out.println("No questions found with category: " + category.name());
+        } else {
+
+            System.out.println("Questions found with category " + category.name() + ":");
+            for (Question q : questionsByCategory) {
+                q.displaySummary(index);
+                index++;
+            }
+            System.out.println("======================================");
+            return questionsByCategory;
+        }
+
+        return questionsByCategory;
     }
 
     /**
@@ -165,13 +198,29 @@ public class QuestionList {
      * @return The first question found that matches the specified language, or
      * null if nonexistent.
      */
-    public Question findQuestionByLanguage(Language language) {
+    public ArrayList<Question> findQuestionByLanguage(Language language) {
+        int index = 1;
+        ArrayList<Question> questionsByLanguage = new ArrayList<>();
         for (Question question : QuestionList.getInstance().getQuestionList()) {
-            if (question.getLanguage().equals(language)) {
-                return question;
+            if (question.getLanguage() == language) {
+                questionsByLanguage.add(question); //if you find a question with that category, add to list
             }
         }
-        return null;
+
+        if (questionsByLanguage.isEmpty()) {
+            System.out.println("No questions found with language: " + language.name());
+        } else {
+
+            System.out.println("Questions found with language " + language.name() + ":");
+            for (Question q : questionsByLanguage) {
+                q.displaySummary(index);
+                index++;
+            }
+            System.out.println("======================================");
+            return questionsByLanguage;
+        }
+
+        return questionsByLanguage;
     }
 
     /**
@@ -183,13 +232,29 @@ public class QuestionList {
      * @return The first question found that matches the specified goal time, or
      * null if nonexistent.
      */
-    public Question findQuestionByGoalTime(GoalTime goalTime) {
+    public ArrayList<Question> findQuestionByGoalTime(GoalTime goalTime) {
+        int index = 1;
+        ArrayList<Question> questionsByGoalTime = new ArrayList<>();
         for (Question question : QuestionList.getInstance().getQuestionList()) {
-            if (question.getGoalTime().equals(goalTime)) {
-                return question;
+            if (question.getGoalTime() == goalTime) {
+                questionsByGoalTime.add(question); //if you find a question with that category, add to list
             }
         }
-        return null;
+
+        if (questionsByGoalTime.isEmpty()) {
+            System.out.println("No questions found with goal time: " + goalTime.name());
+        } else {
+
+            System.out.println("Questions found with goal time " + goalTime.name() + ":");
+            for (Question q : questionsByGoalTime) {
+                q.displaySummary(index);
+                index++;
+            }
+            System.out.println("======================================");
+            return questionsByGoalTime;
+        }
+
+        return questionsByGoalTime;
     }
 
     /**
@@ -201,13 +266,29 @@ public class QuestionList {
      * @return The first question found that matches the specified difficulty,
      * or null if nonexistent.
      */
-    public Question findQuestionByDifficulty(Difficulty difficulty) {
+    public ArrayList<Question> findQuestionByDifficulty(Difficulty difficulty) {
+        int index = 1;
+        ArrayList<Question> questionsByDifficulty = new ArrayList<>();
         for (Question question : QuestionList.getInstance().getQuestionList()) {
-            if (question.getDifficulty().equals(difficulty)) {
-                return question;
+            if (question.getDifficulty() == difficulty) {
+                questionsByDifficulty.add(question); //if you find a question with that category, add to list
             }
         }
-        return null;
+
+        if (questionsByDifficulty.isEmpty()) {
+            System.out.println("No questions found with difficulty: " + difficulty.name());
+        } else {
+
+            System.out.println("Questions found with difficulty " + difficulty.name() + ":");
+            for (Question q : questionsByDifficulty) {
+                q.displaySummary(index);
+                index++;
+            }
+            System.out.println("======================================");
+            return questionsByDifficulty;
+        }
+
+        return questionsByDifficulty;
     }
 
     /**
@@ -237,13 +318,31 @@ public class QuestionList {
      * @return The first question found that matches the specified course, or
      * null if nonexistent.
      */
-    public Question findQuestionByCourse(String course) {
+    public ArrayList<Question> findQuestionByCourse(Course course) {
+        int index = 1;
+
+        ArrayList<Question> questionsByCourse = new ArrayList<>();
         for (Question question : QuestionList.getInstance().getQuestionList()) {
-            if (question.getCourse().equals(course)) {
-                return question;
+            if (question.getCourse() == course) {
+                questionsByCourse.add(question); //if you find a question with that category, add to list
             }
         }
-        return null;
+
+        if (questionsByCourse.isEmpty()) {
+            System.out.println("No questions found with course: " + course.name());
+        } else {
+
+            System.out.println("Questions found with course " + course.name() + ":");
+            for (Question q : questionsByCourse) {
+                q.displaySummary(index);
+                index++;
+            }
+            System.out.println("======================================");
+            return questionsByCourse;
+        }
+
+        return questionsByCourse;
+
     }
 
     public ArrayList<Question> filterQuestion(ArrayList<Question> questions,
