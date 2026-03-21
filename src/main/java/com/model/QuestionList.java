@@ -490,34 +490,4 @@ public class QuestionList {
         }
         return null;
     }
-
-    /**
-     * *
-     * daily challenge : based on skill level and prefecnces daily challenge
-     * include question and muiltiple solutions
-     *
-     * private int currentStreak = 8; private int dailyStreak; private static
-     * dailyChallenge instance; private ArrayList<ChallengeList> challenge;
-     */
-    // // Daily Tassk Stuff:
-    // public String displayDailyTask() {
-    // for (TaskList task : displayDailyTask().getInstance().getDailyTask()) {
-    //         System.out.println(task);
-    //     }
-    // }
-    // /** 
-    // Constructor
-    // private QuestionList() {
-    //     questionList = DataLoader.getQuestions();
-    // }
-    // public ArrayList<Question> getQuestions() {
-    //     return this.questionList;
-    // }
-    // public static QuestionList getInstance() {
-    //     if (instance == null) {
-    //         instance = new QuestionList(); //if instance is null, initialize witin questionlist constructor
-    //     }
-    //     return instance;
-    // }
-    // */
 }
