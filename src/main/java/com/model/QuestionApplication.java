@@ -302,8 +302,22 @@ public class QuestionApplication {
 
     // Admin/verification
     public void approveUser() {
+        if (currentUser != null && currentUser.getRole() == Roles.ADMIN) {
+            // Logic to approve a user account
+            return;
+        } 
+        else {
+            System.out.println("Only admins can approve user accounts.");
+        }
     }
 
     public void removeUser() {
+        if (currentUser != null && currentUser.getRole() == Roles.ADMIN) {
+            // Logic to remove a user account
+            return;
+        } 
+        else {
+            System.out.println("Only admins can remove user accounts.");
+        }
     }
 }
