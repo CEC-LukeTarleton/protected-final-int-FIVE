@@ -29,5 +29,13 @@ public class TaskList {
     public String getTaskDescription() {
         return taskDescription;
     }
+
+    /**
+     * Returns a string reprensation of the task
+     * @return The task description
+     */
+    public String toString() {
+        return taskDescription;
+    }
     
 }
