@@ -1,6 +1,7 @@
 package com.model;
 
 import java.util.ArrayList;
+import java.util.Random;
 
 public class DailyChallenge {
     private int currentStreak = 8;
@@ -58,6 +59,13 @@ public class DailyChallenge {
         }
 
         return daily;
+    }
+
+    public ChallengeList getRandomDailyChallenge() {
+        ArrayList<ChallengeList daily = getDailyChallenges();
+
+        Random rand = new Random();
+        return daily.get(rand.nextInt(daily.size()));
     }
     
 }
