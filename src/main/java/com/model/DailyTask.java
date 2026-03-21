@@ -17,5 +17,8 @@ public class DailyTask {
         return instance;
     }
 
+    public ArrayList<TaskList> getTaskList() {
+        return this.tasks;
+    }
 
 }
