@@ -24,7 +24,7 @@ public class DailyChallenge {
     }
     
     public ArrayList<ChallengeList> getChallengeList() {
-        return this.ChallengeList;
+        return this.challenge;
     }
 
     /**
