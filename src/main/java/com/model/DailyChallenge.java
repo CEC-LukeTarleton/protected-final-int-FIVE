@@ -16,7 +16,7 @@ public class DailyChallenge {
         ChallengeList = DataLoader.getChallengeList();
     }
 
-    public static ChallengeList getInstance() {
+    public static DailyChallenge getInstance() {
         if (instance == null) {
             instance = new DailyChallenge(); //if instance is null, initialize witin DailyChallenge constructor
         }
@@ -42,8 +42,8 @@ public class DailyChallenge {
         this.currentStreak++;
     }
 
-    public String displayDailyChallenge() {
-        for (ChallengeList challenge : displayDailyChallenge().getInstance().getDailyChallenge()) {
+    public void displayDailyChallenge() {
+        for (ChallengeList challenge : challenges) {
             System.out.println(challenge);
         }
     }
