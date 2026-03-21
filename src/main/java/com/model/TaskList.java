@@ -13,5 +13,13 @@ public class TaskList {
         this.taskDesciption = taskDescription;
         this.isDaily = isDaily;
     }
+
+    /**
+     * Checks if the task is marked as daily requirment
+     * @return true if the task is daily, false otherwise
+     */
+    public boolean isDaily() {
+        return isDaily;
+    }
     
 }
