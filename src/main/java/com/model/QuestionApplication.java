@@ -367,10 +367,30 @@ public class QuestionApplication {
 
     }
 
+    /**
+     * Removes a comment from the current question. Only the author of the comment or an admin can remove a comment.
+     * @param comment
+     */
     public void removeComment(Comment comment) {
+        if(currentUser == null || (currentUser.getUsername() != comment.getUsername() && currentUser.getRole() != Roles.ADMIN)) {
+            System.out.println("Only the author of the comment or an admin can remove it.");
+            return;
+        }
+            QuestionList.getInstance().removeComment(comment);
+            DataWriter.saveQuestions();
     }
 
+    /**
+     * Edits an existing comment. Only the author of the comment can edit it.
+     * @param comment
+     */
     public void editComment(Comment comment) {
+        if(currentUser == null || currentUser.getUsername() != comment.getUsername()) {
+            System.out.println("Only the author of the comment can edit it.");
+            return;
+        }
+        QuestionList.getInstance().editComment(comment);
+        DataWriter.saveQuestions();
     }
 
     // Admin/verification
