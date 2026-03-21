@@ -47,5 +47,17 @@ public class DailyChallenge {
             System.out.println(challenge);
         }
     }
+    // Get Daily Challenge Methods
+    public ArrayList<ChallengeList> getDailyChallenges() {
+        ArrayList<ChallengeList> daily = new ArrayList<>();
+
+        for(ChallengeList challenge : challenges) {
+            if(Challenge.isDaily()) {
+                daily.add(Challenge);
+            }
+        }
+
+        return daily;
+    }
     
 }
