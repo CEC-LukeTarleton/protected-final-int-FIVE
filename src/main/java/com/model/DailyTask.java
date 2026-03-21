@@ -45,9 +45,9 @@ public class DailyTask {
     public ArrayList<TaskList> getDailyTask() {
         ArrayList<TaskList> tasks = new ArrayList<>();
 
-        for(TaskList tasks : task) {
-            if(tasks.isDaily()) {
-                tasks.add(tasks);
+        for(TaskList task : tasks) {
+            if(task.isDaily()) {
+                tasks.add(task);
             }
         }
 
