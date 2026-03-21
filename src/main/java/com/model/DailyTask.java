@@ -1,7 +1,9 @@
 package com.model;
 
 import java.util.ArrayList;
-
+/**
+ * Manages the daily tasks and has getter methods to returns a daily task.
+ */
 public class DailyTask {
     private static DailyTask instance;
     private ArrayList<TaskList> tasks;
@@ -17,7 +19,7 @@ public class DailyTask {
         return instance;
     }
 
-    public ArrayList<TaskList> getTaskList() {
+    public ArrayList<TaskList> getTasks() {
         return this.tasks;
     }
 
@@ -27,7 +29,7 @@ public class DailyTask {
         }
     }
 
-    public ArrayList<TaskList> getTaskList() {
+    public ArrayList<TaskList> getDailyTask() {
         ArrayList<TaskList> tasks = new ArrayList<>();
 
         for(TaskList tasks : task) {
