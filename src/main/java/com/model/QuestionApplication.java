@@ -318,13 +318,41 @@ public class QuestionApplication {
         //helps with simplicity.
     }
 
+    /**
+     * Removes a solution from the current question.
+     * 
+     * @param solution
+     */
     public void removeSolution(Solution solution) {
+        if (solution == null) {
+            System.out.println("No solution selected to remove.");
+            return;
+        }
+        QuestionList.getInstance().removeSolution(solution);
+        DataWriter.saveQuestions();
     }
 
+    /**
+     * Edits an existing solution.
+     *
+     * @param solution
+     */
     public void editSolution(Solution solution) {
+        if (solution == null) {
+            System.out.println("No solution selected to edit.");
+            return;
+        }
+        DataWriter.saveQuestions();
     }
 
+    /**
+     * Allows the user to comment on a solution. The user must be logged in to comment on a solution.
+     */
     public void commentSolution() {
+        if (currentUser == null) {
+            System.out.println("Create an account or log in to comment on solutions.");
+            return;
+        }
     }
 
     // Comment management
