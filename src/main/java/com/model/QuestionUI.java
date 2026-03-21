@@ -1,7 +1,6 @@
 package com.model;
 
 import java.time.LocalDate;
-import java.util.ArrayList;
 
 public class QuestionUI {
 
@@ -37,6 +36,17 @@ public class QuestionUI {
         //Sally wants to create a question and add 2 solutions
         queApp.addQuestion(currentUser, "random", "test", Category.Algorithms, Language.CPLUSPLUS, 
         Difficulty.CHALLENGING, GoalTime.FIFTEEN_MINUTES, false, "me", Course.CSCE145);
+    }
+
+    public void scenario4() {
+        //Jimmy logs into the system
+        currentUser = queApp.loginAccount("jimmybuckets", "jimmy2005");
+
+        if (currentUser != null) {
+            //Jimmy notices his  8 day streak
+            System.out.println("Welcome, "   + currentUser.getUsername() + "!");
+            System.out.println("Your current daily streak:  " + queApp.getStreak());
+        }
     }
 
     public static void main(String[] args) {
