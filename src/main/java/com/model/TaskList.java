@@ -21,5 +21,13 @@ public class TaskList {
     public boolean isDaily() {
         return isDaily;
     }
+
+    /**
+     * Retrives the description of the task
+     * @return The string representing the task description
+     */
+    public String getTaskDescription() {
+        return taskDescription;
+    }
     
 }
