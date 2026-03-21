@@ -16,7 +16,7 @@ public class TaskList {
 
     /**
      * Checks if the task is marked as daily requirment
-     * @return true if the task is daily, false otherwise
+     * @return true if the task is daily, false otherwise.
      */
     public boolean isDaily() {
         return isDaily;
