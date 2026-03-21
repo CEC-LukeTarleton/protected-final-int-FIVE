@@ -60,8 +60,8 @@ public class DailyChallenge {
         ArrayList<ChallengeList> daily = new ArrayList<>();
 
         for(ChallengeList challenge : challenges) {
-            if(Challenge.isDaily()) {
-                daily.add(Challenge);
+            if(challenge.isDaily()) {
+                daily.add(challenge);
             }
         }
 
