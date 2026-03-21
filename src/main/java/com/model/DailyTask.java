@@ -26,4 +26,16 @@ public class DailyTask {
             System.out.println(task);
         }
     }
+
+    public ArrayList<TaskList> getTaskList() {
+        ArrayList<TaskList> tasks = new ArrayList<>();
+
+        for(TaskList tasks : task) {
+            if(tasks.isDaily()) {
+                tasks.add(tasks);
+            }
+        }
+
+        return tasks;
+    }
 }
