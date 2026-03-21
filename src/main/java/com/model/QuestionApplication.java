@@ -323,13 +323,8 @@ public class QuestionApplication {
      * 
      * @param solution
      */
-    public void removeSolution(Solution solution) {
-        if (solution == null) {
-            System.out.println("No solution selected to remove.");
-            return;
-        }
+    public void removeSolution(Question solution) {
         QuestionList.getInstance().removeSolution(solution);
-        DataWriter.saveQuestions();
     }
 
     /**
@@ -342,6 +337,7 @@ public class QuestionApplication {
             System.out.println("No solution selected to edit.");
             return;
         }
+        QuestionList.getInstance().editSolution(solution);
         DataWriter.saveQuestions();
     }
 
@@ -371,13 +367,8 @@ public class QuestionApplication {
      * Removes a comment from the current question. Only the author of the comment or an admin can remove a comment.
      * @param comment
      */
-    public void removeComment(Comment comment) {
-        if(currentUser == null || (currentUser.getUsername() != comment.getUsername() && currentUser.getRole() != Roles.ADMIN)) {
-            System.out.println("Only the author of the comment or an admin can remove it.");
-            return;
-        }
-            QuestionList.getInstance().removeComment(comment);
-            DataWriter.saveQuestions();
+    public void removeComment(Question comment) {
+        QuestionList.getInstance().removeComment(comment);
     }
 
     /**
@@ -389,8 +380,8 @@ public class QuestionApplication {
             System.out.println("Only the author of the comment can edit it.");
             return;
         }
-        QuestionList.getInstance().editComment(comment);
-        DataWriter.saveQuestions();
+            QuestionList.getInstance().editComment(comment);
+            DataWriter.saveQuestions();
     }
 
     // Admin/verification
