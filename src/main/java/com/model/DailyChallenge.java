@@ -24,7 +24,10 @@ public class DailyChallenge {
         }
         return instance;
     }
-    
+    /**
+     * Gets all challenges in challengeList
+     * @return type Arraylist of ChallengeList
+     */
     public ArrayList<ChallengeList> getChallengeList() {
         return this.challenges;
     }
@@ -49,7 +52,10 @@ public class DailyChallenge {
             System.out.println(challenge);
         }
     }
-    // Get Daily Challenge Methods
+    /**
+     * Gets the daily challenges
+     * @return the daily challenge based on a list of challegnes
+     */
     public ArrayList<ChallengeList> getDailyChallenges() {
         ArrayList<ChallengeList> daily = new ArrayList<>();
 
@@ -61,17 +67,26 @@ public class DailyChallenge {
 
         return daily;
     }
-
+    /**
+     * Gets a radnom daily challenge pulled from a challengeList
+     * @return Type ChallengeList which is a random challenge form that list
+     */
     public ChallengeList getRandomDailyChallenge() {
         ArrayList<ChallengeList daily = getDailyChallenges();
 
         Random rand = new Random();
         return daily.get(rand.nextInt(daily.size()));
     }
-    
+    /**
+     * Sets the challenge selcted from the random daily challenge
+     */
     public void setTodayChallenge() {
         todayChallenge = getRandomDailyChallenge();
     }
+    /**
+     * returns todays challenge as deterimined by getting a random daily challenge
+     * @return
+     */
     public ChallengeList getTodayChallenge() {
         return todayChallenge;
     }
