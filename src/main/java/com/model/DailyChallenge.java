@@ -8,6 +8,7 @@ public class DailyChallenge {
     private int dailyStreak;
     private static DailyChallenge instance;
     private ArrayList<ChallengeList> challenges;
+    private ChallengeList todayChallenge;
     /**
     private static dailyTask instance;
     private ArrayList<TaskList> task;
@@ -68,4 +69,11 @@ public class DailyChallenge {
         return daily.get(rand.nextInt(daily.size()));
     }
     
+    public void setTodayChallenge() {
+        todayChallenge = getRandomDailyChallenge();
+    }
+    public ChallengeList getTodayChallenge() {
+        return todayChallenge;
+    }
+
 }
