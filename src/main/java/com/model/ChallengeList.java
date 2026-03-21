@@ -7,7 +7,7 @@ public class ChallengeList {
     private String type;
     private boolean isDaily;
 
-    public ChallegneList(String name, String type, boolean isDaily) {
+    public ChallengeList(String name, String type, boolean isDaily) {
         this.name = name;
         this.type = type;
         this.isDaily = isDaily;
