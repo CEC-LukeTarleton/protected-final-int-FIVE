@@ -21,4 +21,9 @@ public class DailyTask {
         return this.tasks;
     }
 
+    public void displayDailyTask() {
+        for (TaskList task : tasks) {
+            System.out.println(task);
+        }
+    }
 }
