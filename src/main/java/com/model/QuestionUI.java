@@ -17,6 +17,7 @@ public class QuestionUI {
         scenario1();
         scenario2();
         scenario3();
+        scenario4();
     }
 
     public void scenario1() {
@@ -105,6 +106,17 @@ public class QuestionUI {
             //Jimmy notices his  8 day streak
             System.out.println("Welcome, " + currentUser.getUsername() + "!");
             System.out.println("Your current daily streak:  " + queApp.getStreakCount());
+
+            //System presents Jimmy with a daily challenge
+            System.out.println("\nDaily Challenge: Longest Subarray with given Sum");
+            currentQuestion = queApp.findQuestionByTitle("Longest Subarray with given Sum").get(0);
+
+            //Jimmy clicks on the question and reviews solutions
+            queApp.viewQuestion(currentQuestion);
+            queApp.displayAllSolutions(currentQuestion);
+
+            
+
         }
     }
 
