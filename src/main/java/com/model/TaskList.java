@@ -38,6 +38,7 @@ public class TaskList {
      * Returns a string reprensation of the task
      * @return The task description
      */
+    @Override
     public String toString() {
         return taskDescription;
     }
