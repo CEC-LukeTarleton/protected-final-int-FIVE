@@ -176,7 +176,7 @@ public class QuestionList {
 
         return questionsByTitle;
     }
-
+    
     public Question findQuestion(Question question) {
         for (Question q : QuestionList.getInstance().getQuestionList()) {
             if (q.getID().equals(question.getID())) {
@@ -510,7 +510,7 @@ public class QuestionList {
         return null;
     }
 
-
+    
 
     /**
      * Finds a solution by its username. It iterates through all questions and
@@ -630,6 +630,14 @@ public class QuestionList {
             }
         }
         return null;
+    }
+
+    /**
+     * The ability to comment on a selected solution.
+     * @param content The text that will be said within the comment.
+     */
+    public void commentOnSolution(String content, User user) {
+        
     }
 
     public ArrayList<Solution> displayAllSolutions(Question question) {

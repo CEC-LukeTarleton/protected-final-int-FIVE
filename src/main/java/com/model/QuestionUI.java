@@ -103,7 +103,7 @@ public class QuestionUI {
         currentUser = queApp.loginAccount("JimmyBauer", "jimmybuckets");
 
         if (currentUser != null) {
-            //Jimmy notices his  8 day streak
+            //Jimmy notices his 8 day streak
             System.out.println("Welcome, " + currentUser.getUsername() + "!");
             System.out.println("Your current daily streak:  " + currentUser.getStreak());
 
@@ -114,6 +114,9 @@ public class QuestionUI {
             //Jimmy clicks on the question and reviews solutions
             queApp.viewQuestion(currentQuestion);
             queApp.displayAllSolutions(currentQuestion);
+
+            //Jimmy's lost and confused, writes a question in the form of a comment on the second
+            queApp.commentOnSolution(content, user);
 
 
 

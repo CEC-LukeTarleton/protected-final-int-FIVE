@@ -383,11 +383,14 @@ public class QuestionApplication {
      * Allows the user to comment on a solution. The user must be logged in to
      * comment on a solution.
      */
-    public void commentSolution() {
+    public void commentOnSolution() {
         if (currentUser == null) {
             System.out.println("Create an account or log in to comment on solutions.");
             return;
         }
+
+        //should comment on Solution get the index of the solution so it knows what to point to?
+        QuestionList.getInstance().commentOnSolution("pls help", currentUser);
     }
 
     // Comment management
@@ -408,8 +411,8 @@ public class QuestionApplication {
      *
      * @param comment
      */
-    public void removeComment(Question question, Comment comment) {
-        //QuestionList.getInstance().findQuestion(question).removeComment(Comment); WIP
+    public void removeComment(Question comment) {
+        QuestionList.getInstance().removeComment(comment, currentUser);
     }
 
     /**
@@ -422,7 +425,7 @@ public class QuestionApplication {
             System.out.println("Only the author of the comment can edit it.");
             return;
         }
-        //QuestionList.getInstance().editComment(comment, currentUser); WIP
+        QuestionList.getInstance().editComment(comment, currentUser);
         DataWriter.saveQuestions();
     }
 
