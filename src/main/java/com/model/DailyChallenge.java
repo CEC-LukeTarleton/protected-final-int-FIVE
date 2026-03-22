@@ -10,6 +10,7 @@ public class DailyChallenge {
     private static DailyChallenge instance;
     private ArrayList<ChallengeList> challenges;
     private ChallengeList todayChallenge;
+    private int currentStreak;
     /**
      * Daily Challenge consturctor intializing the challenge list using DataLoader
      */
