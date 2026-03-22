@@ -408,8 +408,8 @@ public class QuestionApplication {
      *
      * @param comment
      */
-    public void removeComment(Question comment) {
-        QuestionList.getInstance().removeComment(comment, currentUser);
+    public void removeComment(Question question, Comment comment) {
+        //QuestionList.getInstance().findQuestion(question).removeComment(Comment); WIP
     }
 
     /**
@@ -422,7 +422,7 @@ public class QuestionApplication {
             System.out.println("Only the author of the comment can edit it.");
             return;
         }
-        QuestionList.getInstance().editComment(comment, currentUser);
+        //QuestionList.getInstance().editComment(comment, currentUser); WIP
         DataWriter.saveQuestions();
     }
 

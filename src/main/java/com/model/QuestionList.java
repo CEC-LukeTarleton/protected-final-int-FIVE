@@ -177,6 +177,15 @@ public class QuestionList {
         return questionsByTitle;
     }
 
+    public Question findQuestion(Question question) {
+        for (Question q : QuestionList.getInstance().getQuestionList()) {
+            if (q.getID().equals(question.getID())) {
+                return q;
+            }
+        }
+        return null;
+    }
+
     /**
      * Finds a single question by its UUID ID. It iterates through all questions
      * in the list
@@ -501,7 +510,7 @@ public class QuestionList {
         return null;
     }
 
-    
+
 
     /**
      * Finds a solution by its username. It iterates through all questions and
