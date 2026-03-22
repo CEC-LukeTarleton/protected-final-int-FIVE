@@ -1,5 +1,9 @@
 package com.model;
 
+/**
+ * This class represents a segement of a coding question
+ */
+
 public class Section {
     // Attributes
     private String sectionName;
