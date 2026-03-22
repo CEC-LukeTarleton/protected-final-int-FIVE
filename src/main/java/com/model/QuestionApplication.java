@@ -454,4 +454,16 @@ public class QuestionApplication {
     public int getStreakCount() {
         return DailyChallenge.getInstance().getStreak();
     }
+
+    /**
+     * Completes the daily task for the current user
+     * Increments the streak by one and upates to user.json
+     */
+    public void completeDailyTask() {
+        if (currentUser != null ) {
+            currentUser.incrementStreak();
+            DataWriter.saveUsers();
+            System.out.println("Great Coding! Your daily streak is now: " + currentUser.getStreak());
+        }
+    }
 }
