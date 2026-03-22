@@ -126,9 +126,6 @@ public class QuestionUI {
             //Jimmy clicks on the question and reviews solutions
             queApp.viewQuestion(currentQuestion);
             queApp.displayAllSolutions(currentQuestion);
-             << << << < Updated upstream //Jimmy's lost and confused, writes a question in the form of a comment on the second
-                    queApp
-            .commentOnSolution(content, user);
 
             //Jimmy's lost and confused, writes a question in the form of a comment on the second
             if (currentQuestion.getSolutions().size() >= 2) {
@@ -144,8 +141,31 @@ public class QuestionUI {
                 System.out.println("User: " + currentUser.getUsername());
                 System.out.println("Date:" + LocalDate.now());
                 System.out.println("Comment: " + currentUser.getUsername());
+                // Writing the question to the .txt file
+                try {
+                    java.io.FileWriter writer = new java.io.FileWriter("jimmy_review.txt");
 
-                writeQuestion(currentQuestion);
+                    writer.write("Daily Challenge Review");
+                    writer.write("Title: " + currentQuestion.getTitle() + "\n");
+                    writer.write("Author: " + currentQuestion.getUsername());
+
+                    writer.write("Descrpition:\n");
+                    writer.write(currentQuestion.getDescription() + "\n\n");
+
+                    writer.write("Solutions\n");
+
+                    int index = 1;
+                    for (Solution sol :currentQuestion.getSolutions()) {
+                        writer.write("Solution " + index + ":\n");
+                        writer.write("By: " + sol.getUsername() + "\n");
+                        writer.write("Content: " + sol.getContent() + "\n\n");
+                    }
+
+                    writer.close();
+                    System.out.println("\nQuestion file has been written.");
+                } catch (Exception e) {
+                    e.printStackTrace();
+                }
 
                 // Searching for Binary Search Tree
                 System.out.println("Search: Binary Search Tree");
@@ -167,20 +187,11 @@ public class QuestionUI {
                 queApp.logout();
                 System.out.println("\nJimmy logs out.");
             }
-            
-
-
-
-            
-
-             == == ==
-                    =  >>> >>> > Stashed changes
         }
     }
 
     public static void main(String[] args) {
         QuestionUI questionUI = new QuestionUI();
         questionUI.run();
-
     }
 }
