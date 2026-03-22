@@ -168,6 +168,13 @@
         "username": "SallySparrow"
     },
     {
+        "user": {
+        "username": "JimmyBrauer",
+            "streak": {
+            "before": 8,
+            "after": 9
+        }
+        },
         "comments": [
             {
                 "rating": 3.0,
