@@ -1,12 +1,16 @@
 package com.model;
 
+/**
+ * This class defines a specific task avaiable in the system
+ */
+
 public class TaskList {
     private String taskDescription;
     private boolean isDaily;
 
     /**
-     * Creates a new TaskList item with the status of the task and description
-     * @param taskDescription The text describing the test
+     * Creates a new TaskList item with the objective and status of the task
+     * @param taskDescription The text describing the objective required
      * @param isDaily A boolean for whether the task is a daily task
      */
     public TaskList(String taskDescription, boolean isDaily) {
