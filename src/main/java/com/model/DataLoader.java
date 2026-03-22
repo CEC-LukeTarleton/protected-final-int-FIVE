@@ -251,7 +251,7 @@ public class DataLoader extends DataConstants {
      * Reads from the list of challenges pulled by DailyChallenges 
      * @return An ArrayList of ChallengeList objects
      */
-    public static ArrayList<ChallengeList> getChallengeLists() {
+    public static ArrayList<ChallengeList> getChallengeList() {
         return ChallengeList.getChallengeList();
     }
 
