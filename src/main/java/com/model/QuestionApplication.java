@@ -412,7 +412,7 @@ public class QuestionApplication {
      *
      * @param comment
      */
-    public void removeComment(Question comment) {
+    public void removeComment(Comment comment) {
         QuestionList.getInstance().removeComment(comment, currentUser);
     }
 
@@ -421,8 +421,8 @@ public class QuestionApplication {
      *
      * @param comment
      */
-    public void editComment(Question comment) {
-        if (currentUser == null || currentUser.getUsername() != comment.getUsername()) {
+    public void editComment(Comment comment) {
+        if (currentUser == null || !comment.getUsername().equals(currentUser.getUsername())) {
             System.out.println("Only the author of the comment can edit it.");
             return;
         }

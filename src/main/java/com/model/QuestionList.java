@@ -147,6 +147,32 @@ public class QuestionList {
     }
 
     /**
+     * Removes a comment from the questions.
+     * @param comment The comment to remove.
+     * @param user The user attempting to remove the comment.
+     */
+    public void removeComment(Comment comment, User user) {
+        if (comment.getUsername().equals(user.getUsername()) || user.isAdmin()) {
+            for (Question q : questionList) {
+                q.getComments().remove(comment);
+            }
+            DataWriter.saveQuestions();
+        }
+    }
+
+    /**
+     * Edits a comment (approves it).
+     * @param comment The comment to edit.
+     * @param user The user attempting to edit the comment.
+     */
+    public void editComment(Comment comment, User user) {
+        if (comment.getUsername().equals(user.getUsername()) || user.isAdmin()) {
+            comment.approveComment = true;
+            DataWriter.saveQuestions();
+        }
+    }
+
+    /**
      * Finds all questions by a specific title.
      *
      * @param title The title of the question to find.
