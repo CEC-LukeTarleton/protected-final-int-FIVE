@@ -126,9 +126,9 @@ public class QuestionUI {
             //Jimmy clicks on the question and reviews solutions
             queApp.viewQuestion(currentQuestion);
             queApp.displayAllSolutions(currentQuestion);
-             << << << < Updated upstream //Jimmy's lost and confused, writes a question in the form of a comment on the second
-                    queApp
-            .commentOnSolution(content, user);
+    
+            // queApp
+            // .commentOnSolution(content, user);
 
             //Jimmy's lost and confused, writes a question in the form of a comment on the second
             if (currentQuestion.getSolutions().size() >= 2) {
@@ -145,7 +145,7 @@ public class QuestionUI {
                 System.out.println("Date:" + LocalDate.now());
                 System.out.println("Comment: " + currentUser.getUsername());
 
-                writeQuestion(currentQuestion);
+                //writeQuestion(currentQuestion);
 
                 // Searching for Binary Search Tree
                 System.out.println("Search: Binary Search Tree");
@@ -173,8 +173,7 @@ public class QuestionUI {
 
             
 
-             == == ==
-                    =  >>> >>> > Stashed changes
+             
         }
     }
 
