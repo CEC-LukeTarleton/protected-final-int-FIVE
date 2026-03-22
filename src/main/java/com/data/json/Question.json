@@ -171,5 +171,55 @@
         "id": "520a76ae-8d27-4888-8a1b-1161088bd7e9",
         "category": "Algorithms",
         "username": "SallySparrow"
+    },
+    {
+        "comments": [
+            {
+                "rating": 3.0,
+                "content": "I'm having trouble understanding how insertion works in a Binary Search Tree. How do we decide where to place a new node?",
+                "username": "JimmyBrauer"
+            },
+            {
+                "rating": 0.0,
+                "content": "Can someone explain how traversal in a Binary Search Tree ensures all nodes are visited without missing any?",
+                "username": "JimmyBrauer"
+            }
+        ],
+        "solutions": [],
+        "questions": [
+            {
+                "title": "Binary Search Tree - Insert and Search",
+                "difficulty": "medium",
+                "tags": [
+                    "Binary Search Tree",
+                    "Data Structures"
+                ],
+                "description": "Given a binary search tree, implement insert and search.",
+                "solutions": [
+                    {
+                        "difficulty": "CHALLENGING",
+                        "image": null,
+                        "code": "BSTsolution1.java",
+                        "rating": 0.0,
+                        "language": "JAVA",
+                        "solutionsComments": []
+                    },
+                    {
+                        "difficulty": "HARD",
+                        "image": null,
+                        "code": "BSTsolution2.java",
+                        "rating": 0.0,
+                        "language": "JAVA",
+                        "solutionsComments": [
+                            {
+                                "username": "JimmyBrauer",
+                                "rating": 0.0,
+                                "content": "I'm confused about how this solution navigates the Binary Search Tree. How does it guarantee it follows the BST property at every step?"
+                            }
+                        ]
+                    }
+                ]
+            }
+        ]
     }
 ]
