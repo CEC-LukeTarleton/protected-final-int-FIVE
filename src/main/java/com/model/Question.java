@@ -285,6 +285,8 @@ public class Question {
     public void removeSolution(Solution solution) {
         solutions.remove(solution);
     }
+
+    
     /**
      * Gets the total number of comments associated with the question.
      *
@@ -308,6 +310,26 @@ public class Question {
             return " Invalid Comment";
         }
     }
+
+    /**
+     * Removes a comment from the question based on its index in the list.
+     * WIP
+     * @param index
+     * @return true if the comment was successfully removed, false otherwise.
+     */
+    // public boolean removeComment(Comment comment) {
+
+    //     if (!username.equals(comments.get(index).getUsername())) {
+    //         System.out.println("You can only remove your own comment.");
+    //         return false;
+    //     }
+    //     if (index >= 0 && index < comments.size()) {
+    //         comments.remove(index);
+    //         return true;
+    //     }
+    //     System.out.println("Invalid comment index. Comment not removed.");
+    //     return false;
+    // }
 
     // Functions of a comment:
     /**
