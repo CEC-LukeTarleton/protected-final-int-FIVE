@@ -116,7 +116,43 @@ public class QuestionUI {
             queApp.displayAllSolutions(currentQuestion);
 
             //Jimmy's lost and confused, writes a question in the form of a comment on the second
-            queApp.commentOnSolution(content, user);
+            if (currentQuestion.getSolutions().size() >= 2) {
+
+                String commentText = "I don't understand how this works. Can someone explain it?";
+
+                System.out.println("\nAdding a comment to Solution 2...");
+                
+                // Add Comment to question:
+                queApp.addComment(currentQuestion, currentUser.getUsername(), commentText, 3.0);
+
+                // Displaying Comment Info:
+                System.out.println("User: " + currentUser.getUsername());
+                System.out.println("Date:" + LocalDate.now());
+                System.out.println("Comment: " + currentUser.getUsername());
+
+                writeQuestion(currentQuestion);
+
+                // Searching for Binary Search Tree
+                System.out.println("Search: Binary Search Tree");
+
+                ArrayList<Question> BSTquestions = queApp.findQuestionByTitle("Binary Search Tree");
+                System.out.println("\nFound " + BSTquestions.size() + "questions:\n");
+
+                int index = 1;
+                for (Question q: BSTquestions) {
+                    System.out.println(index + ". " +q.getTitle());
+                    q.displaySummary(index);
+                    System.out.println("---------------");
+                    index ++;
+                }
+                // Jimmy completes dailyTask and the streak increases
+                queApp.completeDailyTask();
+                
+                //Logout
+                queApp.logout();
+                System.out.println("\nJimmy logs out.");
+            }
+            
 
 
 
