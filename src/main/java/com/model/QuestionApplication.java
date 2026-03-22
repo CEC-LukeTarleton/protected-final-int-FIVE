@@ -447,12 +447,14 @@ public class QuestionApplication {
     }
 
     /**
-     * Grabs the current daily streak from DailyChallenge
-     *
+     * Gets the current daily streak from the user
      * @return The current streak count
      */
     public int getStreakCount() {
-        return DailyChallenge.getInstance().getStreak();
+        if (currentUser != null) {
+            return currentUser.getStreak();
+        }
+        return 0;
     }
 
     /**
