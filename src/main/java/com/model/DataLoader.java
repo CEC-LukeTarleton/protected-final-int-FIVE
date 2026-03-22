@@ -200,6 +200,7 @@ public class DataLoader extends DataConstants {
             System.out.println("Password: " + user.getPassword());
             System.out.println("USCID: " + user.getUSCID());
             System.out.println("DOB: " + user.getDOB());
+            System.out.println("Streak: " + user.getStreak());
             System.out.println("----------------------");
         }
 
