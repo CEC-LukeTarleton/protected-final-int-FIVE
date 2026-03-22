@@ -1,6 +1,7 @@
 package com.model;
 
 import java.util.UUID;
+import java.util.ArrayList;
 
 public class Editor extends User {
     // Attributes
@@ -10,11 +11,11 @@ public class Editor extends User {
 
     // Constructor
     public Editor(String username, String email) {
-        super(username, "", email, "", null, Roles.EDITOR);
+        super(username, "", email, "", Roles.EDITOR);
     }
 
     public void addQuestion(
-                        String username,
+                        User user,
                         String title,
                         String description,
                         Category category,
@@ -25,11 +26,9 @@ public class Editor extends User {
                         String source,
                         boolean validCompany,
                         Course course,
-                        UUID id) {
-
-        Question newQuestion = new Question(username, title, description, category, language, goalTime, difficulty, source, validCompany, course, id);
+                        ArrayList<Section> sections) {
         //Add the question to the QuestionList
-        QuestionList.getInstance().editQuestion(newQuestion);
+        QuestionList.getInstance().addQuestion(user, title, description, category, language, difficulty, goalTime, validCompany, source, course, sections);
     }
 
     /**
@@ -59,6 +58,6 @@ public class Editor extends User {
             return; // No question to remove
         }
         // Remove the question from the QuestionList
-        QuestionList.getInstance().removeQuestion(question);
+        QuestionList.getInstance().removeQuestion(question, user);
     }
 }

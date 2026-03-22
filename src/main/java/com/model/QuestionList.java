@@ -103,8 +103,9 @@ public class QuestionList {
     /**
      * Removes a question from the list based on its ID. If a question with the
      * specified ID is found, it will be removed from the list.
-     *
+     
      * @param question The question to be removed from the list.
+     * @param user The User attempting to remove question from the list.
      */
     public void removeQuestion(Question question, User user) {
         if (!question.username.equalsIgnoreCase(user.getUsername()) && user.isAdmin() != true ) { //check if the questions username matches the users username, or check if user is admin
@@ -120,7 +121,12 @@ public class QuestionList {
     }
 
 
-
+    /**
+     * Edits an existing question within the Question List.
+     * @param updatedQuestion The question that is to be changed.
+     * @param user The user that is trying to call the function; must match that of the creator.
+     * @return Bool if it was passed successfully or not; True if done, False if denied. 
+     */
     public boolean editQuestion(Question updatedQuestion, User user) {
         if (!updatedQuestion.username.equalsIgnoreCase(user.getUsername()) && user.isAdmin() != true || user == null) { //check if the questions username matches the users username, or check if user is admin
 
