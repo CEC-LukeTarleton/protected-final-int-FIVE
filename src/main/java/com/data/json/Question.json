@@ -166,5 +166,39 @@
         "id": "7c1f9d36-f707-4e96-8f95-7915c3136283",
         "category": "Algorithms",
         "username": "SallySparrow"
+    },
+    {
+        "comments": [
+            {
+                "rating": 3.0,
+                "content": "I need some help solving this problem",
+                "username": "JimmyBrauer"
+            }
+        ],
+        "solutions": [],
+        
+        "questions": [
+            {
+                "title": "Binary Search Tree - Insert and Search",
+                "difficulty": "medium",
+                "tags": ["Binary Search Tree", "Data Structures"],
+                "description": "Given a binary search tree, implement insert an search.",
+                "solutions": [
+                    {
+                        "difficulty": "CHALLENGING",
+                        "image": null,
+                        "code": "Solution1.java",
+                        "rating": 0.0,
+                        "language": "JAVA",
+                        "solutionsComments": []
+                    },
+                    {
+                        "sectionName": "Time Complexity: O2",
+                        "content": "Input: nums = [-2, -1, 2, 1], k = 3\nOutput: 2",
+                        "imgUrl": "null"
+                    }
+                ]
+            }
+        ]
     }
 ]
