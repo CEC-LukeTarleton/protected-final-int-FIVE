@@ -104,20 +104,20 @@
             {
                 "difficulty": "CHALLENGING",
                 "image": null,
-                "code": "Try every possible subarray and compute its sum.",
+                "code": "Solution1.java",
                 "rating": 0.0,
                 "language": "JAVA",
-                "comment": [],
+                "solutionsComments": [],
                 "sections": [
                     {
-                        "sectionName": "Time Complexity: O2",
-                        "imgUrl": "null",
-                        "content": null
+                        "sectionName": "Explanation:",
+                        "content": "Try every possible subarray and compute its sum.",
+                        "imgUrl": "null"
                     },
                     {
-                        "sectionName": "Solution1.JAVAFILE",
-                        "imgUrl": "null",
-                        "content": null
+                        "sectionName": "Time Complexity: O2",
+                        "content": "Input: nums = [-2, -1, 2, 1], k = 3\nOutput: 2",
+                        "imgUrl": "null"
                     }
                 ],
                 "username": "SallySparrow"
@@ -125,11 +125,17 @@
             {
                 "difficulty": "HARD",
                 "image": null,
-                "code": "Idea is to keep track of each sum in a HashMap.\nIf: currentPrefixSum - previousPrefixSum = k\nThen: previousPrefixSum = currentPrefixSum - k\nSo while iterating:\n● Keep track of prefix sum.\n● Store the first occurrence of each prefix sum in a HashMap.\n● If (prefixSum - k) exists in the map → we found a valid subarray.\nWhy store the first occurrence?\nBecause we want the longest subarray.",
+                "code": "Solution2.java",
                 "rating": 0.0,
                 "language": "JAVA",
                 "comment": [],
-                "sections": [],
+                "sections": [
+                    {
+                        "sectionName": "Explanation:",
+                        "content": "Use a prefix sum and HashMap. If prefixSum - k exists, a valid subarray is found. Store first occurrence to maximize length.",
+                        "imgUrl": "null"
+                    }
+                ],
                 "username": "SallySparrow"
             }
         ],

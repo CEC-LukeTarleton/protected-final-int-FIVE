@@ -214,6 +214,17 @@ public class DataLoader extends DataConstants {
             System.out.println("Category: " + ques.getCategory());
             System.out.println("Source: " + ques.getSource());
             System.out.println("----------------------");
+            // Displaying Sections: to help complete Scenario 3
+            for (Section sec: ques.getSections()) {
+                System.out.println(sec.getTitle());
+
+                if (sec.getDescription() != null) {
+                    System.out.println((String) sec.getDescription());
+                }
+
+                System.out.println();
+                System.out.println("--------------------");
+            }
 
             for (Solution sol : ques.getSolutions()) { //for each solution in question, print out their info to test if it works
                 System.out.println("Solution Username: " + sol.getUsername());
