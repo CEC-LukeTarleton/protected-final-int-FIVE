@@ -100,7 +100,7 @@ public class QuestionUI {
 
     public void scenario4() {
         //Jimmy logs into the system
-        currentUser = queApp.loginAccount("jimmybuckets", "jimmy2005");
+        currentUser = queApp.loginAccount("daguyz", "friedcatfish");
 
         if (currentUser != null) {
             //Jimmy notices his  8 day streak
@@ -114,6 +114,14 @@ public class QuestionUI {
             //Jimmy clicks on the question and reviews solutions
             queApp.viewQuestion(currentQuestion);
             queApp.displayAllSolutions(currentQuestion);
+
+            //Jimmy gets confused and writes a comment on the second soltuion
+            Solution secondSol = currentQuestion.getSolutions().get(1);
+
+            //The comment shows his name, current date, and question
+            Comment jimmyComment = new Comment(currentUser.getUsername(), "I am confused about the time complexity, please help.", 0.0);
+            secondSol.addComment(jimmyComment);
+            System.out.println("\nComment added by: " + jimmyComment.getUsername());
 
             
 
