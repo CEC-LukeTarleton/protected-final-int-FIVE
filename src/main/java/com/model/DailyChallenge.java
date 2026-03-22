@@ -10,7 +10,6 @@ public class DailyChallenge {
     private static DailyChallenge instance;
     private ArrayList<ChallengeList> challenges;
     private ChallengeList todayChallenge;
-    private int currentStreak;
     /**
      * Daily Challenge consturctor intializing the challenge list using DataLoader
      */
@@ -33,21 +32,6 @@ public class DailyChallenge {
      */
     public ArrayList<ChallengeList> getChallengeList() {
         return this.challenges;
-    }
-
-    /**
-     * Gets the current number the user has consecutively completed a daily task in the app
-     * @return The current streak count
-     */
-    public int getStreak() {
-        return currentStreak;
-    }
-
-    /**
-     * Incremnts the users streak by one
-     */
-    public void incrementStreak() {
-        this.currentStreak++;
     }
 
     public void displayDailyChallenge() {
