@@ -105,7 +105,7 @@ public class QuestionUI {
         if (currentUser != null) {
             //Jimmy notices his  8 day streak
             System.out.println("Welcome, " + currentUser.getUsername() + "!");
-            System.out.println("Your current daily streak:  " + queApp.getStreakCount());
+            System.out.println("Your current daily streak:  " + currentUser.getStreak());
 
             //System presents Jimmy with a daily challenge
             System.out.println("\nDaily Challenge: Longest Subarray with given Sum");
