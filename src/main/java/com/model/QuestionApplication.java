@@ -259,6 +259,7 @@ public class QuestionApplication {
             Course course,
             ArrayList<Section> sections) {
 
+                
         return QuestionList.getInstance().addQuestion(user, title, description, category, language, difficulty, goalTime, true, source, course, sections);
 
     }
