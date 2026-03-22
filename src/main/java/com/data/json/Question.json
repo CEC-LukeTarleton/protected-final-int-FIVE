@@ -212,11 +212,6 @@
                                 "content": "I don't understand how this binary tree works. can you explain it please?"
                             }
                         ]
-                    },
-                    {
-                        "sectionName": "Time Complexity: O2",
-                        "content": "Input: nums = [-2, -1, 2, 1], k = 3\nOutput: 2",
-                        "imgUrl": "null"
                     }
                 ]
             },
