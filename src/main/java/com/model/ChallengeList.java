@@ -13,6 +13,16 @@ public class ChallengeList {
         this.isDaily = isDaily;
     }
 
+    public static ArrayList<ChallengeList> getChallengeList() {
+
+        ArrayList<ChallengeList> challengeLists = new ArrayList<>();
+        challengeLists.add(new ChallengeList("Two Sum", "Daily", true));
+        challengeLists.add(new ChallengeList("Binary Searh", "Weekly", false));
+
+        return challengeLists;
+        
+    }
+
     public boolean isDaily() {
         return isDaily;
     }

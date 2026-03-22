@@ -32,9 +32,14 @@ public class QuestionList {
      * Prints all questions in the QuestionList.
      */
     public void displayAllQuestions() {
+        int index = 1;
         for (Question question : QuestionList.getInstance().getQuestionList()) {
-            System.out.println(question);
+            question.displaySummary(index); //display summary of each question, with index 0 since we dont need an index here.
+            index++;
         }
+
+        System.out.println("======================================");
+
     }
 
     /**
@@ -65,16 +70,16 @@ public class QuestionList {
             GoalTime goalTime,
             boolean validCompany,
             String source,
-            Course course) {
+            Course course,
+            ArrayList<Section> sections) {
         //theres no questions at this current moment, so add without checking (highly unlikely but yk)
-        if (user.isEditor() != true || user.isAdmin() != true) { //check if the user is a editor or admin, if not they cant add questions
+        if (user.isEditor() != true && user.isAdmin() != true) { //check if the user is a editor or admin, if not they cant add questions
             System.out.println("Only editors and admins can add questions; Create an editor account to begin publishing questions!");
             return null;
         }
-        
 
         if (QuestionList.getInstance().getAllQuestions().isEmpty()) {
-            Question question = new Question(user.getUsername(), title, description, category, language, goalTime, difficulty, source, validCompany, course, null);
+            Question question = new Question(user.getUsername(), title, description, category, language, goalTime, difficulty, source, validCompany, course, null, sections);
             QuestionList.getInstance().getQuestionList().add(question);
             System.out.println("Question added successfully: " + title);
             DataWriter.saveQuestions();
@@ -88,7 +93,7 @@ public class QuestionList {
             }
         }
         // If no duplicate title is found, add the question to the list
-        Question question = new Question(user.getUsername(), title, description, category, language, goalTime, difficulty, source, validCompany, course, null);
+        Question question = new Question(user.getUsername(), title, description, category, language, goalTime, difficulty, source, validCompany, course, null, sections);
         QuestionList.getInstance().getQuestionList().add(question);
         System.out.println("Question added successfully: " + title);
         DataWriter.saveQuestions();
@@ -102,8 +107,8 @@ public class QuestionList {
      * @param question The question to be removed from the list.
      */
     public void removeQuestion(Question question, User user) {
-        if (user.isAdmin() != true || user.isEditor() != true) { //check if the user is a editor or admin, if not they cant remove questions
-            System.out.println("Only editors and admins can remove questions.");
+        if (!question.username.equalsIgnoreCase(user.getUsername()) && user.isAdmin() != true ) { //check if the questions username matches the users username, or check if user is admin
+            System.out.println("Only admins and the creator of this question can remove this question.");
             return;
         }
         for (Question q : QuestionList.getInstance().getQuestions()) {
@@ -114,21 +119,25 @@ public class QuestionList {
         }
     }
 
-    public ArrayList<Question> editQuestion(Question quest, User user) {
-            if (user.isAdmin() != true || user.isEditor() != true) { //check if the user is a editor or admin, if not they cant edit questions
-                System.out.println("Only editors and admins can edit questions.");
-                return null;
-            }
 
-            //need to do this properly, this doesnt correctly rn (at least how i would expect an edit question method to.)
 
+    public boolean editQuestion(Question updatedQuestion, User user) {
+        if (!updatedQuestion.username.equalsIgnoreCase(user.getUsername()) && user.isAdmin() != true || user == null) { //check if the questions username matches the users username, or check if user is admin
+
+            System.out.println("Only admins and the creator of this question can remove this question.");
+            return false;
+        }
+
+        //need to do this properly, this doesnt correctly rn (at least how i would expect an edit question method to.)
         for (int i = 0; i < questionList.size(); i++) {
-            if (questionList.get(i).getID().equals(quest.getID())) {
-                questionList.set(i, quest);
-                return questionList;
+            if (questionList.get(i).getID().equals(updatedQuestion.getID())) { //find the EXACT question
+
+                questionList.set(i, updatedQuestion); //update the question with the new question
+
+                return true;
             }
         }
-        return null;
+        return false;
     }
 
     /**
@@ -486,6 +495,8 @@ public class QuestionList {
         return null;
     }
 
+    
+
     /**
      * Finds a solution by its username. It iterates through all questions and
      * their associated solutions, checking if the solution's username matches
@@ -604,5 +615,22 @@ public class QuestionList {
             }
         }
         return null;
+    }
+
+    public ArrayList<Solution> displayAllSolutions(Question question) {
+        ArrayList<Solution> solutions = question.getSolutions();
+        if (solutions.isEmpty()) {
+            System.out.println("No solutions available for this question.");
+            return solutions;
+        }
+
+        System.out.println("Solutions for \"" + question.getTitle() + "\":");
+        int index = 1;
+        for (Solution sol : solutions) {
+            question.displaySummarySolution(index); //
+            System.out.println("---------------------------");
+            index++;
+        }
+        return solutions;
     }
 }

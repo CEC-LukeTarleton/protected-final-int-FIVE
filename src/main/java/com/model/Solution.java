@@ -17,7 +17,7 @@ public class Solution {
     private Language language;
     private Difficulty difficulty;
     private ArrayList<Comment> commentList;
-    private ArrayList<Section> section;
+    private ArrayList<Section> sections;
 
     /**
      * Constructor a new Solution instance.
@@ -33,7 +33,8 @@ public class Solution {
                     Language language,
                     Difficulty difficulty,
                     String image,
-                    double rating) {
+                    double rating,
+                    ArrayList<Section> sections) {
         this.content = content;
         this.username = username;
         this.language = language;
@@ -41,7 +42,7 @@ public class Solution {
         this.image = image;
         this.rating = rating;
         this.commentList = new ArrayList<>();
-        this.section = new ArrayList<>();
+        this.sections = sections != null ? sections : new ArrayList<>(); // Initialize sections with provided list or an empty list if null
     }
 
     /**
@@ -56,14 +57,15 @@ public class Solution {
                     String username,
                     Language language,
                     Difficulty difficulty,
-                    double rating) {
+                    double rating,
+                    ArrayList<Section> sections) {
         this.content = content;
         this.username = username;
         this.language = language;
         this.difficulty = difficulty;
         this.rating = rating;
         this.commentList = new ArrayList<>();
-        this.section = new ArrayList<>();
+        this.sections = sections != null ? sections : new ArrayList<>(); // Initialize sections with provided list or an empty list if null
     }
     /**
      * Gets the content of the solution.
@@ -120,7 +122,7 @@ public class Solution {
      * @return returns the sections of the solution.
      */
     public ArrayList<Section> getSections() {
-        return section;
+        return sections;
     }
     /**
      * Gets the comments of the solution.
@@ -129,6 +131,7 @@ public class Solution {
     public ArrayList<Comment> getComments() {
         return commentList;
     }
+
     /**
      * Gets all details of the solution.
      */
@@ -143,6 +146,10 @@ public class Solution {
         System.out.println("Total Comments: " + commentList.size());
 
         displayComment();
+    }
+
+    public void addSection(Section section) {
+        sections.add(section);
     }
     /**
      * Displays the number of comments for the solution.
@@ -167,6 +174,7 @@ public class Solution {
     public String addComment(Comment comment) {
         commentList.add(comment);
         return "Comment added";
+        
     }
     /**
      * Gets the count of comments for the solution.

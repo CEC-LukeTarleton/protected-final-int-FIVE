@@ -78,7 +78,7 @@ public class UserList {
 
     public User findDupUser(String username) {
         for (User user : users) {
-            if (user.getUsername().equals(username)) {
+            if (user.getUsername().equalsIgnoreCase(username)) {
                 return user;
             }
         }
@@ -133,7 +133,7 @@ public class UserList {
             return;
         }
 
-        User newUser = new User(id, username, password, email, USCID, DOB, Roles.USER); //a UUID will be generated in newUser, as for now its null.
+        User newUser = new User(id, username, password, email, USCID, DOB, role, 0); //a UUID will be generated in newUser, as for now its null.
         userList.addUser(newUser);
         DataWriter.saveUsers();
     }
@@ -153,7 +153,7 @@ public class UserList {
             return;
             
         } 
-        User newUser = new User(id, username, password, email, DOB, role);
+        User newUser = new User(id, username, password, email, DOB, role, 0);
         userList.addUser(newUser);
         DataWriter.saveUsers();
     }

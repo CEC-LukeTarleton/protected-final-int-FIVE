@@ -31,6 +31,7 @@ public class DataWriter extends DataConstants {
             userJSON.put(USER_ROLE, user.getRole().toString());
             userJSON.put(USER_ID, user.getGenUUID().toString());
             userJSON.put(USER_FAV_QUESTION, user.getFavoriteQuestions().toString());
+            userJSON.put("streak", user.getStreak());
 
             usersJSON.add(userJSON);
         }
@@ -67,7 +68,7 @@ public class DataWriter extends DataConstants {
             questionJSON.put("course", question.getCourse().name());
 
             //need to implement a way to save solutions and comments.
-            //WRITING SOLUTIONS
+            //WRITING SECTIONS
             JSONArray sectionsArray = new JSONArray();
 
             for (Section s : question.getSections()) {
@@ -121,7 +122,25 @@ public class DataWriter extends DataConstants {
                     solutionCommentsJSON.add(commentJSON); //add comments to solution comments array
 
                 }
+
+                //RWRITING SECTIONS UNDER SOLUTION
+                JSONArray solSectionsArray = new JSONArray();
+                for (Section s : solution.getSections()) {
+                    JSONObject sectionObj = new JSONObject();
+                    sectionObj.put("sectionName", s.getTitle());
+                    sectionObj.put("content", s.getDescription());
+
+                    if(s.getImgUrl() != null){
+                        sectionObj.put("imgUrl", s.getImgUrl());
+                    } else {
+                        sectionObj.put("imgUrl", "null");
+                    }
+                    
+                    solSectionsArray.add(sectionObj);
+                }
                 solutionJSON.put("comment", solutionCommentsJSON); //add the solution comments array to the solution JSON object
+               
+                solutionJSON.put("sections", solSectionsArray); //add the solution sections array to the solution JSON object
 
                 solArray.add(solutionJSON); //add the solution JSON object to the solutions array
 

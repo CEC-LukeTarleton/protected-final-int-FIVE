@@ -7,8 +7,6 @@ import java.util.Random;
      * and tracking the users streak progress.
      */
 public class DailyChallenge {
-    private int currentStreak = 8;
-    private int dailyStreak;
     private static DailyChallenge instance;
     private ArrayList<ChallengeList> challenges;
     private ChallengeList todayChallenge;
@@ -16,7 +14,7 @@ public class DailyChallenge {
      * Daily Challenge consturctor intializing the challenge list using DataLoader
      */
     private DailyChallenge() {
-        challenges = DataLoader.getChallengeList();
+        challenges = DataLoader.getChallengeList(); //is challengeList supposed to be a file ?
     }
     /**
      * returns instance of Daily Challenge. If no instance exstis then one is created.

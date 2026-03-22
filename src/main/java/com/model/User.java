@@ -18,6 +18,7 @@ public class User {
     private Roles Roles;
     protected UUID id;
     private LocalDate DOB;
+    private int streak; 
 
     /**
      * If the user already has a UUID, read in that UUID. else, generate a new
@@ -31,7 +32,7 @@ public class User {
      * @param DOB
      * @param Roles
      */
-    public User(UUID id, String username, String password, String email, String USCID, LocalDate DOB, Roles Roles) {
+    public User(UUID id, String username, String password, String email, String USCID, LocalDate DOB, Roles Roles, int streak) {
 
         if (id == null) {
             this.id = UUID.randomUUID(); //generate a new UUID if the user doesn't have one already.
@@ -46,6 +47,7 @@ public class User {
         this.DOB = DOB;
         this.Roles = Roles;
         this.favoriteQuestion = new ArrayList<>();
+        this.streak = streak;
 
     }
 
@@ -60,7 +62,7 @@ public class User {
      * @param DOB
      * @param Roles
      */
-    public User(UUID id, String username, String password, String email, LocalDate DOB, Roles Roles) {
+    public User(UUID id, String username, String password, String email, LocalDate DOB, Roles Roles, int streak) {
 
         if (id == null) {
             this.id = UUID.randomUUID(); //generate a new UUID if the user doesn't have one already.
@@ -74,6 +76,7 @@ public class User {
         this.DOB = DOB;
         this.Roles = Roles;
         this.favoriteQuestion = new ArrayList<>();
+        this.streak = streak;
     }
 
     /**
@@ -258,6 +261,7 @@ public class User {
         return null;
     }
 
+
     // Role / Admin Methods
     /**
      * Checks if the user is an administrator.
@@ -304,5 +308,15 @@ public class User {
         if (isAdmin()) {
             UserList.getInstance().removeUser(toRemove);
         }
+    }
+
+    //streak stuff
+
+    public void incrementStreak() {
+        this.streak++;
+    }
+
+    public int getStreak() {
+        return streak;
     }
 }

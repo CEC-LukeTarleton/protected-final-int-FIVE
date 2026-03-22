@@ -120,6 +120,25 @@ public class QuestionApplication {
         return viewQuestion(selected);
     }
 
+    /**
+     * Selects a question from the full list of questions based on the provided
+     * index
+     *
+     * @param index
+     * @return question that the user selected to view, or null if the selection
+     * is invalid
+     */
+    public Question selectQuestion(int index) {
+        if (index < 1 || index > questionList.getQuestionList().size()) {
+            System.out.println("Invalid selection.");
+            return null;
+
+        }
+
+        return questionList.getQuestionList().get(index - 1);
+
+    }
+
     // Favorite question methods
     /**
      * Adds a question to the user's list of favorite questions. if it is not
@@ -173,6 +192,8 @@ public class QuestionApplication {
      * Allows the user to view their list of favorite questions. This method can
      * be used to display the user's favorite questions or to retrieve the list
      * for other reasons.
+     *
+     * maybe too much logic?
      *
      * @param question the question to be viewed.
      */
@@ -235,19 +256,19 @@ public class QuestionApplication {
             GoalTime goalTime,
             boolean validCompany,
             String source,
-            Course course) {
+            Course course,
+            ArrayList<Section> sections) {
 
-        return QuestionList.getInstance().addQuestion(user, title, description, category, language, difficulty, goalTime, true, source, course);
+        return QuestionList.getInstance().addQuestion(user, title, description, category, language, difficulty, goalTime, true, source, course, sections);
 
     }
 
     public void editQuestion(Question quest) {
-        if(currentUser == null || currentUser.getUsername() != quest.getUsername()) {
-            System.out.println("Only the author of the question can edit it.");
-            return;
-        }
-            QuestionList.getInstance().editQuestion(quest, currentUser);
+
+        if (QuestionList.getInstance().editQuestion(quest, currentUser) == true) {
             DataWriter.saveQuestions();
+        }
+
     }
 
     public void removeQuestion(Question quest, User user) {
@@ -266,8 +287,9 @@ public class QuestionApplication {
     }
 
     // Solution management
-    public Solution findSolution() {
-        return null;
+    public ArrayList<Solution> displayAllSolutions(Question question) {
+
+        return QuestionList.getInstance().displayAllSolutions(question);
     }
 
     public Solution findSolutionByLanguage(Language language) {
@@ -296,7 +318,8 @@ public class QuestionApplication {
      * @param difficulty
      * @param image
      */
-    public void addSolution(Question currQuestion, String username, String content, Language language, Difficulty difficulty, String image) {
+    public void addSolution(Question currQuestion, String username, String content, Language language, Difficulty difficulty, String image,
+            ArrayList<Section> sections) {
         if (currQuestion == null) { //curr question cant be null
             System.out.println("No question selected to add a solution to.");
             return;
@@ -305,26 +328,41 @@ public class QuestionApplication {
         Solution solution;
 
         if (image != null) { //if image is not null, create solution with image, call other constructor that doesnt use image
-            solution = new Solution(content, username, language, difficulty, image, 0); //rating will always be 0, since its JUST being made.
+            solution = new Solution(content, username, language, difficulty, image, 0, sections); //rating will always be 0, since its JUST being made.
         } else {
-            solution = new Solution(content, username, language, difficulty, 0);
+            solution = new Solution(content, username, language, difficulty, 0, sections);
         }
-        currQuestion.addSolution(solution);
+        currQuestion.getSolutions().add(solution);
         DataWriter.saveQuestions();
     }
 
-    public void addSolution(Question currQuestion, String username, String content, Language language, Difficulty difficulty) {
-        addSolution(currQuestion, username, content, language, difficulty, null); //call the other add solution method with image as null
+    public void addSolution(Question currQuestion, String username, String content, Language language, Difficulty difficulty,
+            ArrayList<Section> sections) {
+        addSolution(currQuestion, username, content, language, difficulty, null, sections); //call the other add solution method with image as null
         //helps with simplicity.
     }
 
     /**
      * Removes a solution from the current question.
-     * 
+     *
      * @param solution
      */
-    public void removeSolution(Question solution) {
-        QuestionList.getInstance().removeQuestion(solution, currentUser);
+    public void removeSolution(Question currQuestion, Solution solution) {
+        if (currQuestion == null) {
+            System.out.println("No question selected.");
+            return;
+        }
+        if (solution == null) {
+            System.out.println("No solution selected.");
+            return;
+        }
+        if (!solution.getUsername().equalsIgnoreCase(currentUser.getUsername()) && !currentUser.isAdmin()) {
+            System.out.println("Only the author or an admin can remove this solution.");
+            return;
+        }
+        currQuestion.removeSolution(solution);
+        DataWriter.saveQuestions();
+        System.out.println("Solution removed successfully.");
     }
 
     /**
@@ -342,7 +380,8 @@ public class QuestionApplication {
     }
 
     /**
-     * Allows the user to comment on a solution. The user must be logged in to comment on a solution.
+     * Allows the user to comment on a solution. The user must be logged in to
+     * comment on a solution.
      */
     public void commentSolution() {
         if (currentUser == null) {
@@ -364,7 +403,9 @@ public class QuestionApplication {
     }
 
     /**
-     * Removes a comment from the current question. Only the author of the comment or an admin can remove a comment.
+     * Removes a comment from the current question. Only the author of the
+     * comment or an admin can remove a comment.
+     *
      * @param comment
      */
     public void removeComment(Question comment) {
@@ -373,15 +414,16 @@ public class QuestionApplication {
 
     /**
      * Edits an existing comment. Only the author of the comment can edit it.
+     *
      * @param comment
      */
     public void editComment(Question comment) {
-        if(currentUser == null || currentUser.getUsername() != comment.getUsername()) {
+        if (currentUser == null || currentUser.getUsername() != comment.getUsername()) {
             System.out.println("Only the author of the comment can edit it.");
             return;
         }
-            QuestionList.getInstance().editComment(comment, currentUser);
-            DataWriter.saveQuestions();
+        QuestionList.getInstance().editComment(comment, currentUser);
+        DataWriter.saveQuestions();
     }
 
     // Admin/verification
@@ -406,6 +448,7 @@ public class QuestionApplication {
 
     /**
      * Grabs the current daily streak from DailyChallenge
+     *
      * @return The current streak count
      */
     public int getStreakCount() {

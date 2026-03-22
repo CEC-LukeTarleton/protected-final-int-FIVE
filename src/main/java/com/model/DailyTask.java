@@ -11,7 +11,7 @@ public class DailyTask {
      * DailyTask constructor initalizing DailyTask List
      */
     private DailyTask() {
-        tasks = DataLoader.getTaskList();
+        tasks = DataLoader.getTaskList(); // is this supposed to be a file being loaded? i dont see anything
     }
     /**
      * returns instance of Daily Task. If no instance exstis then one is created.
@@ -43,14 +43,14 @@ public class DailyTask {
      * @return the daily task based on a list of tasks
      */
     public ArrayList<TaskList> getDailyTask() {
-        ArrayList<TaskList> tasks = new ArrayList<>();
+        ArrayList<TaskList> daily = new ArrayList<>();
 
-        for(TaskList task : tasks) {
+        for(TaskList task : this.tasks) {
             if(task.isDaily()) {
-                tasks.add(task);
+                daily.add(task);
             }
         }
 
-        return tasks;
+        return daily;
     }
 }

@@ -51,7 +51,7 @@
     },
     {
         "password": "sallyiscool",
-        "role": "USER",
+        "role": "EDITOR",
         "USCID": null,
         "dob": "2006-08-01",
         "favorite_questions": "[]",

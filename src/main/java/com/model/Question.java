@@ -55,7 +55,8 @@ public class Question {
             Difficulty difficulty,
             String source,
             boolean validCompany,
-            Course course, UUID id2
+            Course course, UUID id2,
+            ArrayList<Section> sections
     ) {
 
         this.username = username;
@@ -72,7 +73,7 @@ public class Question {
 
         // Initalized creation of array list
         this.solutions = new ArrayList<>();
-        this.sections = new ArrayList<>();
+        this.sections = sections != null ? sections : new ArrayList<>(); // Initialize sections with provided list or an empty list if null
         this.comments = new ArrayList<>();
     }
 
@@ -188,7 +189,7 @@ public class Question {
      * associated with the question.
      */
     public Course getCourse() {
-        if(course == null){
+        if (course == null) {
             return Course.NA;
         }
         return course;
@@ -263,10 +264,27 @@ public class Question {
      * @return type String confirming the solution was added.
      */
     public String addSolution(Solution solution) {
+
+        for (Solution s : solutions) {
+            if (solution == s) {
+                return "solution already exists";
+            }
+        }
+
         solutions.add(solution);
         return "solution added";
     }
 
+    /**
+     * removes the solution at given index IF user is qualified to do so.
+     *
+     * @param question
+     * @param index
+     * @return
+     */
+    public void removeSolution(Solution solution) {
+        solutions.remove(solution);
+    }
     /**
      * Gets the total number of comments associated with the question.
      *
@@ -358,15 +376,21 @@ public class Question {
         return 0;
     }
 
-    // Section methods
     /*
-     * Make filter/sort for Sections based on language, difficulty, company, course for Section since they're being listed under Question.
+    * Make filter/sort for Sections based on language, difficulty, company, course for Section since they're being listed under Question.
      */
     public ArrayList<Solution> getSolutions() {
         return solutions;
     }
 
+    public ArrayList<Solution> displaySolutions() {
+        for (Solution solution : solutions) {
+            System.out.println(solution);
+        }
+        return solutions;
+    }
 
+    // Section methods
     /*
     Make filter/sort for Solutions based on language, difficulty, company, course for Solution since they're being listed under Question.
     (For our instance, the Question class is acting as both a single question and an array/list of solutions, hense our need for sorters/filters!.)
@@ -376,23 +400,73 @@ public class Question {
     }
 
     /**
-     * essentially a toString: displays the title, username, and description of the question in a formatted way.
+     * essentially a toString: displays the title, username, and description of
+     * the question in a formatted way.
      */
     public void displayFull() {
         System.out.println("======================================");
-        System.out.println(this.title + " by " + this.username);
+        System.out.println(title + " by " + username);
+        System.out.println("Difficulty: " + difficulty + " | Language: " + language + " | Goal Time: " + goalTime);
         System.out.println();
-        System.out.println(this.description);
+        System.out.println("Description:");
+        System.out.println(description);
+        System.out.println();
+
+        if (sections != null && !sections.isEmpty()) { //if they got sections, print em
+            for (Section section : sections) {
+                System.out.println(section.getTitle());
+                System.out.println(section.getDescription());
+                System.out.println();
+            }
+        }
     }
 
     /**
-     * This is what the user will see first; essentially just title n username of question but with an index at the beginning.
-     * @param index the index of the question in the list of questions, used for display purposes.
+     * displays all solutions details.
+     */
+    public ArrayList<Solution> displayFullSolutions() {
+
+        for (Solution solution : solutions) {
+            System.out.println("======================================");
+            System.out.println("Solution by " + solution.getUsername());
+            System.out.println("Content: " + solution.getContent());
+
+            if (!solution.getSections().isEmpty()) { //if they got sections, print em
+                for (Section s : solution.getSections()) {
+                    System.out.println(s.getTitle());
+                    System.out.println(s.getDescription());
+                    System.out.println();
+                }
+
+            }
+            System.out.println("Language: " + solution.getLanguage());
+            System.out.println("Difficulty: " + solution.getDifficulty());
+            System.out.println("Rating: " + solution.getRating());
+            System.out.println("Total Comments: " + solution.displayCommentCount());
+            System.out.println();
+
+            return solutions;
+        }
+        return solutions;
+    }
+
+    public void displaySummarySolution(int index) {
+        System.out.println(index + ". " + "Solution by " + solutions.get(index - 1).getUsername()
+                + " | Language: " + solutions.get(index - 1).getLanguage()
+                + " | Difficulty: " + solutions.get(index - 1).getDifficulty()
+                + " | Rating: " + solutions.get(index - 1).getRating());
+    }
+
+    /**
+     * This is what the user will see first; essentially just title n username
+     * of question but with an index at the beginning.
+     *
+     * @param index the index of the question in the list of questions, used for
+     * display purposes.
      */
     public void displaySummary(int index) {
 
-        System.out.println(index + ". " + this.title + " by " + this.username);
-
+        System.out.println(index + ". " + this.title + " by " + this.username + " | Difficulty: " + this.difficulty);
 
     }
 

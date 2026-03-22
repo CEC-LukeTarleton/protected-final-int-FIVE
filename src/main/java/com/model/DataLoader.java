@@ -40,7 +40,9 @@ public class DataLoader extends DataConstants {
                 String dobString = (String) personJSON.get(USER_DOB); //parse dob
                 LocalDate dob = LocalDate.parse(dobString); //convert string to LocalDate for dob
 
-                User user = new User(id, username, password, email, USCID, dob, role);
+                int streak = personJSON.get("streak") == null ? 0 : Integer.parseInt((String) personJSON.get("streak")); //parse streak, if null then set to 0
+
+                User user = new User(id, username, password, email, USCID, dob, role, streak);
                 users.add(user);
             }
 
@@ -88,13 +90,8 @@ public class DataLoader extends DataConstants {
                 String courseString = (String) questionJSON.get("course"); //this is just a string already
                 Course courseEnum = Course.valueOf(courseString); //convert string to enum for source
 
-                Question question = new Question(username, title, description,
-                        category, language, goalTime,
-                        difficulty, source, true, courseEnum, UUID.randomUUID()); //placeholder for course, since we don't have that in our json file yet.
-                //placeholder for course, since we don't have that in our json file yet.
-                //also have title as questionName because i was confused on what the differences would be.
-
                 //LOAD SECTIONS
+                ArrayList<Section> section = new ArrayList<>();
                 JSONArray questionSectionsJSON = (JSONArray) questionJSON.get(QUESTION_SECTIONS);
                 if (questionSectionsJSON != null) { //check if null first, if null then theres no sections
 
@@ -104,10 +101,12 @@ public class DataLoader extends DataConstants {
                         String sectionContent = (String) sectionJSON.get(QUESTION_SECTIONS_CONTENT);
                         String imgUrl = (String) sectionJSON.get("image");
 
-                        Section section = new Section(sectionName, sectionContent, imgUrl);
-                        question.addSection(section);
+                        section.add(new Section(sectionName, sectionContent, imgUrl));
                     }
                 }
+                Question question = new Question(username, title, description,
+                        category, language, goalTime,
+                        difficulty, source, true, courseEnum, UUID.randomUUID(), section);
 
                 //LOAD COMMENTS
                 JSONArray questionCommentsJSON = (JSONArray) questionJSON.get(QUESTION_COMMENTS);
@@ -141,14 +140,27 @@ public class DataLoader extends DataConstants {
                             Difficulty diffString = Difficulty.valueOf(diffFromSol); //convert string to enum for difficulty in solution
 
                             String imStringSol = (String) solutionJSON.get(QUESTION_SOLUTION_IMAGE);
-                            Double rating = Double.parseDouble((String) solutionJSON.get(QUESTION_SOLUTION_RATING)); //get rating as double for solution
+                            Double rating = (double) solutionJSON.get(QUESTION_SOLUTION_RATING); //get rating as double for solution
 
-                            Solution solution = new Solution(code, solutionUsername, languageSol, diffString, imStringSol, rating);
-
+                            
+                            //sections for each solution
+                            JSONArray solSectionsJSON = (JSONArray) solutionJSON.get("sections");
+                            ArrayList<Section> solSections = new ArrayList<>();
+                            if (solSectionsJSON != null) {
+                                for (int s = 0; s < solSectionsJSON.size(); s++) {
+                                    JSONObject secJSON = (JSONObject) solSectionsJSON.get(s);
+                                    String secName = (String) secJSON.get("sectionName");
+                                    String secContent = (String) secJSON.get("content");
+                                    String secImage = (String) secJSON.get("imgUrl");
+                                    solSections.add(new Section(secName, secContent, secImage));
+                                }
+                            }
+                            Solution solution = new Solution(code, solutionUsername, languageSol, diffString, imStringSol, rating, solSections);
+                            
                             //comments for each solution
                             JSONArray solCommentsJSON = (JSONArray) solutionJSON.get(QUESTION_SOLUTION_COMMENT);
                             if (solCommentsJSON != null) {
-
+                                
                                 for (int m = 0; m < solCommentsJSON.size(); m++) {
                                     JSONObject comJSON = (JSONObject) solCommentsJSON.get(m);
                                     String commentUser = (String) comJSON.get(QUESTION_COMMENTS_USERNAME);
