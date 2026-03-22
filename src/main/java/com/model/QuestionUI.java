@@ -17,7 +17,7 @@ public class QuestionUI {
         scenario1();
         scenario2();
         scenario3();
-        scenario4();
+        // scenario4();
     }
 
     public void scenario1() {
@@ -32,7 +32,7 @@ public class QuestionUI {
         currentUser = queApp.loginAccount("SallySparrow", "sallyiscool");
         System.out.println(currentUser.getUsername() + " has successfully logged in!");
         queApp.displayAllQuestions();
-        
+
     }
 
     public void scenario3() {
@@ -40,7 +40,6 @@ public class QuestionUI {
         ArrayList<Section> sections = new ArrayList<>();
         Section Example1 = new Section("Example 1:",
                 "Input: nums = [1 -1 5 -2 3], k = 3\nOutput: 4\nExplanation: The subarray [1, -1, 5, -2] sums to 3 and has length 4.", null);
-
 
         //Hardcode Sections.       
         sections.add(Example1);
@@ -61,40 +60,53 @@ public class QuestionUI {
                 Difficulty.CHALLENGING,
                 GoalTime.FIFTEEN_MINUTES, false, "me", Course.CSCE145, sections);
 
-        //Add 2 Solutions to Question
+        currentQuestion = queApp.selectQuestion(6);
 
+        if (currentQuestion == null) {
+            System.out.println("Question not found.");
+            return;
+        }
+        //Add 2 Solutions to Question
         ArrayList<Section> sections1 = new ArrayList<>();
-        Section TimeComp = new Section("Time Complexity: O2", null, null);
+        Section TimeComp = new Section("Time Complexity: O(n2)", null, null);
         sections1.add(TimeComp);
-        
-        Section Code = new Section ("Solution1.JAVAFILE", null, null);
+
+        Section Code = new Section("Solution1.CPLUSPLUS", null, null);
         sections1.add(Code);
 
+        queApp.addSolution(currentQuestion, currentUser.getUsername(), "Try every possible subarray and compute its sum.",
+                Language.CPLUSPLUS, Difficulty.EASY, sections1);
+
+        ArrayList<Section> sections2 = new ArrayList<>();
+
+        Section TimeComp2 = new Section("Time Complexity: O(n)", null, null);
+        sections2.add(TimeComp2);
+
+        Section Code2 = new Section("Solution2.JAVAFILE", null, null);
+        sections2.add(Code2);
+
+
+        queApp.addSolution(currentQuestion, currentUser.getUsername(),
+                "Idea is to keep track of each sum in a HashMap.\n"
+                + //
+                "If: currentPrefixSum - previousPrefixSum = k\n"
+                + //
+                "Then: previousPrefixSum = currentPrefixSum - k\n"
+                + //
+                "So while iterating:\n"
+                + //
+                "● Keep track of prefix sum.\n"
+                + //
+                "● Store the first occurrence of each prefix sum in a HashMap.\n"
+                + //
+                "● If (prefixSum - k) exists in the map → we found a valid subarray.\n"
+                + //
+                "Why store the first occurrence?\n"
+                + "Because we want the longest subarray.",
+                Language.JAVA, Difficulty.HARD, sections2);
 
         queApp.displayAllQuestions();
-
-        currentQuestion = queApp.selectQuestion(6);
-        
         queApp.displayAllSolutions(currentQuestion);
-
-        queApp.addSolution(currentQuestion, currentUser.getUsername(), 
-        "Idea is to keep track of each sum in a HashMap.\n" + //
-                        "If: currentPrefixSum - previousPrefixSum = k\n" + //
-                        "Then: previousPrefixSum = currentPrefixSum - k\n" + //
-                        "So while iterating:\n" + //
-                        "● Keep track of prefix sum.\n" + //
-                        "● Store the first occurrence of each prefix sum in a HashMap.\n" + //
-                        "● If (prefixSum - k) exists in the map → we found a valid subarray.\n" + //
-                        "Why store the first occurrence?\n" + //
-                        "Because we want the longest subarray.", 
-                        Language.JAVA, Difficulty.HARD, null);
-
-        queApp.displayAllSolutions(currentQuestion);
-
-        queApp.removeSolution(currentQuestion, new Solution(currentQuestion.getSolutions().get(0).getContent(), currentQuestion.getSolutions().get(0).getUsername(), currentQuestion.getSolutions().get(0).getLanguage(), currentQuestion.getSolutions().get(0).getDifficulty(), currentQuestion.getSolutions().get(0).getRating(), currentQuestion.getSolutions().get(0).getSections()));
-
-
-
 
     }
 
@@ -114,6 +126,9 @@ public class QuestionUI {
             //Jimmy clicks on the question and reviews solutions
             queApp.viewQuestion(currentQuestion);
             queApp.displayAllSolutions(currentQuestion);
+             << << << < Updated upstream //Jimmy's lost and confused, writes a question in the form of a comment on the second
+                    queApp
+            .commentOnSolution(content, user);
 
             //Jimmy's lost and confused, writes a question in the form of a comment on the second
             if (currentQuestion.getSolutions().size() >= 2) {
@@ -158,6 +173,8 @@ public class QuestionUI {
 
             
 
+             == == ==
+                    =  >>> >>> > Stashed changes
         }
     }
 
