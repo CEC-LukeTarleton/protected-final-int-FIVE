@@ -193,6 +193,20 @@
                         "solutionsComments": []
                     },
                     {
+                        "difficulty": "HARD",
+                        "image": null,
+                        "code": "Solution2.java",
+                        "rating": 0.0,
+                        "language": "JAVA",
+                        "solutionsComments": [
+                            {
+                                "username": "JimmyBrauer",
+                                "rating": 0.0,
+                                "content": "I don't understand how this binary tree works. can you explain it please?"
+                            }
+                        ]
+                    },
+                    {
                         "sectionName": "Time Complexity: O2",
                         "content": "Input: nums = [-2, -1, 2, 1], k = 3\nOutput: 2",
                         "imgUrl": "null"
