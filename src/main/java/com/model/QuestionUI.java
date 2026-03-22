@@ -14,10 +14,10 @@ public class QuestionUI {
     }
 
     public void run() {
-        scenario1();
-        scenario2();
-        scenario3();
-        // scenario4();
+        //scenario1();
+        //scenario2();
+        //scenario3();
+        scenario4();
     }
 
     public void scenario1() {

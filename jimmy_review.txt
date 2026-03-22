@@ -1,0 +1,37 @@
+Daily Challenge ReviewTitle: Longest Subarray with given Sum
+Author: SallySparrowDescrpition:
+Given an integer array sum , return the length of the longest contingious subarray whose total equals k.
+
+Solutions
+Solution 1:
+By: SallySparrow
+Content: Try every possible subarray and compute its sum.
+
+Solution 1:
+By: SallySparrow
+Content: Idea is to keep track of each sum in a HashMap.
+If: currentPrefixSum - previousPrefixSum = k
+Then: previousPrefixSum = currentPrefixSum - k
+So while iterating:
+â—? Keep track of prefix sum.
+â—? Store the first occurrence of each prefix sum in a HashMap.
+â—? If (prefixSum - k) exists in the map â†’ we found a valid subarray.
+Why store the first occurrence?
+Because we want the longest subarray.
+
+Solution 1:
+By: SallySparrow
+Content: Try every possible subarray and compute its sum.
+
+Solution 1:
+By: SallySparrow
+Content: Idea is to keep track of each sum in a HashMap.
+If: currentPrefixSum - previousPrefixSum = k
+Then: previousPrefixSum = currentPrefixSum - k
+So while iterating:
+? Keep track of prefix sum.
+? Store the first occurrence of each prefix sum in a HashMap.
+? If (prefixSum - k) exists in the map ? we found a valid subarray.
+Why store the first occurrence?
+Because we want the longest subarray.
+

@@ -35,12 +35,13 @@ public class DataLoader extends DataConstants {
                 String roleString = (String) personJSON.get(USER_ROLE); //get role as string, then convert string to enum
                 Roles role = Roles.valueOf(roleString); //convert string to enum for role
 
-                UUID id = UUID.fromString(((String) personJSON.get(USER_ID)));
+                UUID id = UUID.fromString(personJSON.get(USER_ID).toString());
 
                 String dobString = (String) personJSON.get(USER_DOB); //parse dob
                 LocalDate dob = LocalDate.parse(dobString); //convert string to LocalDate for dob
-
-                int streak = personJSON.get("streak") == null ? 0 : Integer.parseInt((String) personJSON.get("streak")); //parse streak, if null then set to 0
+                
+                Object streakObj = personJSON.get("streak");
+                int streak = (streakObj == null) ? 0 : ((Long) streakObj).intValue();
 
                 User user = new User(id, username, password, email, USCID, dob, role, streak);
                 users.add(user);
