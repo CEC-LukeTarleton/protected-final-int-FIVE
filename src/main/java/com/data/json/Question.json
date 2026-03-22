@@ -219,6 +219,22 @@
                         "imgUrl": "null"
                     }
                 ]
+            },
+            {
+                "title": "Binary Search Tree Basics",
+                "difficulty": "easy",
+                "tags": ["Binary Search Tree", "Data Structures"],
+                "description": "Introcuditon to explain how binary search trees work and include basic operations.",
+                "solutions": [
+                    {
+                        "difficulty": "EASY",
+                        "image": null,
+                        "code": "BSTSolution.java",
+                        "rating": 0.0,
+                        "language": "JAVA",
+                        "solutionsComments": []
+                    }
+                ]
             }
         ]
     }
