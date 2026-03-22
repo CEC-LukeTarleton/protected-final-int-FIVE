@@ -114,7 +114,7 @@ public class QuestionList {
         }
     }
 
-    public ArrayList<Question> editQuestion(Question newQuestion, User user) {
+    public ArrayList<Question> editQuestion(Question quest, User user) {
             if (user.isAdmin() != true || user.isEditor() != true) { //check if the user is a editor or admin, if not they cant edit questions
                 System.out.println("Only editors and admins can edit questions.");
                 return null;
@@ -123,8 +123,8 @@ public class QuestionList {
             //need to do this properly, this doesnt correctly rn (at least how i would expect an edit question method to.)
 
         for (int i = 0; i < questionList.size(); i++) {
-            if (questionList.get(i).getID().equals(newQuestion.getID())) {
-                questionList.set(i, newQuestion);
+            if (questionList.get(i).getID().equals(quest.getID())) {
+                questionList.set(i, quest);
                 return questionList;
             }
         }

@@ -246,7 +246,7 @@ public class QuestionApplication {
             System.out.println("Only the author of the question can edit it.");
             return;
         }
-            QuestionList.getInstance().editQuestion(quest);
+            QuestionList.getInstance().editQuestion(quest, currentUser);
             DataWriter.saveQuestions();
     }
 
@@ -324,7 +324,7 @@ public class QuestionApplication {
      * @param solution
      */
     public void removeSolution(Question solution) {
-        QuestionList.getInstance().removeSolution(solution);
+        QuestionList.getInstance().removeQuestion(solution, currentUser);
     }
 
     /**
@@ -332,12 +332,12 @@ public class QuestionApplication {
      *
      * @param solution
      */
-    public void editSolution(Solution solution) {
+    public void editSolution(Question solution) {
         if (solution == null) {
             System.out.println("No solution selected to edit.");
             return;
         }
-        QuestionList.getInstance().editSolution(solution);
+        QuestionList.getInstance().editQuestion(solution, currentUser);
         DataWriter.saveQuestions();
     }
 
@@ -368,19 +368,19 @@ public class QuestionApplication {
      * @param comment
      */
     public void removeComment(Question comment) {
-        QuestionList.getInstance().removeComment(comment);
+        QuestionList.getInstance().removeComment(comment, currentUser);
     }
 
     /**
      * Edits an existing comment. Only the author of the comment can edit it.
      * @param comment
      */
-    public void editComment(Comment comment) {
+    public void editComment(Question comment) {
         if(currentUser == null || currentUser.getUsername() != comment.getUsername()) {
             System.out.println("Only the author of the comment can edit it.");
             return;
         }
-            QuestionList.getInstance().editComment(comment);
+            QuestionList.getInstance().editComment(comment, currentUser);
             DataWriter.saveQuestions();
     }
 
