@@ -192,6 +192,10 @@ public class QuestionUI {
             }
         }
     }
+<<<<<<< Updated upstream
+=======
+    
+>>>>>>> Stashed changes
 
     public static void main(String[] args) {
         QuestionUI questionUI = new QuestionUI();
