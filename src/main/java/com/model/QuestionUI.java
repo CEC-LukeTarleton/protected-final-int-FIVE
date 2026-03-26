@@ -1,7 +1,6 @@
 package com.model;
 
 import java.time.LocalDate;
-import java.util.ArrayList;
 
 public class QuestionUI {
 
@@ -14,18 +13,20 @@ public class QuestionUI {
     }
 
     public void run() {
-        scenario1();
+        //scenario1();
         scenario2();
-        scenario3();
-        scenario4();
+        //scenario3();
+        //scenario4();
     }
 
+    /*
     public void scenario1() {
         //Sally attemps to create an account named sully, but here brother has the same username as her--SparrowFam.
         queApp.mkAccount("SparrowFam", "sallyiscool", LocalDate.of(2006, 8, 1), "sallysparrow@gmail.com", Roles.EDITOR);
 
     }
 
+    */
     public void scenario2() {
         //Sally changes her credentials such that they do not match her brothers, creates a editor account, and proceeds to validly login.
         queApp.mkAccount("SallySparrow", "sallyiscool", LocalDate.of(2006, 8, 1), "sallysparrow@gmail.com", Roles.EDITOR);
@@ -35,6 +36,7 @@ public class QuestionUI {
 
     }
 
+    /* 
     public void scenario3() {
         //Sally wants to create a question and add 2 solutions
         ArrayList<Section> sections = new ArrayList<>();
@@ -192,6 +194,7 @@ public class QuestionUI {
             }
         }
     }
+    */
 
     public static void main(String[] args) {
         QuestionUI questionUI = new QuestionUI();
