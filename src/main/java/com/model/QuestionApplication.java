@@ -395,7 +395,7 @@ public class QuestionApplication {
     }
 
     // Comment management
-    public void addComment(Question currQuestion, String username, String content, double rating) {
+    public void addComment(Question currQuestion, String username, String content, Double rating) {
         if (currQuestion == null) { //curr question cant be null
             System.out.println("No question selected to comment on.");
             return;
