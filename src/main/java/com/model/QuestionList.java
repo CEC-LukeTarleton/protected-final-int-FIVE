@@ -103,7 +103,7 @@ public class QuestionList {
     /**
      * Removes a question from the list based on its ID. If a question with the
      * specified ID is found, it will be removed from the list.
-     
+    
      * @param question The question to be removed from the list.
      * @param user The User attempting to remove question from the list.
      */
@@ -638,6 +638,25 @@ public class QuestionList {
      */
     public void commentOnSolution(String content, User user) {
         
+    }
+
+    public void removeComment(Question question, User user) {
+        if (question != null && questionList.contains(question)) {
+            questionList.remove(question);
+            System.out.println("Comment removed succesfully.");
+            DataWriter.saveQuestions();
+        }
+    }
+
+    public void editComment(Question question,User user) {
+        for(int i= 0; i< questionList.size(); i++) {
+            if (questionList.get(i).getID().equals(question.getID())) {
+                questionList.set(i, question);
+                System.out.println("Comment updated succesfully.");
+                DataWriter.saveQuestions();
+                return;
+            }
+        }
     }
 
     public ArrayList<Solution> displayAllSolutions(Question question) {
