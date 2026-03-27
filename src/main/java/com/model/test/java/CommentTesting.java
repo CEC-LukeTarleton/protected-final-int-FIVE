@@ -72,7 +72,7 @@ public class CommentTesting {
 
     //addCommentNullRating
     @Test
-    public void testAddCommentNullRating{
+    public void testAddCommentNullRating(){
         assertNotNull("Question should exist", testQuestion);
         
         queApp.addComment(testQuestion, testUser.getUsername(), "blah blah", null);
