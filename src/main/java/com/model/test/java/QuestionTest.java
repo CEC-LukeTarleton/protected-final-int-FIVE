@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.UUID;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertNotEquals;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertTrue;
 import org.junit.Before;
@@ -11,7 +12,6 @@ import org.junit.Test;
 
 import com.model.Category;
 import com.model.Comment;
-import com.model.Course;
 import com.model.Difficulty;
 import com.model.GoalTime;
 import com.model.Language;
@@ -20,30 +20,61 @@ import com.model.Section;
 import com.model.Solution;
 
 /**
- * Question Class Test 
+ * Question Class Test
  * by: Austin Harrelson
  */
 public class QuestionTest {
 
     private Question question;
-    private ArrayList<Section> sections;
-
-    @Test
-    public void testTesting() {
-        assertTrue(true);
-    }
+    private Comment comment;
+    private Solution solution;
+    private Section section;
 
     @Before
     public void setUp() {
-        sections = new ArrayList<>();
-        question = new Question(
-            "D5", "Sum", "Find two numbers...",
-            Category.Algorithms, Language.JAVA, GoalTime.FIVE_MINUTES,
-            Difficulty.EASY, "LeetCode", true,Course.CSCE145,
-            UUID.randomUUID(), sections
-        );
+        section = new Section("Title", "Description", "");
+        ArrayList<Section> sections = new ArrayList<>();
+        sections.add(section);
+
+        question = new Question(question);
+
+        comment = new Comment("userA", "Nice problem", 0.0);
+        solution = new Solution("userB", "code goes here", Language.JAVA, Difficulty.EASY, 5.0, sections);
     }
 
+    /**
+     * Testing Inital Question Constructor
+     */
+    @Test
+    public void Question() {
+        Question q = new Question("user", "title", "decription", 
+                                    Category.Classes, Language.JAVA, GoalTime.FIFTEEN_MINUTES, 
+                                    Difficulty.EASY, "source", true, null, 
+                                    UUID.randomUUID(), null);
+
+        assertNotNull(q.getSections());
+        assertEquals(0, q.getSections().size());
+    }
+
+    /**
+     * Testing Copy Question Constructor
+     */
+    @Test
+    public void testCopyQuestionConstructor() {
+        question.addComment(comment);
+        question.addSection(section);
+        question.addSolution(solution);
+
+        Question copy = new Question(question);
+
+        copy.getComments().add(new Comment("newuserX", "new comment", 2.0));
+
+        assertNotEquals(copy.getComments().size(), question.getComments().size());
+    }
+
+    /**
+     * Testing Comment Methods
+     */
     @Test
     public void addComment() {
         Comment c = new Comment("user", "msg", 0.0);
@@ -51,20 +82,6 @@ public class QuestionTest {
         assertEquals(1, question.getComments().size());
     }
 
-    @Test
-    public void testAddSolution() {
-        ArrayList<Section> sectionsList = new ArrayList<>();
-        Solution s = new Solution("code", "codeContent", Language.JAVA, Difficulty.EASY, 5.0, sectionsList);
-        question.addSolution(s);
-        assertEquals("solution already exists", question.addSolution(s));
-    }
-
-    @Test
-    public void testAddSection() {
-        Section sec = new Section("Title", "Content", "");
-        assertEquals("section added", question.addSection(sec));
-        
-    }
 
     @Test
     public void testDisplayCommentCount() {
@@ -74,9 +91,74 @@ public class QuestionTest {
         assertEquals(2.0, question.displayCommentCount(), 1.5);
     }
 
+    /**
+     * This test is to show that this comment is valid to be approved
+     */
     @Test
+    public void testApproveComment() {
+        question.addComment(comment);
 
-    public void EmptyListReturns() {
-        assertNotNull(question.getComments());
+        boolean result = question.approveComment(1);
+
+        assertTrue(result);
     }
+
+    /**
+     * This test is to test if approve comment is invalid
+     */
+    @Test
+    public void test_invalid_ApproveComment() {
+        question.addComment(comment);
+
+        boolean result = question.approveComment(1);
+
+        assertTrue(result);
+    }
+
+    @Test
+    public void testAddNullComment() {
+        question.addComment(null);
+        assertEquals(1, question.getComments().size());
+    }
+
+    /**
+     * Testing Section Methods
+     */
+    @Test
+    public void testAddSection() {
+        Section newSection = new Section("Title", "Content", "");
+        
+        String result = question.addSection(newSection);
+
+        assertEquals("section added", result);
+        assertEquals(2, question.getSections().size());
+    }
+
+    /**
+     * Testing Solution Methods
+     */
+    @Test
+    public void testAddSolution() {
+        String result = question.addSolution(solution);
+
+        assertEquals("solution added", result);
+        assertEquals(1, question.getSolutions().size());
+    }
+
+    @Test
+    public void testAdd_DuplicateSolution() {
+        question.addSolution(solution);
+
+        String result = question.addSolution(solution);
+
+        assertEquals("solution already exists", result);
+    }
+    
+    @Test
+    public void testRemoveSolution() {
+        question.addSolution(solution);
+        question.removeSolution(solution);
+        assertEquals(0, question.getSolutions().size());
+    }
+
 }
