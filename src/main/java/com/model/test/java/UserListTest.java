@@ -1,6 +1,7 @@
 package com.model.test.java;
 /**
- * UserList Tested by 
+ * UserList Class Test
+ * Tested by Deyshawn Glover 
  */
 public class UserListTest {
     
