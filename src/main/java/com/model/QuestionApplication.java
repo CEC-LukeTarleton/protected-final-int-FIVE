@@ -3,7 +3,7 @@ package com.model;
 import java.time.LocalDate;
 import java.util.ArrayList;
 
-//************** were gonna have to redo this class; the questionApp is just the facade--it can't have logic, ill just redo the logins for now
+
 public class QuestionApplication {
 
     // Private attributes

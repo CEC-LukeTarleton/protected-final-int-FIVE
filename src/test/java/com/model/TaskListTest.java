@@ -1,4 +1,4 @@
-package com.model.test.java;
+package com.model;
 
 public class TaskListTest {
     
