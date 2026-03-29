@@ -3,6 +3,9 @@ package com.model;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.UUID;
+/**
+ * Editor Class Tested by Austin Harrelson
+ */
 
 public class Editor extends User {
     // Attributes
