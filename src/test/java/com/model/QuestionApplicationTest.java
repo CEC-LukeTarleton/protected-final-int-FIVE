@@ -7,7 +7,7 @@ import static org.junit.Assert.*;
 import java.time.LocalDate;
 import java.util.ArrayList;
 
-import org.junit.BeforeEach; //red lines here, junit issues
+import org.junit.jupiter.api.BeforeEach; //red lines here im having a junit issue.
 import org.junit.Test;
 
 /**
