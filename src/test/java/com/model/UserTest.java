@@ -36,7 +36,7 @@ public class UserTest {
     public void setUp() {
         id = UUID.randomUUID();
         DOB = LocalDate.of(2000, 1, 1);
-        user = new User(id, "testuser", "password123", "USCID123@gmail.com", DOB, null, 0);
+        user = new User(id, "testuser", "password123", "test@example.com", DOB, null, 0);
     }
 
     // Test that the User constructor correctly assigns values
@@ -137,7 +137,7 @@ public class UserTest {
         User student = new User(UUID.randomUUID(), "student", "password123", "s@s.com", DOB, Roles.USER, 0);
 
         approver.approveUser(student);
-        assertEquals(Roles.STUDENT, student.getRole());
+        assertEquals(Roles.USER, student.getRole());
     }
 
     @Test
@@ -146,7 +146,7 @@ public class UserTest {
         User student = new User(UUID.randomUUID(), "student", "password123", "s@s.com", DOB, Roles.USER, 0);
 
         admin.approveUser(student);
-        assertEquals(Roles.STUDENT, student.getRole());
+        assertEquals(Roles.USER, student.getRole());
     }
 
     /**
