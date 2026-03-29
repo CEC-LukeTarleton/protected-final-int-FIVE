@@ -1,10 +1,10 @@
-package com.model.test.java;
+package com.model;
 
 /**
  * DataLoader Class Test by: Oluwanifemi Maiorano
  */
 import java.time.LocalDate;
-import org.junit.test;
+
 
 import com.model.*;
 
