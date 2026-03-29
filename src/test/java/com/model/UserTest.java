@@ -27,7 +27,7 @@ import com.model.User;
 import com.model.UserList;
 
 public class UserTest {
-    
+
     private User user;
     private UUID id;
     private LocalDate DOB;
@@ -59,7 +59,8 @@ public class UserTest {
     }
 
     /**
-     * Tests the isMatch method, ensuring that it correctly identifies matching credentials and rejects incorrect ones.
+     * Tests the isMatch method, ensuring that it correctly identifies matching
+     * credentials and rejects incorrect ones.
      */
     @Test
     public void testIsMatchUsername() {
@@ -82,19 +83,24 @@ public class UserTest {
     }
 
     /**
-     * Tests the Favorite Question Methods, ensuring that questions can be added and removed from the user's favorites list correctly.
+     * Tests the Favorite Question Methods, ensuring that questions can be added and
+     * removed from the user's favorites list correctly.
      */
 
     @Test
     public void testAddFavoriteQuestion() {
-        Question question = new Question("testuser", "Test Question", "This is a test question", Category.Inheritance, Language.JAVA, GoalTime.FIFTEEN_MINUTES, Difficulty.EASY, "Test Source", true, Course.CSCE146, UUID.randomUUID(), new ArrayList<>());
+        Question question = new Question("testuser", "Test Question", "This is a test question", Category.Inheritance,
+                Language.JAVA, GoalTime.FIFTEEN_MINUTES, Difficulty.EASY, "Test Source", true, Course.CSCE146,
+                UUID.randomUUID(), new ArrayList<>());
         user.addFavoriteQuestion(question);
         assertTrue(user.getFavoriteQuestions().contains(question));
     }
 
     @Test
     public void testRemoveFavoriteQuestion() {
-        Question question = new Question("testuser", "Test Question", "This is a test question", Category.Inheritance, Language.JAVA, GoalTime.FIFTEEN_MINUTES, Difficulty.EASY, "Test Source", true, Course.CSCE146, UUID.randomUUID(), new ArrayList<>());
+        Question question = new Question("testuser", "Test Question", "This is a test question", Category.Inheritance,
+                Language.JAVA, GoalTime.FIFTEEN_MINUTES, Difficulty.EASY, "Test Source", true, Course.CSCE146,
+                UUID.randomUUID(), new ArrayList<>());
         user.addFavoriteQuestion(question);
         user.removeFavoriteQuestion(question);
         assertFalse(user.getFavoriteQuestions().contains(question));
@@ -102,8 +108,12 @@ public class UserTest {
 
     @Test
     public void testGetPreviousQuestions() {
-        Question question1 = new Question("testuser", "Test Question 1", "This is a test question 1", Category.Inheritance, Language.JAVA, GoalTime.FIFTEEN_MINUTES, Difficulty.EASY, "Test Source", true, Course.CSCE146, UUID.randomUUID(), new ArrayList<>());
-        Question question2 = new Question("testuser", "Test Question 2", "This is a test question 2", Category.Inheritance, Language.JAVA, GoalTime.FIFTEEN_MINUTES, Difficulty.EASY, "Test Source", true, Course.CSCE146, UUID.randomUUID(), new ArrayList<>());
+        Question question1 = new Question("testuser", "Test Question 1", "This is a test question 1",
+                Category.Inheritance, Language.JAVA, GoalTime.FIFTEEN_MINUTES, Difficulty.EASY, "Test Source", true,
+                Course.CSCE146, UUID.randomUUID(), new ArrayList<>());
+        Question question2 = new Question("testuser", "Test Question 2", "This is a test question 2",
+                Category.Inheritance, Language.JAVA, GoalTime.FIFTEEN_MINUTES, Difficulty.EASY, "Test Source", true,
+                Course.CSCE146, UUID.randomUUID(), new ArrayList<>());
         user.getPreviousQuestion(question1);
         user.getPreviousQuestion(question2);
         assertTrue(user.getFavoriteQuestions().contains(question1));
@@ -111,7 +121,8 @@ public class UserTest {
     }
 
     /**
-     * Tests for Roles and Approve User Methods, ensuring that user roles can be correctly assigned and that the approveUser method functions as intended.
+     * Tests for Roles and Approve User Methods, ensuring that user roles can be
+     * correctly assigned and that the approveUser method functions as intended.
      */
     @Test
     public void testisAdmin() {
@@ -129,7 +140,8 @@ public class UserTest {
 
     /**
      * Approve User Tests
-     * This test verifies that the approveUser method correctly changes a user's role from USER to EDITOR.
+     * This test verifies that the approveUser method correctly changes a user's
+     * role from USER to EDITOR.
      */
     @Test
     public void testApproveUser_StudentBecomesUser() {
@@ -150,7 +162,8 @@ public class UserTest {
     }
 
     /**
-     * Streak tests, ensuring that the user's streak can be correctly incremented and reset.
+     * Streak tests, ensuring that the user's streak can be correctly incremented
+     * and reset.
      */
     @Test
     public void testIncrementStreak() {
@@ -160,12 +173,14 @@ public class UserTest {
     }
 
     /**
-     * Login Account Tests, ensuring that the loginAccount method correctly validates user credentials and returns the appropriate user object.
+     * Login Account Tests, ensuring that the loginAccount method correctly
+     * validates user credentials and returns the appropriate user object.
      */
 
     @Test
     public void testLoginAccount() {
-        User loginUser = new User(UUID.randomUUID(), "testuser", "password123", "testuser@test.com", DOB, Roles.USER, 0);
+        User loginUser = new User(UUID.randomUUID(), "testuser", "password123", "testuser@test.com", DOB, Roles.USER,
+                0);
         UserList userList = UserList.getInstance();
         userList.addUser(loginUser);
         User result = loginUser.loginAccount("testuser", "password123");
@@ -174,7 +189,8 @@ public class UserTest {
 
     @Test
     public void testLoginAccountByEmail() {
-        User loginUser = new User(UUID.randomUUID(), "testuser", "password123", "testuser@test.com", DOB, Roles.USER, 0);
+        User loginUser = new User(UUID.randomUUID(), "testuser", "password123", "testuser@test.com", DOB, Roles.USER,
+                0);
         UserList userList = UserList.getInstance();
         userList.addUser(loginUser);
         User result = loginUser.loginAccountByEmail("testuser@test.com", "password123");
@@ -183,7 +199,8 @@ public class UserTest {
 
     @Test
     public void testLoginAccountByUSCID() {
-        User loginUser = new User(UUID.randomUUID(), "testuser", "password123", "testuser@test.com", DOB, Roles.USER, 0);
+        User loginUser = new User(UUID.randomUUID(), "testuser", "password123", "testuser@test.com", DOB, Roles.USER,
+                0);
         UserList userList = UserList.getInstance();
         userList.addUser(loginUser);
         User result = loginUser.loginAccountByUSCID("testuser", null);
