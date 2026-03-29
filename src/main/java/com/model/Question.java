@@ -55,7 +55,7 @@ public class Question {
             Difficulty difficulty,
             String source,
             boolean validCompany,
-            Course course, UUID id2,
+            Course course, UUID id2, //uuid will be null its okay; this will be generated in here.
             ArrayList<Section> sections
     ) {
 

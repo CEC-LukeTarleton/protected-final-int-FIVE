@@ -1,8 +1,12 @@
-package com.model.test.java;
+package com.model.java;
 
 /**
  * Question Application Class Test
- * by: 
+ * by: Oluwanifemi Maiorano
  */
 public class QuestionApplicationTest {
+
+
+
+
 }
