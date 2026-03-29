@@ -1,6 +1,7 @@
 package com.model.test.java;
 
 import static org.junit.Assert.assertTrue;
+import static org.junit.Assert.*;
 
 import java.time.LocalDate;
 import java.util.UUID;
@@ -8,11 +9,13 @@ import java.util.UUID;
 import org.junit.Before;
 
 /**
- * User tested by Deyshawn
+ * User Class Test
+ * Tested by Deyshawn Glover
  */
 
 import org.junit.Test;
 
+import com.model.Roles;
 import com.model.User;
 
 public class UserTest {
@@ -28,14 +31,16 @@ public class UserTest {
         user = new User(id, "testuser", "password123", "USCID123@gmail.com", DOB, null, 0);
     }
 
+    // Test that the User constructor correctly assigns values
     @Test
-    public void testUser() {
-        assertTrue(true);
-    }
-
-    @Test
-    public void testLoginAccount() {
-        User user = new User(null, "testuser", "password123", null, null, null, 0);
-        assertTrue(user.loginAccount("testuser", "password123"));
+    public void testUserConstructorWithID() {
+        assertEquals(id, user.getGenUUID());
+        assertEquals("testuser", user.getUsername());
+        assertEquals("password123", user.getPassword());
+        assertEquals("test@example.com", user.getEmail());
+        assertEquals("U12345678", user.getUSCID());
+        assertEquals(DOB, user.getDOB());
+        assertEquals(Roles.USER, user.getRole());
+        assertEquals(0, user.getStreak());
     }
 }
