@@ -639,7 +639,7 @@ public class QuestionList {
      * The ability to comment on a selected solution.
      * @param content The text that will be said within the comment.
      */
-    public void commentOnSolution(String content, User user) {
+    public void commentOnSolution(String content, User user) { //todo?
         
     }
 
