@@ -52,13 +52,13 @@ public class QuestionListTest {
     public void TestAddQuestionAsEditor() {
         User editor = new User();
 
-        int previousSize = questionList.getAllQuestions().size();
+        int previousSize = questionList.getQuestionList().size();
         Question q = questionList.addQuestion(editor, "Test title", "description",
                                 Category.Other, Language.JAVA, Difficulty.CHALLENGING,
                                 GoalTime.TEN_MINUTES, true, "Source",
                                 Course.CSCE145, new ArrayList<Section>());
         assertNotNull(q);
-        assertEquals(previousSize + 1, questionList.getAllQuestions().size());
+        assertEquals(previousSize + 1, questionList.getQuestionList().size());
     }
     /**
      * Tests that adding a question with a duplicate title is allowed and does not cause errors. 
@@ -67,7 +67,7 @@ public class QuestionListTest {
     @Test
     public void testAddDuplicateQuestionTitle() {
         User editor = new User();
-        int previousSize = questionList.getAllQuestions().size();
+        int previousSize = questionList.getQuestionList().size();
 
         questionList.addQuestion(editor, "Duplicate title", "description",
                                 Category.Algorithms, Language.JAVA, Difficulty.EASY,
@@ -94,9 +94,9 @@ public class QuestionListTest {
                                     GoalTime.TWENTY_FIVE_PLUS_MINUTES, true, "Source",
                                     Course.CSCE146, new ArrayList<Section>());
 
-            int previousSize = questionList.getAllQuestions().size();
+            int previousSize = questionList.getQuestionList().size();
             questionList.removeQuestion(q, editor);
-            assertEquals(previousSize - 1, questionList.getAllQuestions().size());
+            assertEquals(previousSize - 1, questionList.getQuestionList().size());
     }
 
     // Edit Question
@@ -136,8 +136,8 @@ public class QuestionListTest {
      */
     @Test
     public void testFindQuestionByUUID() {
-        if(!questionList.getAllQuestions().isEmpty()) {
-            Question q = questionList.getAllQuestions().get(0);
+        if(!questionList.getQuestionList().isEmpty()) {
+            Question q = questionList.getQuestionList().get(0);
             Question found = questionList.findQuestionByUUID(q);
             assertNotNull(found);
         }
@@ -159,7 +159,7 @@ public class QuestionListTest {
      */
     @Test
     public void testSortTitle() {
-        ArrayList<Question> list = questionList.getAllQuestions();
+        ArrayList<Question> list = questionList.getQuestionList();
         String result = questionList.sortTitle(list);
         assertNotNull(result);
     }
@@ -169,7 +169,7 @@ public class QuestionListTest {
      */
     @Test
     public void testSortCourse() {
-        ArrayList<Question> list = questionList.getAllQuestions();
+        ArrayList<Question> list = questionList.getQuestionList();
         String result = questionList.sortCourse(list);
         assertNotNull(result);
     }

@@ -47,16 +47,17 @@ public class QuestionList {
 
     /**
      * Returns a list of all questions in the QuestionList.
-     *
      * @return A complete list of all questions found within QuestionList.
      */
-    public ArrayList<Question> getAllQuestions() {
-
-        return questionList; //questlionList will have all the questions, so just return it.
-    }
-
     public ArrayList<Question> getQuestionList() {
         return questionList;
+    }
+
+    /**
+     * Clears the list of questions. This method will remove all question data from the
+     */
+    public void clearQuestionList() {
+        QuestionList.getInstance().getQuestionList().clear();
     }
 
     /**
@@ -81,7 +82,7 @@ public class QuestionList {
             return null;
         }
 
-        if (QuestionList.getInstance().getAllQuestions().isEmpty()) {
+        if (QuestionList.getInstance().getQuestionList().isEmpty()) {
             Question question = new Question(user.getUsername(), title, description, category, language, goalTime, difficulty, source, validCompany, course, null, sections);
             QuestionList.getInstance().getQuestionList().add(question);
             System.out.println("Question added successfully: " + title);
