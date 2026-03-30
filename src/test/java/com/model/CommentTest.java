@@ -3,6 +3,8 @@ package com.model;
 import static org.junit.Assert.*;
 import java.time.LocalDate;
 import java.util.ArrayList;
+
+import org.junit.Before;
 import org.junit.Test;
 import com.model.Category;
 import com.model.Comment;
@@ -26,6 +28,7 @@ public class CommentTest {
     private User adminUser;
     private User otherUser;
 
+    @Before
     public void setUp() {
         queApp = new QuestionApplication();
         

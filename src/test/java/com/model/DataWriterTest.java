@@ -1,5 +1,6 @@
 package com.model;
 
+import com.model.*;
 import static org.junit.Assert.*;
 import java.io.File;
 import java.io.FileReader;

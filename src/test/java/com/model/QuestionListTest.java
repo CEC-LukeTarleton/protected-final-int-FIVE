@@ -4,16 +4,7 @@ import static org.junit.Assert.*;
 import java.util.ArrayList;
 import org.junit.Before;
 import org.junit.Test;
-import com.model.Category;
-import com.model.Course;
-import com.model.Difficulty;
-import com.model.GoalTime;
-import com.model.Language;
-import com.model.Question;
-import com.model.QuestionList;
-import com.model.Section;
-import com.model.User;
-import com.model.Solution;
+import com.model.*;
 
 /**
  * QuestionList Class Test
