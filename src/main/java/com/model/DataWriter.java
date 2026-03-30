@@ -139,7 +139,6 @@ public class DataWriter extends DataConstants {
                     solSectionsArray.add(sectionObj);
                 }
                 solutionJSON.put("comment", solutionCommentsJSON); //add the solution comments array to the solution JSON object
-               
                 solutionJSON.put("sections", solSectionsArray); //add the solution sections array to the solution JSON object
 
                 solArray.add(solutionJSON); //add the solution JSON object to the solutions array
