@@ -1,13 +1,11 @@
 package com.model;
 
 import static org.junit.Assert.*;
-
 import java.io.File;
 import java.io.FileReader;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.UUID;
-
 import org.json.simple.JSONArray;
 import org.json.simple.JSONObject;
 import org.json.simple.parser.JSONParser;
@@ -18,6 +16,7 @@ import org.junit.Test;
 /**
  * Test class for DataWriter. Tests the saveUsers() and saveQuestions() methods
  * to ensure data is properly serialized to JSON files.
+ * @author Luke Tarleton
  */
 public class DataWriterTest {
     private UserList userList;

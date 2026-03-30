@@ -4,6 +4,11 @@ import org.junit.Test;
 import static org.junit.Assert.*;
 import java.util.ArrayList;
 
+/**
+ * ChallengeList Class Test
+ * Tests the ChallengeList class to ensure that it correctly initializes and manages daily and non-daily challenges.
+ * @author Luke Tarleton
+ */
 public class ChallengeListTest {
     
     private ChallengeList dailyChallenge;
