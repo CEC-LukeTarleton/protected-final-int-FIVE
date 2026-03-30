@@ -239,14 +239,11 @@ public class QuestionApplication {
 
     }
 
-    // public Question getPreviousQuestion() {
-    //     return null;
-    // }
+
     public void displayAllQuestions() {
         QuestionList.getInstance().displayAllQuestions();
     }
 
-    // Question management
     public Question addQuestion(User user,
             String title,
             String description,
@@ -258,18 +255,13 @@ public class QuestionApplication {
             String source,
             Course course,
             ArrayList<Section> sections) {
-
-                
         return QuestionList.getInstance().addQuestion(user, title, description, category, language, difficulty, goalTime, true, source, course, sections);
-
     }
 
     public void editQuestion(Question quest) {
-
         if (QuestionList.getInstance().editQuestion(quest, currentUser) == true) {
             DataWriter.saveQuestions();
         }
-
     }
 
     public void removeQuestion(Question quest, User user) {

@@ -19,7 +19,7 @@ import com.model.User;
  * Comment Testing Class, tests various Comment methods and ways of application.
  * @author Kenneth Luke Tarleton
  */
-public class CommentTesting {
+public class CommentTest {
     private QuestionApplication queApp;
     private Question testQuestion;
     private User testUser;
