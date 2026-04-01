@@ -2,13 +2,13 @@ package com.model;
 
 import com.model.*;
 
-import static org.junit.Assert.*;
+import static org.junit.jupiter.api.Assertions.*;
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test; 
 
 import java.time.LocalDate;
 import java.util.ArrayList;
-
-import org.junit.jupiter.api.BeforeEach; //red lines here im having a junit issue.
-import org.junit.Test;
 
 /**
  * QuestionApplication Test Class by: Oluwanifemi Maiorano
@@ -21,6 +21,11 @@ public class QuestionApplicationTest {
 
     @BeforeEach
     public void setUp() {
+        QuestionList.getInstance().getQuestionList().clear();
+        UserList.getInstance().getUserList().clear();
+
+        System.out.println("SYSTEM RESET");
+
         app = new QuestionApplication();
 
         //Test User Creation
@@ -178,7 +183,7 @@ public class QuestionApplicationTest {
     // SOLUTION TESTS
     @Test
     public void testAddSolution() {
-        app.addSolution(testQuestion, "jblick",
+        app.addSolution(testQuestion, testUser.getUsername(),
                 "Solution content",
                 Language.JAVA,
                 Difficulty.EASY,
