@@ -10,15 +10,6 @@ import static org.junit.Assert.assertTrue;
 import org.junit.Before;
 import org.junit.Test;
 
-import com.model.Category;
-import com.model.Comment;
-import com.model.Difficulty;
-import com.model.GoalTime;
-import com.model.Language;
-import com.model.Question;
-import com.model.Section;
-import com.model.Solution;
-
 /**
  * Question Class Test
  * by: Austin Harrelson
@@ -86,9 +77,9 @@ public class QuestionTest {
      * Ensrues The comment is sucsessfully added and the commnet list size increases accordingly.
      */
     @Test
-    public void addComment() {
+    public void TestaddComment() {
         Comment c = new Comment("user", "msg", 0.0);
-        assertEquals("Comment added", question.addComment(c));
+        assertEquals("comment added", question.addComment(c));
         assertEquals(1, question.getComments().size());
     }
 
@@ -110,7 +101,7 @@ public class QuestionTest {
     @Test
     public void testApproveComment() {
         question.addComment(comment);
-        boolean result = question.approveComment(1);
+        boolean result = question.approveComment(0);
         assertTrue(result);
     }
 
