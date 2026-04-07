@@ -17,7 +17,7 @@ public class LoginController {
     private Button btn_loginsecondaryButton;
 
     @FXML
-    private Pane txtPassWord;
+    private javafx.scene.control.TextField txtPassWord;
 
     @FXML
     private javafx.scene.control.TextField txtUserName;
@@ -32,6 +32,11 @@ public class LoginController {
         System.out.println("Your name is " + userName);
         System.out.println("Your password is " + password);
 
+    }
+
+    @FXML
+    private void back(ActionEvent event) throws IOException {
+        App.setRoot("home"); // or whatever screen you want
     }
 
 }
