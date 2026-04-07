@@ -1,7 +1,7 @@
 package com.model;
 
 import java.time.LocalDate;
-import org.junit.test;
+import org.junit.Test;
 
 import com.model.*;
 

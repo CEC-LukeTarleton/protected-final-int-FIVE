@@ -111,7 +111,8 @@ public class QuestionApplication {
      * selection is invalid
      */
     public Question selectFromLastSearch(int index) {
-        if (index < 1 || index > searchResults.size()) { //while this doesnt matter rn since its hardcoded, this will help in the future with user input.
+
+        if (searchResults == null || index < 1 || index > searchResults.size()) { //while this doesnt matter rn since its hardcoded, this will help in the future with user input.
             System.out.println("Invalid selection.");
             return null;
         }
@@ -239,14 +240,11 @@ public class QuestionApplication {
 
     }
 
-    // public Question getPreviousQuestion() {
-    //     return null;
-    // }
+
     public void displayAllQuestions() {
         QuestionList.getInstance().displayAllQuestions();
     }
 
-    // Question management
     public Question addQuestion(User user,
             String title,
             String description,
@@ -258,18 +256,13 @@ public class QuestionApplication {
             String source,
             Course course,
             ArrayList<Section> sections) {
-
-                
         return QuestionList.getInstance().addQuestion(user, title, description, category, language, difficulty, goalTime, true, source, course, sections);
-
     }
 
     public void editQuestion(Question quest) {
-
         if (QuestionList.getInstance().editQuestion(quest, currentUser) == true) {
             DataWriter.saveQuestions();
         }
-
     }
 
     public void removeQuestion(Question quest, User user) {
@@ -355,6 +348,10 @@ public class QuestionApplication {
         }
         if (solution == null) {
             System.out.println("No solution selected.");
+            return;
+        }
+        if (currentUser == null) {
+            System.out.println("Create an account or log in to remove a solution.");
             return;
         }
         if (!solution.getUsername().equalsIgnoreCase(currentUser.getUsername()) && !currentUser.isAdmin()) {

@@ -24,6 +24,14 @@ public class UserList {
         return userList;
     }
 
+
+    /**
+     * Clears the list of users. This method will remove all user data from the
+     */
+    public void clearUserList() {
+        UserList.getInstance().getUserList().clear();
+    }
+
     /**
      * Returns the user object with the specified username.
      *

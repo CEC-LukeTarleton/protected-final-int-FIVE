@@ -19,7 +19,7 @@ import org.junit.Test;
 public class DataLoaderTest {
 
     private ArrayList<User> userList = UserList.getInstance().getUserList();
-    private ArrayList<Question> questionList = QuestionList.getInstance().getAllQuestions();
+    private ArrayList<Question> questionList = QuestionList.getInstance().getQuestionList();
 
     /**
      * Method that will clear, add, and write to the JSON file a small user list

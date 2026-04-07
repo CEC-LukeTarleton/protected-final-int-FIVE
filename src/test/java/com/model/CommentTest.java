@@ -3,6 +3,8 @@ package com.model;
 import static org.junit.Assert.*;
 import java.time.LocalDate;
 import java.util.ArrayList;
+
+import org.junit.Before;
 import org.junit.Test;
 import com.model.Category;
 import com.model.Comment;
@@ -19,13 +21,14 @@ import com.model.User;
  * Comment Testing Class, tests various Comment methods and ways of application.
  * @author Kenneth Luke Tarleton
  */
-public class CommentTesting {
+public class CommentTest {
     private QuestionApplication queApp;
     private Question testQuestion;
     private User testUser;
     private User adminUser;
     private User otherUser;
 
+    @Before
     public void setUp() {
         queApp = new QuestionApplication();
         
