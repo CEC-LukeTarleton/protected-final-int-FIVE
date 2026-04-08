@@ -22,7 +22,7 @@ public class LoginController {
     private javafx.scene.control.TextField txtUserName;
 
     @FXML
-    private Button btngoHomeButton;
+    private Button btnHome;
 
     @FXML
     void login(ActionEvent event) {
