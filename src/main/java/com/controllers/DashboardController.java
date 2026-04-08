@@ -1,11 +1,13 @@
 package com.controllers;
 
+import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
+
+import com.techhelp.App;
+
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
-
-import java.io.IOException;
 
 public class DashboardController {
 
@@ -42,6 +44,14 @@ public class DashboardController {
                 e.printStackTrace();
             }
         });
+    }
+
+    public class HomeController {
+
+    @FXML
+    public void goToHome() throws IOException {
+        App.setRoot("home");
+    }
     }
 
 }
