@@ -10,7 +10,9 @@
   xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.controllers.DashboardController">
   <children>
     <Label text="Welcome to Dashboard" />
-    <Button fx:id="primaryButton" text="Switch to Home" onAction="#goToHome" />
+    <Button fx:id="btn_logout" text="Logout" onAction="#goToLogin" />
+    <Button fx:id="btn_homeButton" text="Go to Home" onAction="#goToHome" />
+    <Button fx:id="btn_allquestionsButton" text="Go to All Questions" onAction="#goToAllQuestions" />
   </children>
   <padding>
     <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
