@@ -47,8 +47,6 @@ public class DashboardController {
         });
     }
 
-    public class HomeController {
-
         @FXML
         private Button btnlogin;
 
@@ -77,5 +75,3 @@ public class DashboardController {
             App.setRoot("login");
         }
     }
-
-}
