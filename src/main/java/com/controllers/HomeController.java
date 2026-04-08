@@ -13,4 +13,10 @@ public class HomeController {
     public void goToLogin() throws IOException {
         App.setRoot("login");
     }
+
+    @FXML
+    public void goToDashboard() throws IOException {
+        App.setRoot("dashboard");
+    }
 }
+
