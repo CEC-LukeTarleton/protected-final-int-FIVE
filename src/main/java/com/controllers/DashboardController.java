@@ -6,6 +6,7 @@ import java.util.ResourceBundle;
 
 import com.techhelp.App;
 
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 
@@ -48,18 +49,33 @@ public class DashboardController {
 
     public class HomeController {
 
-    @FXML
-    private Button btnlogin;
+        @FXML
+        private Button btnlogin;
 
-    @FXML
-    private Button btnHome;
+        @FXML
+        private Button btnHome;
 
-    @FXML
-    private Button btnDashBoard;
-    @FXML
-    public void goToHome() throws IOException {
-        App.setRoot("home");
-    }
+        @FXML
+        private Button btnDashBoard;
+        
+        @FXML
+        public void goToHome() throws IOException {
+            App.setRoot("home");
+        }
+        @FXML
+        void Home(ActionEvent event) throws IOException {
+            App.setRoot("home"); // or whatever screen you want
+        }
+
+        @FXML
+        void Login(ActionEvent event) throws IOException {
+            App.setRoot("login"); // or whatever screen you want
+        }
+
+        @FXML
+        public void goToLogin() throws IOException {
+            App.setRoot("login");
+        }
     }
 
 }
