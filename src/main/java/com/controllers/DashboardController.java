@@ -9,26 +9,13 @@ import java.io.IOException;
 
 public class DashboardController {
 
-    @FXML
-    private javafx.scene.control.Button btn_logout;
-
-    @FXML
-    private Button btn_homeButton;
-
-    @FXML
-    private Button btn_allquestionsButton;
-
-    @FXML
-    private Button btn_SettingsButton;
-
-    @FXML
-    private Button btn_AboutUsButton;
-
-    @FXML
-    private ResourceBundle resources;
-
-    @FXML
-    private URL location;
+    @FXML private javafx.scene.control.Button btn_logout;
+    @FXML private Button btn_homeButton;
+    @FXML private Button btn_allquestionsButton;
+    @FXML private Button btn_SettingsButton;
+    @FXML private Button btn_AboutUsButton;
+    @FXML private ResourceBundle resources;
+    @FXML private URL location;
 
     @FXML
     void initialize() {
