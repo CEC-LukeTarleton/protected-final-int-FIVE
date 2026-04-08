@@ -1,0 +1,60 @@
+package com.controllers;
+
+import java.net.URL;
+import java.util.ResourceBundle;
+import javafx.fxml.FXML;
+import javafx.scene.control.Button;
+
+import java.io.IOException;
+
+public class DashboardController {
+
+    @FXML
+    private javafx.scene.control.Button btn_logout;
+
+    @FXML
+    private Button btn_homeButton;
+
+    @FXML
+    private Button btn_allquestionsButton;
+
+    @FXML
+    private Button btn_SettingsButton;
+
+    @FXML
+    private Button btn_AboutUsButton;
+
+    @FXML
+    private ResourceBundle resources;
+
+    @FXML
+    private URL location;
+
+    @FXML
+    void initialize() {
+        btn_homeButton.setOnAction(event -> {
+            try {
+                com.techhelp.App.setRoot("home");
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
+        });
+
+        btn_logout.setOnAction(event -> {
+            try {
+                com.techhelp.App.setRoot("login");
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
+        });
+
+        btn_allquestionsButton.setOnAction(event -> {
+            try {
+                com.techhelp.App.setRoot("allquestions");
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
+        });
+    }
+
+}
