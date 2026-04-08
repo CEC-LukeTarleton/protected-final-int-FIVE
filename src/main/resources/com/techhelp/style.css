@@ -1,5 +1,5 @@
 .root {
-    -fx-background-color: #f4f6f9;
+    -fx-background-color: #0066ff;
     -fx-font-family: "Segoe UI", Arial, sans-serif;
 }
 
@@ -17,11 +17,11 @@
 }
 
 .text {
-    -fx-border-color: #007bff;
+    -fx-border-color: #fcfcfc;
 }
 
 .button {
-    -fx-background-color: #007bff;
+    -fx-background-color: #000000;
     -fx-text-fill: white;
     -fx-font-size: 14px;
     -fx-background-radius: 5;
