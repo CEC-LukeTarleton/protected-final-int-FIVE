@@ -45,7 +45,7 @@ public class LoginController {
         Optional<String> passResult = passDialog.showAndWait();
 
             passResult.ifPresent(password -> {
-                System.out.println("User entered:" + password);
+                System.out.println("User entered: " + password);
             });
         });
     }
