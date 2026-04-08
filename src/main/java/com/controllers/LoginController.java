@@ -4,12 +4,9 @@ import java.io.IOException;
 
 import com.techhelp.App;
 
-import com.gluonhq.charm.glisten.control.TextField;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
-import javafx.scene.layout.Pane;
-import com.model.*;
 
 public class LoginController {
 
@@ -35,7 +32,7 @@ public class LoginController {
     }
 
     @FXML
-    private void back(ActionEvent event) throws IOException {
+    void back(ActionEvent event) throws IOException {
         App.setRoot("home"); // or whatever screen you want
     }
 
