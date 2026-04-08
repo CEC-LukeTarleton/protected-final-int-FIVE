@@ -13,7 +13,7 @@ import javafx.scene.control.TextInputDialog;
 public class LoginController {
 
     @FXML
-    private Button btn_login;
+    private Button btnlogin;
 
     @FXML
     private javafx.scene.control.TextField txtPassWord;
@@ -22,7 +22,7 @@ public class LoginController {
     private javafx.scene.control.TextField txtUserName;
 
     @FXML
-    private Button btn_goHomeButton;
+    private Button btngoHomeButton;
 
     @FXML
     void login(ActionEvent event) {
