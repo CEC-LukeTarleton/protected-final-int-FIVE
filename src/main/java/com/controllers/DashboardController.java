@@ -49,6 +49,14 @@ public class DashboardController {
     public class HomeController {
 
     @FXML
+    private Button btnlogin;
+
+    @FXML
+    private Button btnHome;
+
+    @FXML
+    private Button btnDashBoard;
+    @FXML
     public void goToHome() throws IOException {
         App.setRoot("home");
     }
