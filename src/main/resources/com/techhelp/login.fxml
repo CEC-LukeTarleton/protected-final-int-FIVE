@@ -11,18 +11,31 @@
 
 <VBox alignment="CENTER" spacing="20.0" xmlns="http://javafx.com/javafx/8.0.171"
     xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.controllers.LoginController">
+    <padding>
+        <Insets bottom="25.0" left="25.0" right="25.0" top="25.0" />
+    </padding>
+
     <children>
-        <Label text="Register" style="-fx-font-size: 20px; -fx-font-weight: bold;" />
-        <Button fx:id="btnStudent" text="Register" onAction="#register" />
-        <Button fx:id="btnEditor" text="Editor" onAction="#editor" />
-        <Button fx:id="btnUser" text="User" onAction="#user" />
-        <TextField fx:id="txtUserName..." promptText="Enter Username" maxWidth="200" />
-        <TextField fx:id="txtEmail..." promptText="Enter Email" maxWidth="200" />
-        <PasswordField fx:id="txtPassword..." promptText="Enter Password" maxWidth="200" />
-        <TextField fx:id="DOBPassword..." promptText="Enter Date of Birth" maxWidth="200" />
-        <TextField fx:id="USCID..." promptText="Enter USC ID" maxWidth="200" />
-        <Button fx:id="btnRegister" text="Register" onAction="#register" />
-        <Button fx:id="btnLogin" text="Login" onAction="#login" />
+        <VBox fx:id="loginBox" spacing="10.0" alignment="CENTER">
+            <Label text="Login" style="-fx-font-size: 20px; -fx-font-weight: bold;" />
+
+            <TextField fx:id="UserName..." promptText="Enter Username" maxWidth="200" />
+            <PasswordField fx:id="Password..." promptText="Enter Password" maxWidth="200" />
+            <Button fx:id="btnLogin" text="Login" onAction="#login" />
+            <!-- <Button fx:id="btnSignUp" text="SignUp" onAction="#signup" /> -->
+            <Button fx:id="btnForgotPassword" text="Forgot Password" onAction="#forgotPassword" />
+        </VBox>
+
+
+        <!-- User type selection for signning up for a account -->
+        <VBox fx:id="signUpBox" spacing="10.0" alignment="CENTER">
+            <Button fx:id="btnStudent" text="Student" onAction="#student" />
+            <Button fx:id="btnEditor" text="Editor" onAction="#editor" />
+            <Button fx:id="btnUser" text="User" onAction="#user" />
+            <TextField fx:id="Email..." promptText="Enter Email" maxWidth="200" />
+            <TextField fx:id="DOB..." promptText="Enter Date of Birth" maxWidth="200" />
+            <TextField fx:id="USCID..." promptText="Enter USC ID" maxWidth="200" />
+        </VBox>
     </children>
     <padding>
         <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
