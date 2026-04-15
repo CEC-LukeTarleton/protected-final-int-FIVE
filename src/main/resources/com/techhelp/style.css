@@ -96,6 +96,14 @@
     -fx-underline: true;
 }
 
+/**
+* Added style for seperator line between the login and login textbox
+*/
+.separator-line {
+    -fx-stroke: #4b4b5a;
+    -fx-opacity: 0.5;
+}
+
 
 /** old styling for testing if needed.
    *
