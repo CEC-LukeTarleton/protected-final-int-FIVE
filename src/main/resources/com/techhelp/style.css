@@ -6,7 +6,7 @@
     font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
 }
 
-/*Roor/Body Backgound */
+/*Root/Body Backgound */
 .root {
     -fx-background-color: #0f1123;
     -fx-font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
@@ -14,12 +14,13 @@
 
 /*Login Background */
 .login-container {
-    width: 320px;
-    padding: 30px 25px;
-    background: #1c1f3a;
-    border-radius 12px;
-    box-shadow: 0 10px 25px rgb(0, 0, 0, 0.4);
-    text-align: center;
+    -fx-width: 320px;
+    -fx-padding: 30px 25px;
+    -fx-background: #1c1f3a;
+    -fx-border-radius: 12px;
+    -fx-box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+    -fx-alignment: center;
+    -fx-spacing: 15;
 }
 
 /* Page Title */
@@ -31,11 +32,28 @@
 
 /* Input Fields */
 .input-group {
-    margin-bottom: 15px;
+    -fx-margin-bottom: 15px;
 }
 
 .input-group input {
-    width: 100
+    -fx-width: 100%;
+    -fx-padding: 10px;
+    -fx-border: none;
+    -fx-border-radius: 6px;
+    -fx-background: #2a2d4d;
+    -fx-color: #ffffff;
+    -fx-font-size: 14px;
+    -fx-outline: none;
+    -fx-transition: 0.3s;
+}
+
+.input-group input:focus {
+    -fx-background-color: #343766;
+    box-shadow: 0 0 5px #7fb0ae;
+}
+
+.input-group input::placeholder {
+    -fx-color: #b0b3d6;
 }
 
 /* Primary Button (Log In Button) */
