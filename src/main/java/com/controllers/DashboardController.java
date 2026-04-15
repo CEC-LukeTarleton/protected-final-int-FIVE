@@ -2,6 +2,8 @@ package com.controllers;
 
 import java.io.IOException;
 import java.net.URL;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.ResourceBundle;
 
 import com.techhelp.App;
@@ -13,12 +15,18 @@ import javafx.scene.control.Button;
 
 public class DashboardController {
 
-    @FXML private Label lblDateTime;
-    @FXML private Label lblUsername;
-    @FXML private Label lblRole;
-    @FXML private Label lblLastQuestion;
-    @FXML private Label lblProblemsSolved;
-    @FXML private Label lblSolutionsAdded;
+    @FXML
+    private Label lblDateTime;
+    @FXML
+    private Label lblUsername;
+    @FXML
+    private Label lblRank;
+    @FXML
+    private Label lblLastQuestion;
+    @FXML
+    private Label lblProblemsSolved;
+    @FXML
+    private Label lblSolutionsAdded;
 
     public void initialize() {
         setDateTime();
@@ -65,14 +73,18 @@ public class DashboardController {
     }
 
     private void setDateTime() {
-        // Code to set current date and time in lblDateTime
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern(("yyyy-MM-dd HH:mm:ss"));
+        lblDateTime.setText(LocalDateTime.now().format(formatter));
     }
 
     private void loadUserDate() {
-        // Code to load user information in lblUsername, lblRank, etc.
+        lblUsername.setText("BreadPriest"); // Replace with actual username
+        lblRank.setText("🔥4 Student"); // Replace with actual rank
     }
 
     private void loadDashboardData() {
-        // Code to load dashboard statistics
+        lblLastQuestion.setText("Bubble Sorting Practice"); // Replace with actual last question
+        lblProblemsSolved.setText("10"); // Replace with actual number of problems solved
+        lblSolutionsAdded.setText("5"); // Replace with actual number of solutions added
     }
 }
