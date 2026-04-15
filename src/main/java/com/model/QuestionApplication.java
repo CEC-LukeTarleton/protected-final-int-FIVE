@@ -12,6 +12,7 @@ public class QuestionApplication {
     private User currentUser;
     private DailyChallenge dailyChallenge;
     private ArrayList<Question> searchResults;
+    private static QuestionApplication questionApp;
 
     // Constructor
     public QuestionApplication() {
@@ -35,6 +36,13 @@ public class QuestionApplication {
         UserList.getInstance().mkAccount(null, username, password, DOB, email, USCID, role); //call userlist mk account method if account is made with USCID
 
     }
+    
+    public static QuestionApplication getInstance() {
+        if (questionApp == null) {
+            questionApp = new QuestionApplication();
+        }
+        return questionApp;
+    }
 
     /**
      * Overloaded mkAccount method for non usc students.
@@ -48,6 +56,12 @@ public class QuestionApplication {
         UserList.getInstance().mkAccount(null, username, password, DOB, email, role); //call userlist mk account method if account is made without USCID
     }
 
+    /**
+     * calls the Login method in backend. Returns User.
+     * @param username
+     * @param password
+     * @return User
+     */
     public User loginAccount(String username, String password) {
         User user = UserList.getInstance().getUser(username, password); //if the username is actually an uscID or email, the get user method  will still work
 

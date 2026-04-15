@@ -5,9 +5,9 @@ import java.io.IOException;
 import com.techhelp.App;
 
 import javafx.event.ActionEvent;
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
-
 
 public class HomeController {
 
@@ -25,8 +25,9 @@ public class HomeController {
         App.setRoot("login"); // or whatever screen you want
     }
 
+
     @FXML
-    public void goToLogin() throws IOException {
+    private void goToLogin(ActionEvent event) throws IOException { //clicked on login button
         App.setRoot("login");
     }
 
@@ -36,8 +37,12 @@ public class HomeController {
     }
 
     @FXML
-    public void goToDashboard() throws IOException {
+    void Dashboard(ActionEvent event) throws IOException {
+        App.setRoot("dashboard"); // or whatever screen you want
+    }
+
+    @FXML
+    private void goToDashboard(ActionEvent event) throws IOException { //clicked on dashboard button
         App.setRoot("dashboard");
     }
 }
-
