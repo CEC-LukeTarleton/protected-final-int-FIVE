@@ -1,17 +1,15 @@
 package com.controllers;
 
 import java.io.IOException;
-import java.net.URL;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
-import java.util.ResourceBundle;
 
 import com.techhelp.App;
 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.scene.control.Label;
 import javafx.scene.control.Button;
+import javafx.scene.control.Label;
 
 public class DashboardController {
 
@@ -30,7 +28,7 @@ public class DashboardController {
 
     public void initialize() {
         setDateTime();
-        loadUserDate();
+        loadUserData();
         loadDashboardData();
     }
 
@@ -77,7 +75,7 @@ public class DashboardController {
         lblDateTime.setText(LocalDateTime.now().format(formatter));
     }
 
-    private void loadUserDate() {
+    private void loadUserData() {
         lblUsername.setText("BreadPriest"); // Replace with actual username
         lblRank.setText("🔥4 Student"); // Replace with actual rank
     }

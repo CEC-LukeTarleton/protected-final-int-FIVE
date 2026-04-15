@@ -34,28 +34,6 @@ public class LoginController implements Initializable{
     @FXML
     void login(ActionEvent event) throws IOException {
 
-        // TextInputDialog dialog = new TextInputDialog();
-        // dialog.setTitle("Login");
-        // dialog.setHeaderText("Enter your username");
-        // dialog.setContentText("Username:");
-
-        // Optional<String> result = dialog.showAndWait();
-
-        // result.ifPresent(userName -> {
-            // System.out.println("User entered:" + userName);
-        
-        // TextInputDialog passDialog = new TextInputDialog();
-        // passDialog.setTitle("Login");
-        // passDialog.setHeaderText("Enter your password");
-        // passDialog.setContentText("Password:");
-
-        // Optional<String> passResult = passDialog.showAndWait();
-
-        // passResult.ifPresent(password -> {
-                // System.out.println("User entered: " + password);
-            // });
-        // }); commented this, this creates the lil window; idk if we want this
-
         String username = txtUserName.getText();
         String password = txtPassWord.getText();
 
