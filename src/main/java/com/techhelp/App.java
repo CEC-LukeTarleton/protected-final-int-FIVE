@@ -1,6 +1,7 @@
 package com.techhelp;
 
 import java.io.IOException;
+import java.net.URL;
 
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
@@ -17,7 +18,14 @@ public class App extends Application {
 
     @Override
     public void start(Stage stage) throws IOException {
-        scene = new Scene(loadFXML("login"), 640, 480);
+        // Load inital FXML file - Login Screen
+        Parent root = loadFXML("login");
+        // Set window size
+        scene = new Scene(root, 800, 600);
+        // Apply CSS
+        applyStyle(scene);
+
+        stage.setTitle("TechHelp Prototype v1.0");
         stage.setScene(scene);
         stage.show();
     }
@@ -27,18 +35,29 @@ public class App extends Application {
     }
 
     private static Parent loadFXML(String fxml) throws IOException {
-        var url = App.class.getResource(fxml + ".fxml");
+        URL url = App.class.getResource(fxml + ".fxml");
 
         if (url == null) {
         throw new IOException("Cannot find FXML file: " + fxml + ".fxml");
         }
 
-        FXMLLoader fxmlLoader = new FXMLLoader(App.class.getResource(fxml + ".fxml"));
+        FXMLLoader fxmlLoader = new FXMLLoader(url);
         return fxmlLoader.load();
     }
 
+    /**
+     * Helper Method to apply Style.CSS
+     * @param scene
+     */
+    private void applyStyle(Scene scene) {
+        URL cssUrl = App.class.getResource("style.css");
+        if (cssUrl != null) {
+            scene.getStylesheets().add(cssUrl.toExternalForm());
+        } else {
+            System.out.println("Warning: Style.css not fount.)");
+        }
+    }
     public static void main(String[] args) {
         launch();
     }
-
 }
