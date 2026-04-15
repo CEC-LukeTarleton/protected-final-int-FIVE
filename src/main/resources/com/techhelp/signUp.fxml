@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.net.URL?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Button?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.PasswordField?>
+
+
+<VBox alignment="CENTER" spacing="20.0" xmlns="http://javafx.com/javafx/8.0.171"
+    xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.controllers.LoginController">
+    <padding>
+        <Insets bottom="25.0" left="25.0" right="25.0" top="25.0" />
+    </padding>
+
+    <children>
+        <VBox fx:id="loginBox" spacing="10.0" alignment="CENTER">
+            <Label text="Login" style="-fx-font-size: 20px; -fx-font-weight: bold;" />
+
+            <TextField fx:id="txtUserName" promptText="Enter Username" maxWidth="200" />
+            <PasswordField fx:id="txtPassWord" promptText="Enter Password" maxWidth="200" />
+            <Button fx:id="btnLogin" text="Login" onAction="#login" />
+            <Button fx:id="btnSignUp" text="SignUp" onAction="#signUp" />
+            <Button fx:id="btnForgotPassword" text="Forgot Password" onAction="#forgotPassword" />
+        </VBox>
+
+
+        <!-- User type selection for signning up for a account -->
+        <VBox fx:id="signUpBox" spacing="10.0" alignment="CENTER">
+            <Button fx:id="btnStudent" text="Student" onAction="#student" />
+            <Button fx:id="btnEditor" text="Editor" onAction="#editor" />
+            <Button fx:id="btnUser" text="User" onAction="#user" />
+            <TextField fx:id="Email" promptText="Enter Email" maxWidth="200" />
+            <TextField fx:id="DOB" promptText="Enter Date of Birth" maxWidth="200" />
+            <TextField fx:id="USCID" promptText="Enter USC ID" maxWidth="200" />
+        </VBox>
+    </children>
+    <stylesheets>
+        <URL value="@style.css" />
+    </stylesheets>
+</VBox>
