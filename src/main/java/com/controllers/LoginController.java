@@ -66,6 +66,11 @@ public class LoginController implements Initializable{
 
     }
 
+    @FXML
+    void forgotPassword(ActionEvent event) {
+        System.out.println("Forgot Password Clicked");
+    }
+
     /*
     * Action that goes to the home screen when the home button is clicked
      */
@@ -84,7 +89,7 @@ public class LoginController implements Initializable{
     @Override
     public void initialize(URL location, ResourceBundle resources) {
         // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'initialize");
+        System.out.println("Login screen loaded.");
     }
 
 }
