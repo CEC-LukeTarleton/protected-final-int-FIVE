@@ -26,17 +26,6 @@
                 <Button fx:id="btnSignUp" text="SignUp" onAction="#signUp" />
                 <Button fx:id="btnForgotPassword" text="Forgot Password" onAction="#forgotPassword" />
             </VBox>
-
-
-            <!-- User type selection for signning up for a account -->
-            <VBox fx:id="signUpBox" spacing="10.0" alignment="CENTER">
-                <Button fx:id="btnStudent" text="Student" onAction="#student" />
-                <Button fx:id="btnEditor" text="Editor" onAction="#editor" />
-                <Button fx:id="btnUser" text="User" onAction="#user" />
-                <TextField fx:id="Email" promptText="Enter Email" maxWidth="200" />
-                <TextField fx:id="DOB" promptText="Enter Date of Birth" maxWidth="200" />
-                <TextField fx:id="USCID" promptText="Enter USC ID" maxWidth="200" />
-            </VBox>
         </pane>
     </children>
     <stylesheets>
