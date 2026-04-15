@@ -22,7 +22,7 @@
             <TextField fx:id="UserName" promptText="Enter Username" maxWidth="200" />
             <PasswordField fx:id="Password" promptText="Enter Password" maxWidth="200" />
             <Button fx:id="btnLogin" text="Login" onAction="#login" />
-            <!-- <Button fx:id="btnSignUp" text="SignUp" onAction="#signup" /> -->
+            <Button fx:id="btnSignUp" text="SignUp" onAction="#signUp" />
             <Button fx:id="btnForgotPassword" text="Forgot Password" onAction="#forgotPassword" />
         </VBox>
 

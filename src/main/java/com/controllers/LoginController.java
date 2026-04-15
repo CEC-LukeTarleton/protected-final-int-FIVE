@@ -27,6 +27,9 @@ public class LoginController implements Initializable{
     @FXML private Button btnlogin;
     @FXML private Button btnHome;
     @FXML private Button btnDashBoard;
+    @FXML private Button btnForgotPassword;
+    @FXML private Button btnSignUp;
+
 
     @FXML
     void login(ActionEvent event) throws IOException {
@@ -62,10 +65,15 @@ public class LoginController implements Initializable{
         if (enteredUser.getUsername() == null || !enteredUser.getUsername().equals(username) && !enteredUser.getPassword().equals(password)) {
             System.out.println("Invalid Credientials.");
         }
-        App.setRoot("dashboard"); // Swaps to dashboard when success
+       // App.setRoot("dashboard"); // Swaps to dashboard when success
 
     }
 
+    @FXML
+    void signUp(ActionEvent event) throws IOException{
+        System.out.println("Sign Up Clicked");
+        App.setRoot("dashboard");
+    }
     @FXML
     void forgotPassword(ActionEvent event) {
         System.out.println("Forgot Password Clicked");
