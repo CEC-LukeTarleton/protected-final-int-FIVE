@@ -1,13 +1,104 @@
 .root {
-    -fx-background-color: #631d1d;
-    -fx-font-family: "Segoe UI", Arial, sans-serif;
+    -fx-background-color: #1a1a24;
+    -fx-font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
 }
 
+/* Genaric Label Text*/
 .label {
-    -fx-text-fill: #f5f5f5;
-    -fx-font-size: 14px;
+    -fx-text-fill: #b0b0bb;
 }
 
+/* Page Title */
+.header-title {
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #ffffff;
+    -fx-padding: 15px 0 25px 0;
+}
+
+/* Signup page and Login Title Styleing*/
+/* Will have to apply late to code */
+.form-title {
+    -fx-font-size: 16px;
+    -fx-text-fill: #ffffff;
+    -fx-padding: 0 0 15px 0;
+}
+
+/* Input Fields Styleing*/
+/* some of this will have to be applied to code later */
+.text-field,
+.password-field {
+    -fx-background-color: #1c1c25;
+    -fx-text-fill: #ffffff;
+    -fx-border-color: transparent;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+    -fx-padding: 12px;
+    -fx-prompt-text-fill: #606070;
+}
+
+.text-field:focused,
+.password-field:focused {
+    -fx-borderowidth: 2px;
+    -fx-border-color: #007acc;
+}
+
+/* Button Sytleing*/
+/* Some of this will have to be applied later */
+.button {
+    -fx-background-radius: 6px;
+    -fx-font-weight: bold;
+}
+
+.btn-primary {
+    -fx-background-color: #cbd5d8;
+    -fx-text-fill: #1a1a24;
+}
+
+.btn-primary:hover {
+    -fx-background-color: #0056b3;
+}
+
+.btn-primary:pressed {
+    -fx-background-color: #c0ccd9;
+}
+
+/* Secondary Button (Sign Up Button) */
+/* This will also have to be applied later probably*/
+.btn-secondary {
+    -fx-background-color: #3b3b4a;
+    -fx-text-fill: #b0b0bb;
+    -fx-border-color: #4b4b5a;
+    -fx-border-radius: 6px;
+}
+
+.btn-secondary:hover {
+    -fx-background-color: #4b4b5a;
+    -fx-text-fill: #ffffff;
+}
+
+.btn-secondary:pressed {
+    -fx-background-color: #c0ccd9;
+}
+
+/* Forgot Password /Link Styling */
+/* This will also have to be applied later */
+/*We are missing backend i think for this*/
+.btn-link {
+    -fx-background-color: transparent;
+    -fx-text-fill: #70707c;
+    -fx-font-size: 11px;
+    -fx-font-weight: normal;
+}
+
+.btn-link:hover {
+    -fx-text-fill: #90909c;
+    -fx-underline: true;
+}
+
+
+/** old styling for testing if needed.
+   *
 .text {
     -fx-background-color: white;
     -fx-border-color: #cccccc;
@@ -35,3 +126,4 @@
 .button:pressed {
     -fx-background-color: #c0ccd9;
 }
+    */
