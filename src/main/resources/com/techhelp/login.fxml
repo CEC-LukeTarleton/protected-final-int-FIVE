@@ -19,8 +19,8 @@
         <VBox fx:id="loginBox" spacing="10.0" alignment="CENTER">
             <Label text="Login" style="-fx-font-size: 20px; -fx-font-weight: bold;" />
 
-            <TextField fx:id="UserName..." promptText="Enter Username" maxWidth="200" />
-            <PasswordField fx:id="Password..." promptText="Enter Password" maxWidth="200" />
+            <TextField fx:id="UserName" promptText="Enter Username" maxWidth="200" />
+            <PasswordField fx:id="Password" promptText="Enter Password" maxWidth="200" />
             <Button fx:id="btnLogin" text="Login" onAction="#login" />
             <!-- <Button fx:id="btnSignUp" text="SignUp" onAction="#signup" /> -->
             <Button fx:id="btnForgotPassword" text="Forgot Password" onAction="#forgotPassword" />
@@ -32,14 +32,11 @@
             <Button fx:id="btnStudent" text="Student" onAction="#student" />
             <Button fx:id="btnEditor" text="Editor" onAction="#editor" />
             <Button fx:id="btnUser" text="User" onAction="#user" />
-            <TextField fx:id="Email..." promptText="Enter Email" maxWidth="200" />
-            <TextField fx:id="DOB..." promptText="Enter Date of Birth" maxWidth="200" />
-            <TextField fx:id="USCID..." promptText="Enter USC ID" maxWidth="200" />
+            <TextField fx:id="Email" promptText="Enter Email" maxWidth="200" />
+            <TextField fx:id="DOB" promptText="Enter Date of Birth" maxWidth="200" />
+            <TextField fx:id="USCID" promptText="Enter USC ID" maxWidth="200" />
         </VBox>
     </children>
-    <padding>
-        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
-    </padding>
     <stylesheets>
         <URL value="@style.css" />
     </stylesheets>
