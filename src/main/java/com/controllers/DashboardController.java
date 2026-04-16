@@ -1,7 +1,6 @@
 package com.controllers;
 
 import java.io.IOException;
-import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 
 import com.techhelp.App;
@@ -57,32 +56,32 @@ public class DashboardController {
 
     @FXML
     private void goToAllQuestions(ActionEvent event) throws IOException {
-        App.setRoot("allquestions"); // or whatever screen you want
+        //App.setRoot("allquestions"); // or whatever screen you want
     }
 
     @FXML
     private void Logout(ActionEvent event) throws IOException {
-        App.setRoot("logout"); // or whatever screen you want
+        //App.setRoot("logout"); // or whatever screen you want
     }
 
     @FXML
     private void goToAddQuestion(ActionEvent event) throws IOException {
-        App.setRoot("addquestion");
+       //App.setRoot("addquestion");
     }
 
     private void setDateTime() {
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern(("yyyy-MM-dd HH:mm:ss"));
-        lblDateTime.setText(LocalDateTime.now().format(formatter));
+        //lblDateTime.setText(LocalDateTime.now().format(formatter));
     }
 
     private void loadUserData() {
-        lblUsername.setText("BreadPriest"); // Replace with actual username
-        lblRank.setText("🔥4 Student"); // Replace with actual rank
+        // lblUsername.setText("BreadPriest"); // Replace with actual username
+        // lblRank.setText("🔥4 Student"); // Replace with actual rank
     }
 
     private void loadDashboardData() {
-        lblLastQuestion.setText("Bubble Sorting Practice"); // Replace with actual last question
-        lblProblemsSolved.setText("10"); // Replace with actual number of problems solved
-        lblSolutionsAdded.setText("5"); // Replace with actual number of solutions added
+        // lblLastQuestion.setText("Bubble Sorting Practice"); // Replace with actual last question
+        // lblProblemsSolved.setText("10"); // Replace with actual number of problems solved
+        // lblSolutionsAdded.setText("5"); // Replace with actual number of solutions added
     }
 }
