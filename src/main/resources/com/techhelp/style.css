@@ -1,41 +1,29 @@
-/* Default */
-.default {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-}
-
 /*Root/Body Backgound */
 .root {
-    -fx-background-color: #2C2C2C2C;
+    -fx-background-color: #2A2F4B;
     -fx-font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
 }
 
 /*Login Background */
 .login-container {
-    -fx-width: 320px;
-    -fx-padding: 30px 25px;
-    -fx-background: #2a2d4d;
-    -fx-border-radius: 12px;
-    -fx-box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+    -fx-width: 340px;
+    -fx-padding: 30 25 30 25;
+    -fx-background: #2A2F4B;
+    -fx-border-radius: 20;
     -fx-alignment: center;
     -fx-spacing: 15;
 }
 
 /* Page Title */
 .header-title {
-    -fx-text-fill: #ffffff;
+    -fx-text-color: #ffffff;
+    -fx-font-size: 20px;
     -fx-font-weight: 500;
-    -fx-margin-bottom: 20px;
 }
 
 /* Input Fields */
-.input-group {
-    -fx-margin-bottom: 15px;
-}
-
-.input-group input {
+.text-field,
+.password-field {
     -fx-width: 100%;
     -fx-padding: 10px;
     -fx-border: none;
@@ -47,12 +35,17 @@
     -fx-transition: 0.3s;
 }
 
-.input-group input:focus {
+/* Focus Effect */
+.text-field:focused,
+.password-field:focused {
     -fx-background-color: #343766;
-    box-shadow: 0 0 5px #7fb0ae;
+    -fx-border-color: #ADDBDF;
+    -fx-border-radius: 10;
+    -fx-border-width: 1;
 }
 
-.input-group input::placeholder {
+/* Placeholder Text in textbox */
+.text-field input::placeholder {
     -fx-color: #b0b3d6;
 }
 
@@ -88,6 +81,36 @@
 
 .signup-btn:hover {
     -fx-background-color: #3A627A;
+}
+
+/* Subtitle (select role) */
+.sub-text {
+    -fx-text-fill: #cfd2ff;
+    -fx-font-size: 12px;
+}
+
+/* Subtitle (select role) */
+.sub-text {
+    -fx-text-fill: #cfd2ff;
+    -fx-font-size: 12px;
+}
+
+/* Role Buttons */
+.role-btn {
+    -fx-background-color: #3A627A;
+    -fx-background-radius: 20px;
+    -fx-padding: 8px 15px;
+    -fx-border-radius: 20px;
+    -fx-border: none;
+    -fx-color: #242631;
+    -fx-cursor: pointer;
+    -fx-transition: 0.3s;
+}
+
+.role-btn:hover,
+.role-btn:focus {
+    -fx-background-color: #3A627A;
+    -fx-color: white;
 }
 
 /**
