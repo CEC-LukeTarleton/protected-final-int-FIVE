@@ -8,7 +8,7 @@
 
 /*Root/Body Backgound */
 .root {
-    -fx-background-color: #0f1123;
+    -fx-background-color: #2C2C2C2C;
     -fx-font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
 }
 
@@ -16,7 +16,7 @@
 .login-container {
     -fx-width: 320px;
     -fx-padding: 30px 25px;
-    -fx-background: #1c1f3a;
+    -fx-background: #2a2d4d;
     -fx-border-radius: 12px;
     -fx-box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
     -fx-alignment: center;
@@ -62,8 +62,8 @@
     -fx-padding: 10px;
     -fx-border: none;
     -fx-border-radius: 6px;
-    -fx-background: #9ec5c4;
-    -fx-color: #1c1f3a;
+    -fx-background: #ADDBDF;
+    -fx-color: black;
     -fx-font-weight: bold;
     -fx-cursor: pointer;
     -fx-transition: 0.3s;
@@ -79,15 +79,15 @@
     -fx-margin-top: 10px;
     -fx-padding: 8px 15px;
     -fx-border-radius: 20px;
-    -fx-background-color: #3b3b4a;
+    -fx-background-color: #3A627A;
     -fx-border: none;
-    -fx-color: #cfd2ff;
+    -fx-color: #242631;
     -fx-cursor: pointer;
     -fx-transition: 0.3s;
 }
 
 .signup-btn:hover {
-    -fx-background-color: #3a3d6a;
+    -fx-background-color: #3A627A;
 }
 
 /**
