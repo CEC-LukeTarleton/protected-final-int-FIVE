@@ -49,6 +49,14 @@ public class LoginController implements Initializable {
         QuestionApplication app = new QuestionApplication();
         User enteredUser = app.loginAccount(username, password);
 
+        /**
+         * Action that marks a inncorrect login as invalid
+         */
+        if (enteredUser == null) {
+            System.out.println("Invalid Credientials.");
+            return;
+        }
+
         if (enteredUser.getUsername() == null || !enteredUser.getUsername().equals(username) && !enteredUser.getPassword().equals(password)) {
             System.out.println("Invalid Credientials.");
         }
