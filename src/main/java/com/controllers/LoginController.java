@@ -15,21 +15,30 @@ import javafx.scene.control.Button;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 
-public class LoginController implements Initializable{
+public class LoginController implements Initializable {
 
-    @FXML private TextField txtUserName;
-    @FXML private PasswordField txtPassWord;
-    
-    @FXML private TextField Email;
-    @FXML private TextField DOB;
-    @FXML private TextField USCID;
+    @FXML
+    private TextField txtUserName;
+    @FXML
+    private PasswordField txtPassWord;
 
-    @FXML private Button btnlogin;
-    @FXML private Button btnHome;
-    @FXML private Button btnDashBoard;
-    @FXML private Button btnForgotPassword;
-    @FXML private Button btnSignUp;
+    @FXML
+    private TextField Email;
+    @FXML
+    private TextField DOB;
+    @FXML
+    private TextField USCID;
 
+    @FXML
+    private Button btnlogin;
+    @FXML
+    private Button btnHome;
+    @FXML
+    private Button btnDashBoard;
+    @FXML
+    private Button btnForgotPassword;
+    @FXML
+    private Button btnSignUp;
 
     @FXML
     void login(ActionEvent event) throws IOException {
@@ -43,15 +52,16 @@ public class LoginController implements Initializable{
         if (enteredUser.getUsername() == null || !enteredUser.getUsername().equals(username) && !enteredUser.getPassword().equals(password)) {
             System.out.println("Invalid Credientials.");
         }
-       // App.setRoot("dashboard"); // Swaps to dashboard when success
+        App.setRoot("Dashboard"); // Swaps to dashboard when success
 
     }
 
     @FXML
-    void signUp(ActionEvent event) throws IOException{
+    void signUp(ActionEvent event) throws IOException {
         System.out.println("Sign Up Clicked");
         App.setRoot("dashboard");
     }
+
     @FXML
     void forgotPassword(ActionEvent event) {
         System.out.println("Forgot Password Clicked");
@@ -68,9 +78,17 @@ public class LoginController implements Initializable{
     /*
     * Action that goes to the student,editor, user screen when each button is clicked
      */
-    @FXML void student(ActionEvent event) {}
-    @FXML void editor(ActionEvent event) {}
-    @FXML void user(ActionEvent event) {}
+    @FXML
+    void student(ActionEvent event) {
+    }
+
+    @FXML
+    void editor(ActionEvent event) {
+    }
+
+    @FXML
+    void user(ActionEvent event) {
+    }
 
     @Override
     public void initialize(URL location, ResourceBundle resources) {

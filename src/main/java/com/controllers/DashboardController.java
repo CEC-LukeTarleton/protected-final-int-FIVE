@@ -27,7 +27,7 @@ public class DashboardController {
     private Label lblSolutionsAdded;
 
     public void initialize() {
-        setDateTime();
+        //setDateTime();
         loadUserData();
         loadDashboardData();
     }
