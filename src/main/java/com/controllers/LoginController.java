@@ -62,11 +62,6 @@ public class LoginController implements Initializable {
         App.setRoot("dashboard");
     }
 
-    @FXML
-    void forgotPassword(ActionEvent event) {
-        System.out.println("Forgot Password Clicked");
-    }
-
     /*
     * Action that goes to the home screen when the home button is clicked
      */

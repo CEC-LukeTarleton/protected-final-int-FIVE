@@ -1,129 +1,129 @@
+/*Root/Body Backgound */
 .root {
-    -fx-background-color: #1a1a24;
+    -fx-background-color: #2A2F4B;
     -fx-font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
 }
 
-/* Genaric Label Text*/
-.label {
-    -fx-text-fill: #b0b0bb;
+/*Login Background */
+.login-container {
+    -fx-width: 340px;
+    -fx-padding: 30 25 30 25;
+    -fx-background: #2A2F4B;
+    -fx-border-radius: 20;
+    -fx-alignment: center;
+    -fx-spacing: 15;
 }
 
 /* Page Title */
 .header-title {
+    -fx-text-color: #ffffff;
     -fx-font-size: 20px;
-    -fx-font-weight: bold;
-    -fx-text-fill: #ffffff;
-    -fx-padding: 15px 0 25px 0;
+    -fx-font-weight: 500;
 }
 
-/* Signup page and Login Title Styleing*/
-/* Will have to apply late to code */
-.form-title {
-    -fx-font-size: 16px;
-    -fx-text-fill: #ffffff;
-    -fx-padding: 0 0 15px 0;
-}
-
-/* Input Fields Styleing*/
-/* some of this will have to be applied to code later */
+/* Input Fields */
 .text-field,
 .password-field {
-    -fx-background-color: #1c1c25;
-    -fx-text-fill: #ffffff;
-    -fx-border-color: transparent;
+    -fx-width: 100%;
+    -fx-padding: 10px;
+    -fx-border: none;
     -fx-border-radius: 6px;
-    -fx-background-radius: 6px;
-    -fx-padding: 12px;
-    -fx-prompt-text-fill: #606070;
+    -fx-background: #2a2d4d;
+    -fx-color: #ffffff;
+    -fx-font-size: 14px;
+    -fx-outline: none;
+    -fx-transition: 0.3s;
 }
 
+/* Focus Effect */
 .text-field:focused,
 .password-field:focused {
-    -fx-borderowidth: 2px;
-    -fx-border-color: #007acc;
+    -fx-background-color: #343766;
+    -fx-border-color: #ADDBDF;
+    -fx-border-radius: 10;
+    -fx-border-width: 1;
 }
 
-/* Button Sytleing*/
-/* Some of this will have to be applied later */
-.button {
-    -fx-background-radius: 6px;
+/* Placeholder Text in textbox */
+.text-field input::placeholder {
+    -fx-color: #b0b3d6;
+}
+
+/* Primary Button (Log In Button) */
+.login-btn {
+    -fx-width: 100%;
+    -fx-padding: 10px;
+    -fx-border: none;
+    -fx-border-radius: 6px;
+    -fx-background: #ADDBDF;
+    -fx-color: black;
     -fx-font-weight: bold;
+    -fx-cursor: pointer;
+    -fx-transition: 0.3s;
 }
 
-.btn-primary {
-    -fx-background-color: #cbd5d8;
-    -fx-text-fill: #1a1a24;
+.login-btn:hover {
+    -fx-background-color: #7fb0ae;
 }
 
-.btn-primary:hover {
-    -fx-background-color: #0056b3;
-}
-
-.btn-primary:pressed {
-    -fx-background-color: #c0ccd9;
-}
 
 /* Secondary Button (Sign Up Button) */
-/* This will also have to be applied later probably*/
-.btn-secondary {
-    -fx-background-color: #3b3b4a;
-    -fx-text-fill: #b0b0bb;
-    -fx-border-color: #4b4b5a;
-    -fx-border-radius: 6px;
+.singnup-btn {
+    -fx-margin-top: 10px;
+    -fx-padding: 8px 15px;
+    -fx-border-radius: 20px;
+    -fx-background-color: #3A627A;
+    -fx-border: none;
+    -fx-color: #242631;
+    -fx-cursor: pointer;
+    -fx-transition: 0.3s;
 }
 
-.btn-secondary:hover {
-    -fx-background-color: #4b4b5a;
-    -fx-text-fill: #ffffff;
+.signup-btn:hover {
+    -fx-background-color: #3A627A;
 }
 
-.btn-secondary:pressed {
-    -fx-background-color: #c0ccd9;
+/* Subtitle (select role) */
+.sub-text {
+    -fx-text-fill: #cfd2ff;
+    -fx-font-size: 12px;
 }
 
-/* Forgot Password /Link Styling */
-/* This will also have to be applied later */
-/*We are missing backend i think for this*/
-.btn-link {
+/* Subtitle (select role) */
+.sub-text {
+    -fx-text-fill: #cfd2ff;
+    -fx-font-size: 12px;
+}
+
+/* Role Buttons */
+.role-btn {
+    -fx-background-color: #3A627A;
+    -fx-background-radius: 20px;
+    -fx-padding: 8px 15px;
+    -fx-border-radius: 20px;
+    -fx-border: none;
+    -fx-color: #242631;
+    -fx-cursor: pointer;
+    -fx-transition: 0.3s;
+}
+
+.role-btn:hover,
+.role-btn:focus {
+    -fx-background-color: #3A627A;
+    -fx-color: white;
+}
+
+/**
+* Added style for seperator line between the login and login textbox
+*/
+.separator-line {
+    -fx-stroke: #ffffff;
+    -fx-opacity: 0.5;
+}
+
+.underline-input {
     -fx-background-color: transparent;
-    -fx-text-fill: #70707c;
-    -fx-font-size: 11px;
-    -fx-font-weight: normal;
-}
-
-.btn-link:hover {
-    -fx-text-fill: #90909c;
-    -fx-underline: true;
-}
-
-
-/** old styling for testing if needed.
-   *
-.text {
-    -fx-background-color: white;
-    -fx-border-color: #cccccc;
-    -fx-border-radius: 5;
-    -fx-background-radius: 5;
-    -fx-padding: 8;
-}
-
-.text {
-    -fx-border-color: #fcfcfc;
-}
-
-.button {
-    -fx-background-color: #000000;
+    -fx-border-color: transparent transparent white transparent;
+    -fx-border-width: 0 0 1 0;
     -fx-text-fill: white;
-    -fx-font-size: 14px;
-    -fx-background-radius: 5;
-    -fx-padding: 8 16;
 }
-
-.button:hover {
-    -fx-background-color: #0056b3;
-}
-
-.button:pressed {
-    -fx-background-color: #c0ccd9;
-}
-    */
