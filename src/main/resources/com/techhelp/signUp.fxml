@@ -11,8 +11,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.shape.Line?>
 
-<VBox alignment="CENTER" spacing="20.0" xmlns="http://javafx.com/javafx/25"
-  xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.controllers.LoginController">
+<VBox alignment="CENTER" prefHeight="653.0" prefWidth="587.0" spacing="20.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.controllers.LoginController">
   <padding>
     <Insets bottom="25.0" left="25.0" right="25.0" top="25.0" />
   </padding>
@@ -28,12 +27,12 @@
       </rowConstraints>
     </GridPane>
     <Line endX="100.0" startX="-100.0" styleClass="separator-line" />
-    <TextField styleClass="text-field" text="Select Role:" />
-    <HBox prefHeight="49.0" prefWidth="201.0">
+    <TextField alignment="CENTER" styleClass="header-title" text="Select Role:" />
+    <HBox alignment="TOP_CENTER" prefHeight="49.0" prefWidth="201.0">
       <children>
         <Button fx:id="btnStudent" onAction="#student" text="Student" />
-        <Button fx:id="btnEditor" onAction="#editor" text="Editor" />
-        <Button fx:id="btnUser" onAction="#user" text="User" />
+        <Button fx:id="btnEditor" onAction="#editor" text="Editor" textAlignment="CENTER" textFill="WHITE" />
+        <Button fx:id="btnUser" alignment="CENTER" contentDisplay="CENTER" onAction="#user" text="User" textAlignment="CENTER" />
       </children>
     </HBox>
     <!-- User type selection for signning up for a account -->
@@ -44,10 +43,10 @@
       <TextField fx:id="DOB" maxWidth="200" promptText="Enter Date of Birth" />
       <TextField fx:id="USCID" maxWidth="200" promptText="Enter USC ID" />
     </VBox>
-    <VBox prefHeight="124.0" prefWidth="201.0">
+    <VBox alignment="TOP_CENTER" prefHeight="124.0" prefWidth="201.0">
       <children>
-        <Button fx:id="btnUser1" onAction="#user" styleClass="singnup-btn" text="Sign Up" />
-        <Button fx:id="btnUser11" onAction="#user" styleClass="login-btn" text="Login" />
+        <Button fx:id="btnUser1" onAction="#user" prefHeight="64.0" prefWidth="158.0" styleClass="singnup-btn" text="Sign Up" />
+        <Button fx:id="btnUser11" onAction="#user" prefHeight="54.0" prefWidth="97.0" styleClass="login-btn" text="Login" />
       </children>
     </VBox>
   </children>
