@@ -15,12 +15,12 @@ import javafx.scene.control.Button;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 
-public class SignUpController impliments Initializable {
+public class SignUpController 
 
+    impliments Initializable {
     @Override
     public void initialize(URL location, ResourceBundle resources) {
-        // TODO Auto-generated method stub
         System.out.println("Sign Up screen loaded.");
     }
-    
+
 }

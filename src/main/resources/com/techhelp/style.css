@@ -1,7 +1,33 @@
+@font-face {
+    font-family: "PtCaption";
+    src: url('fonts/PTSerifCaption-Regular.ttf') format(regular),
+         url('fonts/PTSerifCaption-Italic.ttf') format(italic);
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+    fallback: serif;
+}
+
+@font-face {
+    font-family: "Witt";
+    src: url('fonts/Wittgenstein-VariableFont_wght.ttf') format(regular),
+         url('fonts/Wittgenstein-Italic-VariableFont_wght.ttf') format(italic);
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+    fallback: serif;
+}
+
 /*Root/Body Backgound */
 .root {
-    -fx-background-color: #2A2F4B;
-    -fx-font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    -fx-background-color: #1A1B2B;
+    -fx-inner-border: transparent;
+}
+
+.button {
+    -fx-radius: 20;
+    -fx-background-color: #1A1B2B;
+    -fx-font-family: "PtCaption";
 }
 
 /*Login Background */
