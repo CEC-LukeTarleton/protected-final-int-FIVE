@@ -2,13 +2,10 @@ package com.controllers;
 
 import java.io.IOException;
 import java.time.format.DateTimeFormatter;
-
 import com.techhelp.App;
-
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.scene.control.Button;
-import javafx.scene.control.Label;
+import javafx.scene.*;
 
 //This will be the Dashboard screen
 public class DashboardController {
@@ -62,14 +59,13 @@ public class DashboardController {
 
     @FXML
     private void goToAddQuestion(ActionEvent event) throws IOException {
-       //App.setRoot("addquestion");
+        //App.setRoot("addquestion");
     }
-    
+
     @FXML
     private void Logout(ActionEvent event) throws IOException {
         //App.setRoot("logout");
     }
-
 
     private void setDateTime() {
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern(("yyyy-MM-dd HH:mm:ss"));

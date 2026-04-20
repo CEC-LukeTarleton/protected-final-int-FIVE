@@ -8,7 +8,8 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 
-public class HomeController {
+//This will be the userInfo panel
+public class UserInfoController {
 
     @FXML
     private Button btnlogin;
