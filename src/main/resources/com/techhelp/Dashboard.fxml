@@ -51,6 +51,33 @@
       <children>
         <Label text="Welcome to Dashboard" />
         <!-- This is where we will display the content of the dashboard -->
+        <HBox>
+          <children>
+            <TextField prefHeight="40.0" predWidth="400.0" propmtText="Search Questions..." />
+            <Label text="04/2024   14:19PM" textFill="WHITE" />
+            <!-- Profile Picture Goes Here-->
+          </children>
+        </HBox>
+
+        <HBox>
+          <children>
+            <!-- Profile Picture Goes Here-->
+            <VBox alignment="CENTER_LEFT" spacing="10.0">
+              <children>
+                <Label text="Welcome Back!" textFill="WHITE" italic="true" size="16.0" />
+                <Label text="BreadPriest" textFill="WHITE" size="24.0" />
+                <HBox>
+                  <children>
+                    <Label text="🔥 4" textFill="WHITE" />
+                    <Label
+                      style="-fx-background-color: #3b3b54; -fx-padding: 2 10; -fx-background-radius: 5;"
+                      text="Student" textFill="WHITE" />
+                  </children>
+                </HBox>
+              </children>
+            </VBox>
+          </children>
+        </HBox>
       </children>
     </VBox>
   </center>
