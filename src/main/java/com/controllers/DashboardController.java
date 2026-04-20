@@ -10,6 +10,7 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 
+//This will be the Dashboard screen
 public class DashboardController {
 
     @FXML
@@ -56,18 +57,19 @@ public class DashboardController {
 
     @FXML
     private void goToAllQuestions(ActionEvent event) throws IOException {
-        //App.setRoot("allquestions"); // or whatever screen you want
-    }
-
-    @FXML
-    private void Logout(ActionEvent event) throws IOException {
-        //App.setRoot("logout"); // or whatever screen you want
+        //App.setRoot("questions");
     }
 
     @FXML
     private void goToAddQuestion(ActionEvent event) throws IOException {
        //App.setRoot("addquestion");
     }
+    
+    @FXML
+    private void Logout(ActionEvent event) throws IOException {
+        //App.setRoot("logout");
+    }
+
 
     private void setDateTime() {
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern(("yyyy-MM-dd HH:mm:ss"));

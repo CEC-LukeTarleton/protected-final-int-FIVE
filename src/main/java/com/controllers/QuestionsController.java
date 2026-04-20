@@ -8,7 +8,8 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 
-public class questionAppController {
+//This will be AllQuestions
+public class QuestionsController {
 
     @FXML
     private Button btnlogin;
