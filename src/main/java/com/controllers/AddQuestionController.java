@@ -1,0 +1,109 @@
+package com.controllers;
+
+import java.io.IOException;
+import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
+
+import com.techhelp.App;
+import com.model.Difficulty;
+import com.model.Language;
+import com.model.GoalTime;
+import com.model.Question;
+import com.model.Category;
+import com.model.Course;
+import javafx.event.ActionEvent;
+import javafx.fxml.FXML;
+import javafx.scene.*;
+import javafx.scene.control.*;
+
+public class AddQuestionController {
+    @FXML
+    private Button btnDelete;
+    @FXML
+    private Button btnSaveAsDraft;
+    @FXML
+    private Button btnPublish;
+
+    @FXML
+    private TextField txtQuestionTitle;
+    @FXML
+    private TextArea problemDescription;
+    @FXML
+    private TextArea solutionDescription;
+
+    @FXML
+    private ChoiceBox<Difficulty> difficulty;
+    @FXML
+    private ChoiceBox<Language> language;
+    @FXML
+    private ChoiceBox<GoalTime> goalTime;
+    @FXML
+    private ChoiceBox<Course> course;
+
+    @FXML
+    public void initialize() {
+        difficulty.getItems().setAll(Difficulty.values());
+        language.getItems().setAll(Language.values());
+        goalTime.getItems().setAll(GoalTime.values());
+        course.getItems().setAll(Course.values());
+
+        btnDelete.setOnAction(this::handleDelete);
+        btnSaveAsDraft.setOnAction(this::handleSaveAsDraft);
+        btnPublish.setOnAction(this::handlePublish);
+    }
+
+    private void handleDelete(ActionEvent event) {
+        clearFields();
+    }
+
+    private void handleSaveAsDraft(ActionEvent event) {
+        if (!validateInput()) {
+            return;
+        }
+        Question question = createQuestionFromInput();
+        System.out.println("Draft saved: " + question);
+
+        clearFields();
+    }
+
+    private void handlePublish(ActionEvent event) {
+        if (!validateInput()) {
+            return;
+        }
+        Question question = createQuestionFromInput();
+        // Publish question
+        System.out.println("Question published: " + question);
+        clearFields();
+    }
+
+    private Question createQuestionFromInput() {
+        return new Question("DefaultUser",
+                txtQuestionTitle.getText(),
+                problemDescription.getText(),
+                null,
+                language.getValue(),
+                goalTime.getValue(),
+                difficulty.getValue(),
+                "N/A",
+                false,
+                course.getValue(),
+                null,
+                null);
+    }
+
+    private boolean validateInput() {
+        return !txtQuestionTitle.getText().isEmpty() &&
+                difficulty.getValue() != null &&
+                language.getValue() != null;
+    }
+
+    private void clearFields() {
+        txtQuestionTitle.clear();
+        problemDescription.clear();
+        solutionDescription.clear();
+        difficulty.setValue(null);
+        language.setValue(null);
+        goalTime.setValue(null);
+        course.setValue(null);
+    }
+}

@@ -1,89 +1,78 @@
 package com.controllers;
 
 import java.io.IOException;
-import java.time.format.DateTimeFormatter;
 
+import com.model.User;
 import com.techhelp.App;
 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.control.TextField;
 
-//This will be the Dashboard screen
 public class DashboardController {
 
-    @FXML
-    private Label lblDateTime;
-    @FXML
-    private Label lblUsername;
-    @FXML
-    private Label lblRank;
-    @FXML
-    private Label lblLastQuestion;
-    @FXML
-    private Label lblProblemsSolved;
-    @FXML
-    private Label lblSolutionsAdded;
-
-    public void initialize() {
-        //setDateTime();
-        loadUserData();
-        loadDashboardData();
-    }
-
-    @FXML
-    private Button btnlogout;
-    @FXML
-    private Button btnAllQuestions;
-    @FXML
-    private Button btnAddQuestion;
-    @FXML
-    private Button btnHome;
-
-    @FXML
-    private Button btnlogin;
-
-    @FXML
-    private Button btnHome1;
+    private User currentUser;
 
     @FXML
     private Button btnDashBoard;
 
     @FXML
-    public void goToHome() throws IOException {
-        App.setRoot("home");
+    private Button btn_addQuestion;
+
+    @FXML
+    private Button btn_allQuestions;
+
+    @FXML
+    private Label userRole;
+
+    @FXML
+    private Label userStreak;
+
+    @FXML
+    private Label username;
+
+    @FXML
+    private Button btnlogout;
+
+    @FXML
+    private TextField questionINFO;
+
+    @FXML
+    void goToAddQuestion(ActionEvent event) {
+
     }
 
     @FXML
-    private void goToAllQuestions(ActionEvent event) throws IOException {
-        //App.setRoot("questions");
+    void goToAllQuestions(ActionEvent event) {
+
     }
 
     @FXML
-    private void goToAddQuestion(ActionEvent event) throws IOException {
-       //App.setRoot("addquestion");
+    void goToDashboard(ActionEvent event) {
+
     }
-    
+
     @FXML
-    private void Logout(ActionEvent event) throws IOException {
-        //App.setRoot("logout");
+    void goToLogin(ActionEvent event) throws IOException {
+        App.setRoot("login"); //maybe this should do smth else? idk what 
+
+
     }
 
+    public void setUser(User user) {
 
-    private void setDateTime() {
-        DateTimeFormatter formatter = DateTimeFormatter.ofPattern(("yyyy-MM-dd HH:mm:ss"));
-        //lblDateTime.setText(LocalDateTime.now().format(formatter));
-    }
+        this.currentUser = user;
 
-    private void loadUserData() {
-        // lblUsername.setText("BreadPriest"); // Replace with actual username
-        // lblRank.setText("🔥4 Student"); // Replace with actual rank
-    }
+        // Update UI here
+        username.setText(user.getUsername());
+        
+        String streak = String.valueOf(user.getStreak());
+        userStreak.setText(streak);
 
-    private void loadDashboardData() {
-        // lblLastQuestion.setText("Bubble Sorting Practice"); // Replace with actual last question
-        // lblProblemsSolved.setText("10"); // Replace with actual number of problems solved
-        // lblSolutionsAdded.setText("5"); // Replace with actual number of solutions added
+        String role = String.valueOf(user.getRole());
+        userRole.setText(role);
+
     }
 }

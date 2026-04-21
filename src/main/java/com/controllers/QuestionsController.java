@@ -8,7 +8,7 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 
-//This will be AllQuestions
+//This will be the AllQuestions
 public class QuestionsController {
 
     @FXML

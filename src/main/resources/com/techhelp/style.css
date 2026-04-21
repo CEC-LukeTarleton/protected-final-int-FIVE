@@ -1,7 +1,7 @@
 @font-face {
     font-family: "PtCaption";
     src: url('fonts/PTSerifCaption-Regular.ttf') format(regular),
-         url('fonts/PTSerifCaption-Italic.ttf') format(italic);
+        url('fonts/PTSerifCaption-Italic.ttf') format(italic);
     font-weight: normal;
     font-style: normal;
     font-display: swap;
@@ -11,7 +11,7 @@
 @font-face {
     font-family: "Witt";
     src: url('fonts/Wittgenstein-VariableFont_wght.ttf') format(regular),
-         url('fonts/Wittgenstein-Italic-VariableFont_wght.ttf') format(italic);
+        url('fonts/Wittgenstein-Italic-VariableFont_wght.ttf') format(italic);
     font-weight: normal;
     font-style: normal;
     font-display: swap;
@@ -25,9 +25,31 @@
 }
 
 .button {
-    -fx-radius: 20;
+    -fx-radius: 16;
+    -fx-text-color: white;
     -fx-background-color: #1A1B2B;
     -fx-font-family: "PtCaption";
+    -transition-duration: 0.4s;
+}
+
+.button-hover {
+    -fx-background-color: #ADDBDF;
+    -fx-text-color: #2C2C2C;
+}
+
+
+.toggle-button: before {
+    -fx-radius: 16;
+    -fx-background-color: #2C2C2C;
+    -fx-text-color: white;
+}
+
+.toggle-button {
+    -fx-radius: 16;
+    -fx-background-color: #ADDBDF;
+    -fx-text-color: #2C2C2C;
+    -fx-font-family: "PtCaption";
+    -transition-duration: 0.4s;
 }
 
 /*Login Background */
@@ -153,3 +175,4 @@
     -fx-border-width: 0 0 1 0;
     -fx-text-fill: white;
 }
+

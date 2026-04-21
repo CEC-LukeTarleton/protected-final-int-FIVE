@@ -9,6 +9,7 @@ import javafx.scene.Scene;
 import javafx.scene.control.Label;
 import javafx.stage.Stage;
 
+<<<<<<< HEAD
 public class UserInfoController {
 
     // Profile Header Labels
@@ -20,6 +21,10 @@ public class UserInfoController {
     @FXML private Label detailEmail;
     @FXML private Label detailDOB;
     @FXML private Label detailUSCID;
+=======
+//This will be the userInfo panel
+public class UserInfoController {
+>>>>>>> 1432cd0f281fbb0643421b12e71ec31771cbcc98
 
     @FXML
     public void initialize() {
