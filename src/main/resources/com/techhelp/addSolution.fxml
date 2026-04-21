@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.shape.Line?>
+<?import javafx.scene.text.Text?>
+
+
+<Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="461.0" prefWidth="637.0" style="-fx-background-color: #000000;" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1">
+   <children>
+      <Pane layoutX="14.0" layoutY="18.0" prefHeight="422.0" prefWidth="119.0" style="-fx-background-color: #2A2F4B;">
+         <children>
+            <Text fill="WHITE" layoutX="14.0" layoutY="108.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Dashboard" wrappingWidth="90.23202514648438" />
+            <ImageView fitHeight="58.0" fitWidth="61.0" layoutX="34.0" layoutY="14.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@images/Logo.png" />
+               </image>
+            </ImageView>
+            <Line endX="105.19999694824219" endY="80.80000305175781" layoutX="-5.0" layoutY="1.0" startX="21.999988555908203" startY="80.80000305175781" stroke="WHITE" strokeWidth="0.2" />
+            <Text fill="WHITE" layoutX="14.0" layoutY="144.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Questions" wrappingWidth="90.23202514648438" />
+            <Text fill="WHITE" layoutX="13.0" layoutY="178.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Add Questions" wrappingWidth="90.23202514648438" />
+            <Text fill="WHITE" layoutX="14.0" layoutY="387.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Logout" wrappingWidth="90.23202514648438" />
+         </children>
+      </Pane>
+      <Pane layoutX="145.0" layoutY="84.0" prefHeight="171.0" prefWidth="197.0" style="-fx-background-color: #2A2F4B;">
+         <children>
+            <TextField layoutY="8.0" promptText="type " text="Problem Descirption:" />
+         </children>
+      </Pane>
+      <Pane layoutX="145.0" layoutY="261.0" prefHeight="179.0" prefWidth="197.0" style="-fx-background-color: #2A2F4B;" />
+      <Pane layoutX="356.0" layoutY="84.0" prefHeight="171.0" prefWidth="197.0" style="-fx-background-color: #2A2F4B;" />
+      <Pane layoutX="356.0" layoutY="261.0" prefHeight="179.0" prefWidth="197.0" style="-fx-background-color: #2A2F4B;" />
+      <Label layoutX="145.0" layoutY="14.0" text="Create New Solution" textFill="WHITE" />
+      <Pane layoutX="145.0" layoutY="39.0" prefHeight="31.0" prefWidth="408.0" style="-fx-background-color: #2A2F4B;">
+         <children>
+            <Label layoutX="22.0" layoutY="9.0" prefHeight="17.0" prefWidth="269.0" text="Question Title: Example Question #1272893" textFill="WHITE" />
+         </children>
+      </Pane>
+      <Label layoutX="411.0" layoutY="14.0" text="04/05/2026" textFill="WHITE" />
+      <Label layoutX="493.0" layoutY="14.0" text="14:19PM" textFill="WHITE" />
+   </children>
+</Pane>
