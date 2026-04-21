@@ -175,3 +175,6 @@
     -fx-border-width: 0 0 1 0;
     -fx-text-fill: white;
 }
+.mygridStyle Line {
+    -fx-stroke: white;
+}
