@@ -38,7 +38,7 @@
 }
 
 
-.toggle-button: before {
+.toggle-button::before {
     -fx-radius: 16;
     -fx-background-color: #2C2C2C;
     -fx-text-color: white;
@@ -175,4 +175,3 @@
     -fx-border-width: 0 0 1 0;
     -fx-text-fill: white;
 }
-
