@@ -9,8 +9,6 @@ import com.techhelp.App;
 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.scene.*;
-
 import com.model.Question;
 import com.model.Solution;
 import com.model.User;
@@ -51,7 +49,6 @@ public class AddSolutionController implements Initializable {
         }
 
         // Logic to add solution to the current question would go here
-        
         System.out.println("Solution saved!");
         App.setRoot("Dashboard");
     }

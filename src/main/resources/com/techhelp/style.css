@@ -1,7 +1,7 @@
 @font-face {
     font-family: "PtCaption";
-    src: url('fonts/PTSerifCaption-Regular.ttf') format(regular),
-        url('fonts/PTSerifCaption-Italic.ttf') format(italic);
+    src: url('./fonts/PTSerifCaption-Regular.ttf') format(regular),
+        url('./fonts/PTSerifCaption-Italic.ttf') format(italic);
     font-weight: normal;
     font-style: normal;
     font-display: swap;
@@ -20,6 +20,7 @@
 
 /*Root/Body Backgound */
 .root {
+    -fx-font-family: "PtCaption";
     -fx-background-color: #1A1B2B;
     -fx-inner-border: transparent;
 }
@@ -52,12 +53,21 @@
     -transition-duration: 0.4s;
 }
 
-.text-field {}
+.text {
+    -fx-font-family: "PtCaption";
+}
 
-.text-field:focused
+.text-field {
+    -fx-font-family: "PtCaption";
+}
+
+.text-field:focused {
+    -fx-font-family: "PtCaption";
+}
 
 /*Login Background */
 .login-container {
+    -fx-font-family: "PtCaption";
     -fx-width: 340px;
     -fx-padding: 30 25 30 25;
     -fx-background: #2A2F4B;
@@ -68,6 +78,7 @@
 
 /* Page Title */
 .header-title {
+    -fx-font-family: "PtCaption";
     -fx-text-color: #ffffff;
     -fx-font-size: 20px;
     -fx-font-weight: 500;
@@ -76,6 +87,7 @@
 /* Input Fields */
 .text-field,
 .password-field {
+    -fx-font-family: "PtCaption";
     -fx-width: 100%;
     -fx-padding: 10px;
     -fx-border: none;
@@ -90,6 +102,7 @@
 /* Focus Effect */
 .text-field:focused,
 .password-field:focused {
+    -fx-font-family: "PtCaption";
     -fx-background-color: #343766;
     -fx-border-color: #ADDBDF;
     -fx-border-radius: 10;
@@ -98,11 +111,13 @@
 
 /* Placeholder Text in textbox */
 .text-field input::placeholder {
+    -fx-font-family: "PtCaption";
     -fx-color: #b0b3d6;
 }
 
 /* Primary Button (Log In Button) */
 .login-btn {
+    -fx-font-family: "PtCaption";
     -fx-width: 100%;
     -fx-padding: 10px;
     -fx-border: none;
@@ -123,16 +138,17 @@
 .signup-btn {
     -fx-margin-top: 10px;
     -fx-padding: 8px 15px;
-    -fx-border-radius: 20px;
+    -fx-border-radius: 15px;
     -fx-background-color: #3A627A;
     -fx-border: none;
     -fx-color: #242631;
+    -fx-text-color: black;
     -fx-cursor: pointer;
     -fx-transition: 0.3s;
 }
 
 .signup-btn:hover {
-    -fx-background-color: #3A627A;
+    -fx-background-color: #ADDBDF;
 }
 
 /* Subtitle (select role) */

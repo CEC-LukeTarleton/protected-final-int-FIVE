@@ -18,7 +18,7 @@
   <children>
       <Pane prefHeight="1413.0" prefWidth="1880.0" style="-fx-background-color: #1a1b2b;">
          <children>
-            <Pane id="dashboard blob" layoutX="9.0" layoutY="59.0" prefHeight="678.0" prefWidth="196.0" style="-fx-background-color: #2A2F4B; -fx-background-radius: 20;" styleClass="button">
+            <Pane id="dashboard blob" layoutX="9.0" layoutY="59.0" prefHeight="678.0" prefWidth="196.0" style="-fx-background-color: #2A2F4B; -fx-background-radius: 20;">
                <children>
                   <Button fx:id="btnDashBoard" layoutX="8.0" layoutY="91.0" mnemonicParsing="false" onAction="#goToDashboard" prefWidth="168.0" style="-fx-background-color: transparent;" text="Dashboard" textFill="WHITE">
                      <font>
