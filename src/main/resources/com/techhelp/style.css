@@ -52,6 +52,10 @@
     -transition-duration: 0.4s;
 }
 
+.text-field {}
+
+.text-field:focused
+
 /*Login Background */
 .login-container {
     -fx-width: 340px;
@@ -116,7 +120,7 @@
 
 
 /* Secondary Button (Sign Up Button) */
-.singnup-btn {
+.signup-btn {
     -fx-margin-top: 10px;
     -fx-padding: 8px 15px;
     -fx-border-radius: 20px;
