@@ -32,9 +32,9 @@
       <children>
         <Button fx:id="btnStudent" onAction="#student" text="Student"/>
         <Button fx:id="btnEditor" onAction="#editor" text="Editor" textAlignment="CENTER"
-                          textFill="WHITE" />
+                                  textFill="WHITE" />
         <Button fx:id="btnUser" alignment="CENTER" contentDisplay="CENTER" onAction="#user"
-                          text="User" textAlignment="CENTER" />
+                                  text="User" textAlignment="CENTER" />
       </children>
     </HBox>
     <!-- User type selection for signning up for a account -->
@@ -48,9 +48,9 @@
     <VBox alignment="TOP_CENTER" prefHeight="124.0" prefWidth="201.0">
       <children>
         <Button fx:id="btnUser1" onAction="#user" prefHeight="64.0" prefWidth="158.0"
-                          styleClass="singnup-btn" text="Sign Up" />
+                                  styleClass="signup-btn" text="Sign Up" />
         <Button fx:id="btnUser11" onAction="#user" prefHeight="54.0" prefWidth="97.0"
-                          styleClass="login-btn" text="Login" />
+                                  styleClass="login-btn" text="Login" />
       </children>
     </VBox>
   </children>
