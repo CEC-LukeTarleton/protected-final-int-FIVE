@@ -248,6 +248,12 @@ public class QuestionApplication {
             System.out.println("Question not found.");
             return null;
         }
+       
+        if (currentUser != null) {
+            currentUser.incrementQuestionsViewed();
+            DataWriter.saveUsers(); // save viewed question.
+        }
+        
 
         question.displayFull();
         return question;
@@ -341,7 +347,15 @@ public class QuestionApplication {
             solution = new Solution(content, username, language, difficulty, 0, sections);
         }
         currQuestion.getSolutions().add(solution);
+        
+        if (currentUser != null) {
+            currentUser.incrementSolutionsAdded(); //increment the number of solutions added by the user
+            DataWriter.saveUsers();
+        }
+       
         DataWriter.saveQuestions();
+
+        
     }
 
     public void addSolution(Question currQuestion, String username, String content, Language language, Difficulty difficulty,
@@ -483,4 +497,6 @@ public class QuestionApplication {
             System.out.println("Great Coding! Your daily streak is now: " + currentUser.getStreak());
         }
     }
+
+
 }

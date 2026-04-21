@@ -30,8 +30,10 @@ public class DataWriter extends DataConstants {
             userJSON.put(USER_DOB, user.getDOB().toString());
             userJSON.put(USER_ROLE, user.getRole().toString());
             userJSON.put(USER_ID, user.getGenUUID().toString());
-            userJSON.put(USER_FAV_QUESTION, user.getFavoriteQuestions().toString());
+            userJSON.put(USER_FAV_QUESTION, user.getFavoriteQuestions());
             userJSON.put("streak", user.getStreak());
+            userJSON.put("questionsViewed", user.getQuestionsViewed());
+            userJSON.put("solutionsAdded", user.getSolutionsAdded());
 
             usersJSON.add(userJSON);
         }

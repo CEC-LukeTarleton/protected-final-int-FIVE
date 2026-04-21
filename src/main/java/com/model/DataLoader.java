@@ -43,7 +43,15 @@ public class DataLoader extends DataConstants {
                 Object streakObj = personJSON.get("streak");
                 int streak = (streakObj == null) ? 0 : ((Long) streakObj).intValue();
 
-                User user = new User(id, username, password, email, USCID, dob, role, streak);
+                Object questionsViewedCounter = personJSON.get("questionsViewed");
+                int questionsViewed = (questionsViewedCounter == null) ? 0 : ((Long) questionsViewedCounter).intValue();
+
+                Object solutionsAddedCounter = personJSON.get("solutionsAdded");
+                int solutionsAdded = (solutionsAddedCounter == null) ? 0 : ((Long) solutionsAddedCounter).intValue();
+
+
+
+                User user = new User(id, username, password, email, USCID, dob, role, streak, questionsViewed, solutionsAdded);
                 users.add(user);
             }
 
