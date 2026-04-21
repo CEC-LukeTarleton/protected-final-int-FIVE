@@ -79,25 +79,6 @@ public class Question {
         this.comments = new ArrayList<>();
     }
 
-    public Question(Question question) {
-        this.username = question.username;
-        this.title = question.title;
-        this.description = question.description;
-        this.category = question.category;
-        this.language = question.language;
-        this.goalTime = question.goalTime;
-        this.difficulty = question.difficulty;
-        this.source = question.source;
-        this.validCompany = question.validCompany;
-        this.course = question.course;
-        this.id = question.id;
-
-        // Initalized creation of array list
-        this.solutions = new ArrayList<>(question.solutions);
-        this.sections = new ArrayList<>(question.sections);
-        this.comments = new ArrayList<>(question.comments);
-    }
-
     // Getter Methods for Question attributes
     /**
      * Gets the title of the question.
