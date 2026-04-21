@@ -6,6 +6,7 @@ import com.techhelp.App;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.*;
+import javafx.scene.control.*;
 
 //This will be the Dashboard screen
 public class DashboardController {
