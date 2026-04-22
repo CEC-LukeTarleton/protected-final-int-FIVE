@@ -19,7 +19,7 @@ public class App extends Application {
     @Override
     public void start(Stage stage) throws IOException {
         // Load inital FXML file - Login Screen
-        Parent root = loadFXML("Login");
+        Parent root = loadFXML("login");
         // Set window size
         scene = new Scene(root, 800, 600);
         // Apply CSS
