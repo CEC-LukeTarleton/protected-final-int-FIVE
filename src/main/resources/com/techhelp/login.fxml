@@ -1,35 +1,39 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import java.net.URL?>
-<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.PasswordField?>
 <?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.shape.Line?>
 <?import javafx.scene.text.Font?>
 
-<VBox alignment="CENTER" prefHeight="482.0" prefWidth="449.0" spacing="20.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.controllers.LoginController">
-  <padding>
-    <Insets bottom="25.0" left="25.0" right="25.0" top="25.0"/>
-  </padding>
-  <children>
-    <VBox prefHeight="200.0" prefWidth="100.0"/>
-    <VBox fx:id="loginBox" alignment="CENTER" spacing="10.0" styleClass="login-container">
-      <Label prefHeight="24.0" prefWidth="55.0" style="-fx-font-size: 20px; -fx-font-weight: bold;" styleClass="header-title" text="Login" textFill="WHITE">
-        <font>
-          <Font name="Serif Regular" size="38.0"/>
-        </font>
-      </Label>
-      <Line endX="100.0" startX="-100.0" stroke="WHITE"/>
-      <TextField fx:id="txtUserName" maxWidth="200" promptText="Enter Username" styleClass="input-group"/>
-      <PasswordField fx:id="txtPassWord" maxWidth="200" promptText="Enter Password" styleClass="input-group"/>
-      <Button fx:id="btnlogin" alignment="CENTER" onAction="#login" prefHeight="92.0" prefWidth="142.0" styleClass="login-btn" text="Login"/>
-      <Button fx:id="btnSignUp" onAction="#signUp" prefHeight="84.0" prefWidth="122.0" styleClass="signup-btn" text="SignUp" textOverrun="WORD_ELLIPSIS"/>
-    </VBox>
-  </children>
-  <stylesheets>
-    <URL value="@style.css"/>
-  </stylesheets>
-</VBox>
+
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="1080.0" prefWidth="1920.0" stylesheets="@style.css" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1">
+   <children>
+      <VBox alignment="CENTER" layoutX="579.0" layoutY="138.0" prefHeight="809.0" prefWidth="765.0" spacing="20.0" style="-fx-background-color: #2A2F4B; -fx-background-radius: 25;" AnchorPane.bottomAnchor="90.0" AnchorPane.leftAnchor="580.0" AnchorPane.rightAnchor="580.0" AnchorPane.topAnchor="90.0">
+         <children>
+            <VBox prefHeight="200.0" prefWidth="100.0" />
+            <VBox fx:id="loginBox" alignment="CENTER" spacing="10.0" styleClass="login-container">
+               <children>
+                  <Label prefHeight="24.0" prefWidth="55.0" style="-fx-font-size: 20px; -fx-font-weight: bold;" styleClass="header-title" text="Login" textFill="WHITE">
+                     <font>
+                        <Font name="Serif Regular" size="38.0" />
+                     </font>
+                  </Label>
+                  <Line endX="100.0" startX="-100.0" stroke="WHITE" />
+                  <TextField fx:id="txtUserName" maxWidth="200" promptText="Enter Username" styleClass="inputField" stylesheets="@style.css" />
+                  <PasswordField fx:id="txtPassWord" maxWidth="200" promptText="Enter Password" styleClass="inputField" stylesheets="@style.css" />
+                  <Button fx:id="btnlogin" alignment="CENTER" onAction="#login" prefHeight="92.0" prefWidth="142.0" styleClass="login-btn" text="Login" />
+                  <Button fx:id="btnSignUp" onAction="#signUp" prefHeight="84.0" prefWidth="122.0" styleClass="signup-btn" text="Register" textOverrun="WORD_ELLIPSIS" />
+               </children>
+            </VBox>
+         </children>
+         <stylesheets>
+            <URL value="@style.css" />
+         </stylesheets>
+      </VBox>
+   </children>
+</AnchorPane>
