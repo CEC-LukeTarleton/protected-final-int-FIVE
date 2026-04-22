@@ -33,10 +33,6 @@
     -transition-duration: 0.4s;
 }
 
-.button-hover {
-    -fx-background-color: #ADDBDF;
-    -fx-text-color: #2C2C2C;
-}
 
 
 .toggle-button::before {
@@ -195,6 +191,7 @@
     -fx-border-width: 0 0 1 0;
     -fx-text-fill: white;
 }
+
 .mygridStyle Line {
     -fx-stroke: white;
 }
