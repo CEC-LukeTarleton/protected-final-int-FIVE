@@ -10,14 +10,10 @@ import com.techhelp.App;
 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
-import javafx.scene.Parent;
-import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
-import javafx.stage.Stage;
 
 // This will match the Login screen
 public class LoginController implements Initializable {
@@ -67,32 +63,14 @@ public class LoginController implements Initializable {
             return;
         }
 
-        //this essentially loads the dashboard controller into the variable 'controller', then that passes the current user into  
-        //dashboard, so that the current user's name can be displayed in the actually app, as well as all their information.
-        
-        //^^^^^ we will probably need this everywhere, now that i think about it.
-        
-        FXMLLoader loader = new FXMLLoader(App.class.getResource("Dashboard.fxml"));
-        Parent root = loader.load();
-
-        // Get controller
-        DashboardController controller = loader.getController();
-
-        // Pass user 👇
-        controller.setUser(enteredUser);
-
-        // Switch scene
-        Stage stage = (Stage) btnlogin.getScene().getWindow();
-        stage.setScene(new Scene(root));
-        stage.show();
-        App.setRoot("Dashboard"); // Swaps to dashboard when success
+        App.setRoot("Dashboard");
 
     }
 
     @FXML
     void signUp(ActionEvent event) throws IOException {
         System.out.println("Sign Up Clicked");
-        App.setRoot("dashboard");
+        App.setRoot("signUp");
     }
 
     /*
@@ -100,7 +78,7 @@ public class LoginController implements Initializable {
      */
     @FXML
     void Home(ActionEvent event) throws IOException {
-        App.setRoot("home"); // or whatever screen you want
+        App.setRoot("Dashboard"); // or whatever screen you want
     }
 
     /*
