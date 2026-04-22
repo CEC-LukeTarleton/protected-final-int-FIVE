@@ -7,14 +7,13 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-
-<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="612.0" prefWidth="1021.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
+<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="612.0" prefWidth="1021.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1">
    <children>
       <Pane prefHeight="613.0" prefWidth="947.0" style="-fx-background-color: #1A1B2B;">
          <children>
             <Pane layoutX="14.0" layoutY="25.0" prefHeight="477.0" prefWidth="173.0" style="-fx-background-color: #2A2F4B; -fx-background-radius: 10;" stylesheets="@style.css">
                <children>
-                  <Button layoutX="31.0" layoutY="46.0" mnemonicParsing="false" prefHeight="47.0" prefWidth="112.0" style="-fx-background-color: #2A2F4B20;" text="Dashboard" textFill="#fff8f8">
+                  <Button layoutX="31.0" layoutY="46.0" mnemonicParsing="false" prefHeight="47.0" prefWidth="112.0" style="-fx-background-color: #2A2F4B20;" text="Dashboard" textFill="WHITE">
                      <font>
                         <Font size="18.0" />
                      </font>
@@ -44,7 +43,7 @@
                         <Font size="24.0" />
                      </font>
                   </Label>
-                  <Label layoutX="166.0" layoutY="6.0" prefHeight="35.0" prefWidth="78.0" text="(required)" textFill="#e19c00">
+                  <Label layoutX="166.0" layoutY="6.0" prefHeight="35.0" prefWidth="78.0" text="(required)" textFill="#ee9f00">
                      <font>
                         <Font size="18.0" />
                      </font>
@@ -174,4 +173,3 @@
       </Pane>
    </children>
 </VBox>
-
