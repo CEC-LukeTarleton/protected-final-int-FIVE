@@ -51,7 +51,8 @@ public class DashboardController {
     private Label username;
 
     @FXML
-    void goToAddQuestion(ActionEvent event) {
+    void goToAddQuestion(ActionEvent event) throws IOException {
+        App.setRoot("addQuestion");
 
     }
 
