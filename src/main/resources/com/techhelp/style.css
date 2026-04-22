@@ -81,56 +81,36 @@
 }
 
 /* Input Fields */
-.text-field,
-.password-field {
-    -fx-font-family: "PtCaption";
-    -fx-width: 100%;
-    -fx-padding: 10px;
-    -fx-border: none;
-    -fx-border-radius: 6px;
-    -fx-background: #2a2d4d;
-    -fx-color: #ffffff;
-    -fx-font-size: 14px;
-    -fx-outline: none;
+.inputField {
+    -fx-font-family: 'PtCaption';
+    -fx-background-color: #1A1B2B;
+    -fx-background-radius: 15;
+    -fx-font-size: 20;
+    -fx-text-alignment: CENTER LEFT;
+    -fx-text-color: #A8A9CB;
+    -fx-pref-width: 350;
+    -fx-pref-height: 50;
+    -fx-font-style: italic;
     -fx-transition: 0.3s;
 }
 
 /* Focus Effect */
-.text-field:focused,
-.password-field:focused {
+.inputField::focused {
     -fx-font-family: "PtCaption";
     -fx-background-color: #343766;
     -fx-border-color: #ADDBDF;
-    -fx-border-radius: 10;
-    -fx-border-width: 1;
 }
 
-/* Placeholder Text in textbox */
-.text-field input::placeholder {
-    -fx-font-family: "PtCaption";
-    -fx-color: #b0b3d6;
-}
-
-/* Primary Button (Log In Button) */
 .login-btn {
-    -fx-font-family: "PtCaption";
-    -fx-width: 100%;
-    -fx-padding: 10px;
-    -fx-border: none;
-    -fx-border-radius: 6px;
-    -fx-background: #ADDBDF;
-    -fx-color: black;
-    -fx-font-weight: bold;
-    -fx-cursor: pointer;
-    -fx-transition: 0.3s;
+    -fx-font-family: 'PtCaption';
+
 }
 
 .login-btn:hover {
     -fx-background-color: #7fb0ae;
+
 }
 
-
-/* Secondary Button (Sign Up Button) */
 .signup-btn {
     -fx-margin-top: 10px;
     -fx-padding: 8px 15px;
@@ -147,17 +127,6 @@
     -fx-background-color: #ADDBDF;
 }
 
-/* Subtitle (select role) */
-.sub-text {
-    -fx-text-fill: #cfd2ff;
-    -fx-font-size: 12px;
-}
-
-/* Subtitle (select role) */
-.sub-text {
-    -fx-text-fill: #cfd2ff;
-    -fx-font-size: 12px;
-}
 
 /* Role Buttons */
 .role-btn {
@@ -177,12 +146,9 @@
     -fx-color: white;
 }
 
-/**
-* Added style for seperator line between the login and login textbox
-*/
-.separator-line {
-    -fx-stroke: #ffffff;
-    -fx-opacity: 0.5;
+.line {
+    -fx-stroke: #ADDBDF;
+    -fx-opacity: 1;
 }
 
 .underline-input {
