@@ -84,6 +84,10 @@ public class QuestionApplication {
         return false;
     }
 
+    public User getCurrentUser() {
+        return this.currentUser;
+    }
+
     // Question search methods
     public ArrayList<Question> findQuestionByTitle(String title) {
         searchResults = QuestionList.getInstance().findQuestionByTitle(title);
