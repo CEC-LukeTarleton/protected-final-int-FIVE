@@ -1,28 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.Point3D?>
+<?import java.net.URL?>
+<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
-<?import javafx.scene.layout.ColumnConstraints?>
-<?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.Pane?>
-<?import javafx.scene.layout.RowConstraints?>
-<?import javafx.scene.shape.Line?>
+<?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 <?import javafx.scene.text.Text?>
 
-<GridPane xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.controllers.DashboardController">
-   <columnConstraints>
-      <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" />
-   </columnConstraints>
-   <rowConstraints>
-      <RowConstraints minHeight="10.0" vgrow="SOMETIMES" />
-   </rowConstraints>
-   <children>
-      <Pane prefHeight="1080.0" prefWidth="1920.0" style="-fx-background-color: #1a1b2b;">
+<VBox alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="1080.0" prefWidth="1920.0" spacing="20.0" style="-fx-background-color: #24263A;" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.controllers.DashboardController">
+  <children>
+      <Pane prefHeight="1413.0" prefWidth="1880.0" style="-fx-background-color: #1a1b2b;">
          <children>
             <Pane id="dashboard blob" layoutX="9.0" layoutY="59.0" prefHeight="678.0" prefWidth="196.0" style="-fx-background-color: #2A2F4B; -fx-background-radius: 20;">
                <children>
@@ -31,17 +23,17 @@
                         <Font size="26.0" />
                      </font>
                   </Button>
-                  <Button fx:id="btn_allQuestions" layoutX="8.0" layoutY="153.0" mnemonicParsing="false" onAction="#goToAllQuestions" prefWidth="168.0" style="-fx-background-color: transparent;" text="Questions" textFill="WHITE">
+                  <Button fx:id="btn_allQuestions" contentDisplay="CENTER" layoutX="8.0" layoutY="153.0" mnemonicParsing="false" onAction="#goToAllQuestions" prefWidth="168.0" style="-fx-background-color: transparent;" text="Questions" textFill="WHITE">
                      <font>
                         <Font size="26.0" />
                      </font>
                   </Button>
-                  <Button fx:id="btn_addQuestion" layoutX="4.0" layoutY="237.0" mnemonicParsing="false" onAction="#goToAddQuestion" prefHeight="48.0" prefWidth="192.0" style="-fx-background-color: #3A627A;" text="+ Add Question      " textFill="WHITE">
+                  <Button fx:id="btn_addQuestion" contentDisplay="CENTER" layoutX="4.0" layoutY="237.0" mnemonicParsing="false" onAction="#goToAddQuestion" prefHeight="48.0" prefWidth="192.0" style="-fx-background-color: #3A627A;" text="+ Add Question      " textFill="WHITE">
                      <font>
                         <Font size="24.0" />
                      </font>
                   </Button>
-                  <Button fx:id="btnlogout" layoutX="11.0" layoutY="614.0" mnemonicParsing="false" onAction="#goToLogin" prefWidth="168.0" style="-fx-background-color: transparent;" text="Logout" textFill="WHITE">
+                  <Button fx:id="btnlogout" contentDisplay="CENTER" layoutX="11.0" layoutY="614.0" mnemonicParsing="false" onAction="#goToLogin" prefWidth="168.0" style="-fx-background-color: transparent;" text="Logout" textFill="WHITE">
                      <font>
                         <Font size="26.0" />
                      </font>
@@ -69,29 +61,29 @@
                         <Font name="PT Serif Caption Italic" size="24.0" />
                      </font>
                   </Text>
-                  <Label fx:id="username" layoutX="75.0" layoutY="44.0" prefHeight="18.0" prefWidth="503.0" style="-fx-font-size: 48;" text="Label" textFill="#e9e7f1">
+                  <Label fx:id="username" layoutX="75.0" layoutY="54.0" prefHeight="18.0" prefWidth="163.0" text="Label" textFill="#e9e7f1">
                      <font>
-                        <Font name="System Bold" size="39.0" />
+                        <Font name="System Bold" size="40.0" />
                      </font>
                   </Label>
-                  <Label fx:id="userStreak" layoutX="93.0" layoutY="111.0" prefHeight="18.0" prefWidth="163.0" style="-fx-font-size: 35;" text="Label" textFill="#e9e7f1">
+                  <Label fx:id="userStreak" layoutX="87.0" layoutY="108.0" prefHeight="18.0" prefWidth="163.0" text="Label" textFill="WHITE">
                      <font>
-                        <Font size="31.0" />
+                        <Font size="35.0" />
                      </font>
                   </Label>
-                  <Label fx:id="userRole" alignment="CENTER" layoutX="198.0" layoutY="117.0" prefHeight="34.0" prefWidth="150.0" style="-fx-background-color: #3a627a; -fx-background-radius: 10; -fx-font-size: 28;" text="Label" textFill="WHITE">
+                  <Label fx:id="userRole" alignment="CENTER" layoutX="182.0" layoutY="113.0" prefHeight="34.0" prefWidth="150.0" style="-fx-background-color: #3a627a; -fx-background-radius: 10;" text="Label" textFill="WHITE">
                      <font>
                         <Font size="28.0" />
                      </font>
                   </Label>
-                  <ImageView fitHeight="45.0" fitWidth="34.0" layoutX="60.0" layoutY="113.0" pickOnBounds="true" preserveRatio="true">
+                  <ImageView fitHeight="45.0" fitWidth="34.0" layoutX="53.0" layoutY="113.0" pickOnBounds="true" preserveRatio="true">
                      <image>
                         <Image url="@images/fire%20emoji.png" />
                      </image>
                   </ImageView>
                </children>
             </Pane>
-            <Pane layoutX="280.0" layoutY="350.0" prefHeight="581.0" prefWidth="1576.0" style="-fx-background-color: #2a2f4b; -fx-background-radius: 35;">
+            <Pane layoutX="280.0" layoutY="350.0" prefHeight="680.0" prefWidth="1576.0" style="-fx-background-color: #2a2f4b; -fx-background-radius: 35;">
                <children>
                   <Pane layoutX="21.0" layoutY="18.0" prefHeight="206.0" prefWidth="582.0" style="-fx-background-color: #1A1B2B; -fx-background-radius: 15;">
                      <children>
@@ -106,7 +98,7 @@
                               <Font name="PT Serif Caption Italic" size="24.0" />
                            </font>
                         </Text>
-                        <Label fx:id="jumpBackInBtn" alignment="CENTER" layoutX="397.0" layoutY="111.0" onMouseClicked="#goToPrevQuestion" prefHeight="35.0" prefWidth="148.0" style="-fx-background-color: #3a627a; -fx-background-radius: 13;" text="Jump Back In --&gt;" textFill="WHITE">
+                        <Label alignment="CENTER" layoutX="397.0" layoutY="111.0" prefHeight="35.0" prefWidth="148.0" style="-fx-background-color: #3a627a; -fx-background-radius: 13;" text="Jump Back In --&gt;" textFill="WHITE">
                            <font>
                               <Font size="19.0" />
                            </font>
@@ -115,98 +107,32 @@
                   </Pane>
                   <Pane layoutX="21.0" layoutY="240.0" prefHeight="299.0" prefWidth="582.0" style="-fx-background-color: #1A1B2B; -fx-background-radius: 15;">
                      <children>
-                        <Text fill="WHITE" layoutX="19.0" layoutY="35.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Progress:" wrappingWidth="398.99438348331546">
+                        <Text fill="WHITE" layoutX="32.0" layoutY="35.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Progress:" wrappingWidth="398.99438348331546">
                            <font>
                               <Font name="PT Serif Caption Italic" size="24.0" />
                            </font>
                         </Text>
-                        <Pane layoutX="20.0" layoutY="49.0" prefHeight="94.0" prefWidth="538.0" style="-fx-background-color: #2C2F46; -fx-background-radius: 15;">
-                           <children>
-                              <Label fx:id="questionsViewedNumber" layoutX="275.0" layoutY="25.0" prefHeight="17.0" prefWidth="285.0" style="-fx-font-size: 30;" text="(Number)" textFill="WHITE">
-                                 <font>
-                                    <Font size="30.0" />
-                                 </font>
-                              </Label>
-                              <Text fill="#e9e7f1" layoutX="30.0" layoutY="55.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Questions Viewed:">
-                                 <font>
-                                    <Font size="30.0" />
-                                 </font>
-                              </Text>
-                           </children>
-                        </Pane>
-                        <Pane layoutX="20.0" layoutY="153.0" prefHeight="129.0" prefWidth="536.0" style="-fx-background-color: #2C2F46; -fx-background-radius: 15;">
-                           <children>
-                              <Label fx:id="solutionsAddedNumber" layoutX="275.0" layoutY="37.0" prefHeight="17.0" prefWidth="285.0" style="-fx-font-size: 30;" text="(Number)" textFill="WHITE">
-                                 <font>
-                                    <Font size="19.0" />
-                                 </font>
-                              </Label>
-                              <Text fill="#e9e7f1" layoutX="30.0" layoutY="65.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Solutions Added:">
-                                 <font>
-                                    <Font size="30.0" />
-                                 </font>
-                              </Text>
-                           </children>
-                        </Pane>
+                        <Label layoutX="29.0" layoutY="67.0" prefHeight="17.0" prefWidth="285.0" text="(Previous Question Details)" textFill="WHITE">
+                           <font>
+                              <Font size="19.0" />
+                           </font>
+                        </Label>
                      </children>
                   </Pane>
                   <Pane layoutX="755.0" layoutY="18.0" prefHeight="518.0" prefWidth="775.0" style="-fx-background-color: #1A1B2B; -fx-background-radius: 15;">
                      <children>
-                        <Pane layoutX="9.0" layoutY="22.0" prefHeight="488.0" prefWidth="758.0" style="-fx-background-color: #2C2F46; -fx-background-radius: 15;">
-                           <children>
-                              <Text fill="WHITE" layoutX="10.0" layoutY="40.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Questions You May Like..." wrappingWidth="398.99438348331546">
-                                 <font>
-                                    <Font name="PT Serif Caption Italic" size="24.0" />
-                                 </font>
-                              </Text>
-                              <Label layoutX="19.0" layoutY="90.0" text="(Question Details)" textFill="WHITE">
-                                 <font>
-                                    <Font size="19.0" />
-                                 </font>
-                              </Label>
-                              <Label layoutX="19.0" layoutY="200.0" text="(Question Details)" textFill="WHITE">
-                                 <font>
-                                    <Font size="19.0" />
-                                 </font>
-                              </Label>
-                              <Label layoutX="19.0" layoutY="300.0" text="(Question Details)" textFill="WHITE">
-                                 <font>
-                                    <Font size="19.0" />
-                                 </font>
-                              </Label>
-                              <Label layoutX="19.0" layoutY="415.0" text="(Question Details)" textFill="WHITE">
-                                 <font>
-                                    <Font size="19.0" />
-                                 </font>
-                              </Label>
-                              <Line endX="605.0" layoutX="152.0" layoutY="159.0" startX="-150.0" stroke="WHITE">
-                                 <rotationAxis>
-                                    <Point3D />
-                                 </rotationAxis>
-                              </Line>
-                              <Line endX="605.0" layoutX="152.0" layoutY="60.0" startX="-150.0" stroke="WHITE">
-                                 <rotationAxis>
-                                    <Point3D />
-                                 </rotationAxis>
-                              </Line>
-                              <Line endX="605.0" layoutX="152.0" layoutY="260.0" startX="-150.0" stroke="WHITE" />
-                              <Line endX="605.0" layoutX="152.0" layoutY="370.0" startX="-150.0" stroke="WHITE">
-                                 <rotationAxis>
-                                    <Point3D />
-                                 </rotationAxis>
-                              </Line>
-                              <Label fx:id="btn_viewQuestionBtn" alignment="CENTER" layoutX="591.0" layoutY="15.0" onMouseClicked="#goToAllQuestions" prefHeight="35.0" prefWidth="148.0" style="-fx-background-color: #3a627a; -fx-background-radius: 13;" text="View Questions..." textFill="#e9e7f1">
-                                 <font>
-                                    <Font name="System Bold" size="19.0" />
-                                 </font>
-                              </Label>
-                           </children>
-                        </Pane>
+                        <Pane layoutX="8.0" layoutY="9.0" prefHeight="501.0" prefWidth="759.0" style="-fx-background-color: #2C2F46; -fx-background-radius: 15;" />
                      </children>
                   </Pane>
                </children>
             </Pane>
          </children>
       </Pane>
-   </children>
-</GridPane>
+  </children>
+  <padding>
+    <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+  </padding>
+  <stylesheets>
+    <URL value="@style.css" />
+  </stylesheets>
+</VBox>

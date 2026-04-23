@@ -8,9 +8,9 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="876.0" prefWidth="1402.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1">
+<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="1080.0" prefWidth="1920.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1">
    <children>
-      <Pane fx:id="paneWithEverything" prefHeight="877.0" prefWidth="1402.0" style="-fx-background-color: #1A1B2B;">
+      <Pane prefHeight="1080.0" prefWidth="1920.0" style="-fx-background-color: #1A1B2B;">
          <children>
             <Pane layoutX="14.0" layoutY="25.0" prefHeight="496.0" prefWidth="173.0" style="-fx-background-color: #2A2F4B; -fx-background-radius: 10;" stylesheets="@style.css">
                <children>
@@ -37,7 +37,7 @@
                   <Separator layoutY="390.0" prefHeight="13.0" prefWidth="173.0" />
                </children>
             </Pane>
-            <Pane layoutX="228.0" layoutY="35.0" prefHeight="47.0" prefWidth="1143.0" style="-fx-background-color: #2A2F4B; -fx-background-radius: 10;">
+            <Pane layoutX="228.0" layoutY="35.0" prefHeight="47.0" prefWidth="1649.0" style="-fx-background-color: #2A2F4B; -fx-background-radius: 10;">
                <children>
                   <Label layoutX="14.0" layoutY="6.0" prefHeight="35.0" prefWidth="152.0" text="Question Title" textFill="WHITE">
                      <font>
@@ -56,7 +56,7 @@
                   </Label>
                </children>
             </Pane>
-            <Pane layoutX="229.0" layoutY="101.0" prefHeight="365.0" prefWidth="487.0" style="-fx-background-color: #24263A; -fx-background-radius: 10;">
+            <Pane layoutX="229.0" layoutY="101.0" prefHeight="365.0" prefWidth="1010.0" style="-fx-background-color: #24263A; -fx-background-radius: 10;">
                <children>
                   <Label layoutX="14.0" layoutY="14.0" text="Problem Description: " textFill="WHITE">
                      <font>
@@ -68,14 +68,14 @@
                         <Font size="18.0" />
                      </font>
                   </Label>
-                  <Button layoutX="328.0" layoutY="319.0" mnemonicParsing="false" prefHeight="39.0" prefWidth="152.0" style="-fx-background-color: #3A627A; -fx-background-radius: 10;" text="+ Add Section" textFill="WHITE">
+                  <Button layoutX="842.0" layoutY="307.0" mnemonicParsing="false" prefHeight="39.0" prefWidth="152.0" style="-fx-background-color: #3A627A; -fx-background-radius: 10;" text="+ Add Section" textFill="WHITE">
                      <font>
                         <Font size="18.0" />
                      </font>
                   </Button>
                </children>
             </Pane>
-            <Pane layoutX="778.0" layoutY="91.0" prefHeight="365.0" prefWidth="591.0" style="-fx-background-color: #24263A; -fx-background-radius: 10;">
+            <Pane layoutX="1282.0" layoutY="95.0" prefHeight="365.0" prefWidth="591.0" style="-fx-background-color: #24263A; -fx-background-radius: 10;">
                <children>
                   <Pane layoutX="6.0" layoutY="6.0" prefHeight="76.0" prefWidth="565.0" style="-fx-background-color: #1A1B2B; -fx-background-radius: 10;">
                      <children>
@@ -250,7 +250,7 @@
                   </Pane>
                </children>
             </Pane>
-            <Pane layoutX="229.0" layoutY="481.0" prefHeight="317.0" prefWidth="487.0" style="-fx-background-color: #24263A; -fx-background-radius: 10;">
+            <Pane layoutX="227.0" layoutY="502.0" prefHeight="490.0" prefWidth="729.0" style="-fx-background-color: #24263A; -fx-background-radius: 10;">
                <children>
                   <Label layoutX="14.0" layoutY="14.0" text="Solution: " textFill="WHITE">
                      <font>
@@ -264,7 +264,7 @@
                   </Label>
                </children>
             </Pane>
-            <Pane layoutX="778.0" layoutY="481.0" prefHeight="317.0" prefWidth="591.0" style="-fx-background-color: #24263A; -fx-background-radius: 10;">
+            <Pane layoutX="980.0" layoutY="497.0" prefHeight="496.0" prefWidth="897.0" style="-fx-background-color: #24263A; -fx-background-radius: 10;">
                <children>
                   <TextField layoutX="14.0" layoutY="14.0" prefHeight="27.0" prefWidth="171.0" promptText="Enter Code here...." style="-fx-background-color: #24263A20;">
                      <font>
@@ -273,17 +273,17 @@
                   </TextField>
                </children>
             </Pane>
-            <Button layoutX="1161.0" layoutY="821.0" mnemonicParsing="false" style="-fx-background-color: E19C00;" text="Save As Draft">
+            <Button layoutX="1626.0" layoutY="1002.0" mnemonicParsing="false" style="-fx-background-color: E19C00;" text="Save As Draft">
                <font>
                   <Font size="14.0" />
                </font>
             </Button>
-            <Button layoutX="1283.0" layoutY="821.0" mnemonicParsing="false" prefHeight="30.0" prefWidth="68.0" style="-fx-background-color: #18BE97;" text="Publish">
+            <Button layoutX="1748.0" layoutY="1002.0" mnemonicParsing="false" prefHeight="30.0" prefWidth="68.0" style="-fx-background-color: #18BE97;" text="Publish">
                <font>
                   <Font size="14.0" />
                </font>
             </Button>
-            <Button layoutX="1082.0" layoutY="821.0" mnemonicParsing="false" style="-fx-background-color: #CF0E52;" text="Delete">
+            <Button layoutX="1547.0" layoutY="1002.0" mnemonicParsing="false" style="-fx-background-color: #CF0E52;" text="Delete">
                <font>
                   <Font size="14.0" />
                </font>
