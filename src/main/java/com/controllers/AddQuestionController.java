@@ -1,10 +1,13 @@
 package com.controllers;
 
+import java.io.IOException;
+
 import com.model.Course;
 import com.model.Difficulty;
 import com.model.GoalTime;
 import com.model.Language;
 import com.model.Question;
+import com.techhelp.App;
 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -37,6 +40,11 @@ public class AddQuestionController {
     private ChoiceBox<GoalTime> goalTime;
     @FXML
     private ChoiceBox<Course> course;
+
+    @FXML
+    public void goToDashboard(ActionEvent event) throws IOException {
+        App.setRoot("Dashboard");
+    }
 
     @FXML
     public void initialize() {
