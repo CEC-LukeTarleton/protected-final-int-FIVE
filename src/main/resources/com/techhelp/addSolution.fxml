@@ -187,7 +187,7 @@
                   </Pane>
                </children>
             </Pane>
-            <Pane id="dashboard blob" layoutX="14.0" layoutY="4.0" prefHeight="970.0" prefWidth="215.0" style="-fx-background-color: #2A2F4B; -fx-background-radius: 20;">
+            <Pane id="dashboard blob" layoutX="14.0" layoutY="4.0" prefHeight="969.0" prefWidth="215.0" style="-fx-background-color: #2A2F4B; -fx-background-radius: 20;">
                <children>
                   <Button fx:id="btnDashBoard" layoutX="19.0" layoutY="150.0" mnemonicParsing="false" onAction="#goToDashboard" prefWidth="168.0" style="-fx-background-color: transparent;" text="Dashboard" textFill="WHITE">
                      <font>

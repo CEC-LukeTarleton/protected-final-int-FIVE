@@ -72,14 +72,6 @@
     -fx-spacing: 15;
 }
 
-/* Page Title */
-.header-title {
-    -fx-font-family: "PtCaption";
-    -fx-text-color: #ffffff;
-    -fx-font-size: 20px;
-    -fx-font-weight: 500;
-}
-
 /* Input Fields */
 .inputField {
     -fx-font-family: 'PtCaption';
@@ -103,7 +95,8 @@
 
 .login-btn {
     -fx-font-family: 'PtCaption';
-
+    -fx-alignment: CENTER;
+    -fx-font-size: 20;
 }
 
 .login-btn:hover {
