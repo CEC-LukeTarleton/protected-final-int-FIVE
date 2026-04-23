@@ -9,4 +9,6 @@ import javafx.scene.*;
 
 public class ViewSolutionController {
 
+    
+
 }

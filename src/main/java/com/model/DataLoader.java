@@ -99,6 +99,8 @@ public class DataLoader extends DataConstants {
                 String courseString = (String) questionJSON.get("course"); //this is just a string already
                 Course courseEnum = Course.valueOf(courseString); //convert string to enum for source
 
+                Boolean solved = (Boolean) questionJSON.get("solved"); //get solved as boolean for question
+
                 //LOAD SECTIONS
                 ArrayList<Section> section = new ArrayList<>();
                 JSONArray questionSectionsJSON = (JSONArray) questionJSON.get(QUESTION_SECTIONS);
@@ -115,7 +117,7 @@ public class DataLoader extends DataConstants {
                 }
                 Question question = new Question(username, title, description,
                         category, language, goalTime,
-                        difficulty, source, true, courseEnum, UUID.randomUUID(), section);
+                        difficulty, source, true, courseEnum, UUID.randomUUID(), section, solved);
 
                 //LOAD COMMENTS
                 JSONArray questionCommentsJSON = (JSONArray) questionJSON.get(QUESTION_COMMENTS);
