@@ -34,9 +34,4 @@ public class QuestionsController {
     void Dashboard(ActionEvent event) throws IOException {
         App.setRoot("dashboard"); // or whatever screen you want
     }
-
-    @FXML
-    public void goToDashboard() throws IOException {
-        App.setRoot("dashboard");
-    }
 }
