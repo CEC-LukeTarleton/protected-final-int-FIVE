@@ -1,22 +1,20 @@
 package com.controllers;
 
-import java.io.IOException;
-import java.time.format.DateTimeFormatter;
-import java.util.ArrayList;
-
-import com.techhelp.App;
-import com.model.Difficulty;
-import com.model.Language;
-import com.model.GoalTime;
-import com.model.Question;
-import com.model.Category;
 import com.model.Course;
+import com.model.Difficulty;
+import com.model.GoalTime;
+import com.model.Language;
+import com.model.Question;
+
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.scene.*;
-import javafx.scene.control.*;
+import javafx.scene.control.Button;
+import javafx.scene.control.ChoiceBox;
+import javafx.scene.control.TextArea;
+import javafx.scene.control.TextField;
 
 public class AddQuestionController {
+
     @FXML
     private Button btnDelete;
     @FXML
@@ -92,9 +90,9 @@ public class AddQuestionController {
     }
 
     private boolean validateInput() {
-        return !txtQuestionTitle.getText().isEmpty() &&
-                difficulty.getValue() != null &&
-                language.getValue() != null;
+        return !txtQuestionTitle.getText().isEmpty()
+                && difficulty.getValue() != null
+                && language.getValue() != null;
     }
 
     private void clearFields() {
