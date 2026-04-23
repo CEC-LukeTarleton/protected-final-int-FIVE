@@ -10,11 +10,11 @@
 
 <VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="876.0" prefWidth="1402.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1">
    <children>
-      <Pane prefHeight="877.0" prefWidth="1402.0" style="-fx-background-color: #1A1B2B;">
+      <Pane fx:id="paneWithEverything" prefHeight="877.0" prefWidth="1402.0" style="-fx-background-color: #1A1B2B;">
          <children>
             <Pane layoutX="14.0" layoutY="25.0" prefHeight="496.0" prefWidth="173.0" style="-fx-background-color: #2A2F4B; -fx-background-radius: 10;" stylesheets="@style.css">
                <children>
-                  <Button layoutX="31.0" layoutY="46.0" mnemonicParsing="false" prefHeight="47.0" prefWidth="112.0" style="-fx-background-color: #2A2F4B20;" text="Dashboard" textFill="WHITE">
+                  <Button fx:id="btnDashBoard" layoutX="31.0" layoutY="46.0" mnemonicParsing="false" onAction="#goToDashboard" prefHeight="47.0" prefWidth="112.0" style="-fx-background-color: #2A2F4B20;" text="Dashboard" textFill="WHITE">
                      <font>
                         <Font size="18.0" />
                      </font>
