@@ -3,6 +3,7 @@
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TextArea?>
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.layout.VBox?>
@@ -232,25 +233,25 @@
             </Pane>
             <Pane layoutX="229.0" layoutY="481.0" prefHeight="317.0" prefWidth="487.0" style="-fx-background-color: #24263A; -fx-background-radius: 10;">
                <children>
-                  <Label layoutX="14.0" layoutY="14.0" text="Solution: " textFill="WHITE">
+                  <Label id="lblSolutionHeader" layoutX="14.0" layoutY="14.0" text="Solution: " textFill="WHITE">
                      <font>
                         <Font name="PT Serif Caption" size="18.0" />
                      </font>
                   </Label>
-                  <Label layoutX="14.0" layoutY="41.0" text="Write Solution Here" textFill="#fcfcfc">
+                  <TextField layoutX="14.0" layoutY="47.0" text="Write Solution Here">
                      <font>
-                        <Font name="PT Serif Caption" size="18.0" />
+                        <Font name="PT Serif Caption" size="13.0" />
                      </font>
-                  </Label>
+                  </TextField>
                </children>
             </Pane>
             <Pane layoutX="778.0" layoutY="481.0" prefHeight="317.0" prefWidth="591.0" style="-fx-background-color: #24263A; -fx-background-radius: 10;">
                <children>
-                  <TextField layoutX="14.0" layoutY="14.0" prefHeight="27.0" prefWidth="171.0" promptText="Enter Code here...." style="-fx-background-color: #24263A20;">
+                  <TextArea layoutX="23.0" layoutY="17.0" opacity="0.17" prefHeight="278.0" prefWidth="543.0" style="-fx-background-color: #24263A; -fx-control-inner-background-color: #24263A;" stylesheets="@style.css" text="1.   class Solution {&#10;2.         public int[] twoSum(int[] nums, int target) {&#10;3.                for (int i = 0; i &lt; nums.length; i++) {&#10;4.                      for (int j = i + 1; j &lt; nums.length; j++) {&#10;5.                             if (nums[j] == target - nums[i]) {&#10;6.                                 return new int[] { i, j };&#10;7.                }&#10;8.             }">
                      <font>
-                        <Font name="PT Serif Caption" size="18.0" />
+                        <Font name="PT Serif Caption" size="16.0" />
                      </font>
-                  </TextField>
+                  </TextArea>
                </children>
             </Pane>
             <Button layoutX="1161.0" layoutY="821.0" mnemonicParsing="false" style="-fx-background-color: E19C00;" text="Save As Draft">
