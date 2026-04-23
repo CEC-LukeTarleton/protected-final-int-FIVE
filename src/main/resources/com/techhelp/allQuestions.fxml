@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.net.URL?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<VBox alignment="CENTER" prefHeight="1080.0" prefWidth="1920.0" spacing="20.0" style="-fx-background-color: #24263A;" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.controllers.ViewAllQuestionsController">
+   <padding>
+      <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+   </padding>
+   <stylesheets>
+      <URL value="@style.css" />
+   </stylesheets>
+   <children>
+      <Pane prefHeight="1080.0" prefWidth="1920.0" style="-fx-background-color: #1a1b2b;">
+         <children>
+            <Pane id="dashboard blob" layoutX="9.0" layoutY="59.0" prefHeight="678.0" prefWidth="196.0" style="-fx-background-color: #2A2F4B; -fx-background-radius: 20;">
+               <children>
+                  <Button fx:id="btnDashBoard" layoutX="8.0" layoutY="91.0" mnemonicParsing="false" onAction="#goToDashboard" prefWidth="168.0" style="-fx-background-color: transparent;" text="Dashboard" textFill="WHITE">
+                     <font>
+                        <Font size="26.0" />
+                     </font>
+                  </Button>
+                  <Button fx:id="btn_allQuestions" layoutX="8.0" layoutY="153.0" mnemonicParsing="false" onAction="#goToAllQuestions" prefWidth="168.0" style="-fx-background-color: transparent;" text="Questions" textFill="WHITE">
+                     <font>
+                        <Font size="26.0" />
+                     </font>
+                  </Button>
+                  <Button fx:id="btn_addQuestion" layoutX="4.0" layoutY="237.0" mnemonicParsing="false" onAction="#goToAddQuestion" prefHeight="48.0" prefWidth="192.0" style="-fx-background-color: #3A627A;" text="+ Add Question      " textFill="WHITE">
+                     <font>
+                        <Font size="24.0" />
+                     </font>
+                  </Button>
+                  <Button fx:id="btnlogout" layoutX="11.0" layoutY="614.0" mnemonicParsing="false" onAction="#goToLogin" prefWidth="168.0" style="-fx-background-color: transparent;" text="Logout" textFill="WHITE">
+                     <font>
+                        <Font size="26.0" />
+                     </font>
+                  </Button>
+               </children>
+            </Pane>
+            <Pane id="Search Questions Blob" layoutX="438.0" layoutY="19.0" prefHeight="55.0" prefWidth="970.0" style="-fx-background-color: #2A2F4B; -fx-background-radius: 15;" stylesheets="@style.css">
+               <children>
+                  <TextField id="search questions" fx:id="questionINFO" editable="false" layoutX="35.0" layoutY="10.0" prefHeight="38.0" prefWidth="890.0" promptText="Search Questions ..." style="-fx-background-color: #2A2f4b; -fx-prompt-text-fill: #addbdf;" stylesheets="@style.css">
+                     <font>
+                        <Font size="21.0" />
+                     </font>
+                  </TextField>
+                  <ImageView fitHeight="395.0" fitWidth="518.0" layoutX="695.0" layoutY="-119.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@images/icon%20png%20for%20figma.png" />
+                     </image>
+                  </ImageView>
+               </children>
+            </Pane>
+            <Pane layoutX="261.0" layoutY="105.0" prefHeight="793.0" prefWidth="1454.0" style="-fx-background-color: #404667; -fx-background-radius: 25;">
+               <children>
+                  <TableView fx:id="questionTABLE" layoutX="2.0" layoutY="3.0" prefHeight="784.0" prefWidth="1447.0" style="-fx-background-color: #404667;">
+                     <columns>
+                        <TableColumn id="TitleHeader" fx:id="TitleColumn" prefWidth="455.7579345703125" text="Title" />
+                        <TableColumn id="DifHeader" fx:id="DiffColumn" prefWidth="268.2420654296875" text="Difficulty" />
+                        <TableColumn id="TagsHeader" fx:id="TagsColumn" prefWidth="361.75" text="Tags" />
+                        <TableColumn id="SolvedHeader" fx:id="SolvedColumn" prefWidth="361.75" text="Solved" />
+                     </columns>
+                  </TableView>
+               </children>
+            </Pane>
+         </children>
+      </Pane>
+   </children>
+</VBox>

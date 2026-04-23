@@ -69,7 +69,8 @@ public class DashboardController {
     }
 
     @FXML
-    void goToAllQuestions(MouseEvent event) {
+    void goToAllQuestions(MouseEvent event) throws IOException {
+        App.setRoot("allQuestions");
 
     }
 
