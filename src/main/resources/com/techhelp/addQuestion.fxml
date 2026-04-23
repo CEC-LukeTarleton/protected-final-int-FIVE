@@ -14,7 +14,7 @@
          <children>
             <Pane layoutX="14.0" layoutY="25.0" prefHeight="496.0" prefWidth="173.0" style="-fx-background-color: #2A2F4B; -fx-background-radius: 10;" stylesheets="@style.css">
                <children>
-                  <Button layoutX="31.0" layoutY="46.0" mnemonicParsing="false" prefHeight="47.0" prefWidth="112.0" style="-fx-background-color: #2A2F4B20;" text="Dashboard" textFill="WHITE">
+                  <Button fx:id="btnDashBoard" layoutX="31.0" layoutY="46.0" mnemonicParsing="false" onAction="#goToDashboard" prefHeight="47.0" prefWidth="112.0" style="-fx-background-color: #2A2F4B20;" text="Dashboard" textFill="WHITE">
                      <font>
                         <Font size="18.0" />
                      </font>
