@@ -153,22 +153,22 @@
                                     <Font name="PT Serif Caption Italic" size="24.0" />
                                  </font>
                               </Text>
-                              <Label layoutX="19.0" layoutY="90.0" text="(Question Details)" textFill="WHITE">
+                              <Label fx:id="Question1" layoutX="19.0" layoutY="90.0" text="(Question Details)" textFill="WHITE">
                                  <font>
                                     <Font size="19.0" />
                                  </font>
                               </Label>
-                              <Label layoutX="19.0" layoutY="200.0" text="(Question Details)" textFill="WHITE">
+                              <Label fx:id="Question2" layoutX="19.0" layoutY="200.0" text="(Question Details)" textFill="WHITE">
                                  <font>
                                     <Font size="19.0" />
                                  </font>
                               </Label>
-                              <Label layoutX="19.0" layoutY="300.0" text="(Question Details)" textFill="WHITE">
+                              <Label fx:id="Question3" layoutX="19.0" layoutY="300.0" text="(Question Details)" textFill="WHITE">
                                  <font>
                                     <Font size="19.0" />
                                  </font>
                               </Label>
-                              <Label layoutX="19.0" layoutY="415.0" text="(Question Details)" textFill="WHITE">
+                              <Label fx:id="Question4" layoutX="19.0" layoutY="415.0" text="(Question Details)" textFill="WHITE">
                                  <font>
                                     <Font size="19.0" />
                                  </font>

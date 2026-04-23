@@ -3,6 +3,7 @@ package com.model;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.UUID;
+
 /**
  * Question Class Tested by Austin Harrelson
  */
@@ -27,6 +28,7 @@ public class Question {
     protected Course course;
     protected UUID id;
     protected LocalDate date; //add this to constructors; but how?
+    protected Boolean solved; //whether or not this question has a solution added.
 
     // Private attributes
     private ArrayList<Solution> solutions;
@@ -58,7 +60,8 @@ public class Question {
             String source,
             boolean validCompany,
             Course course, UUID id2, //uuid will be null its okay; this will be generated in here.
-            ArrayList<Section> sections
+            ArrayList<Section> sections,
+            boolean solved
     ) {
 
         this.username = username;
@@ -72,6 +75,7 @@ public class Question {
         this.validCompany = validCompany;
         this.course = course;
         this.id = UUID.randomUUID();
+        this.solved = solved;
 
         // Initalized creation of array list
         this.solutions = new ArrayList<>();
@@ -187,6 +191,16 @@ public class Question {
         return id.toString();
     }
 
+    /**
+     * Returns whether the question has been solved or not. A question is
+     * considered.
+     *
+     * @return whether question is solved or not
+     */
+    public boolean isSolved() {
+        return solved;
+    }
+
     // Comment methods
     /**
      * Displays the total number of comments associated with the question.
@@ -269,7 +283,6 @@ public class Question {
         solutions.remove(solution);
     }
 
-    
     /**
      * Gets the total number of comments associated with the question.
      *
@@ -295,13 +308,12 @@ public class Question {
     }
 
     /**
-     * Removes a comment from the question based on its index in the list.
-     * WIP
+     * Removes a comment from the question based on its index in the list. WIP
+     *
      * @param index
      * @return true if the comment was successfully removed, false otherwise.
      */
     // public boolean removeComment(Comment comment) {
-
     //     if (!username.equals(comments.get(index).getUsername())) {
     //         System.out.println("You can only remove your own comment.");
     //         return false;
@@ -313,7 +325,6 @@ public class Question {
     //     System.out.println("Invalid comment index. Comment not removed.");
     //     return false;
     // }
-
     // Functions of a comment:
     /**
      * Approves if a comment can be added to the question.
