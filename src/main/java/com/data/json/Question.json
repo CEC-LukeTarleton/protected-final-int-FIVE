@@ -1,1 +1,102 @@
-[{"comments":[{"rating":4.0,"content":"fiveguysdabesh","username":"This is a comment"}],"solutions":[{"difficulty":"HARD","image":"image.png","code":"This is a solution","rating":4.5,"language":"PYTHON","comment":[{"rating":4.0,"content":"fiveguysdabesh","username":"This is a comment on a solution"}],"sections":[{"sectionName":"Solution Section 1","imgUrl":"null","content":"This is the first section of the solution"}],"username":"fiveguysdabesh"}],"description":"i cant understand dataloader someone help me pls","language":"JAVA","source":"me","title":"dataloader is so hard","goalTime":"FIVE_MINUTES","sections":[{"sectionName":"Section 1","imgUrl":"null","content":"This is the first section"}],"difficulty":"CHALLENGING","course":"CSCE240","id":"e827c719-7dda-4a00-98a5-0d8a843a9110","category":"Other","username":"JMoneyUpDaBlick"},{"comments":[{"rating":5.0,"content":"JMoneyUpDaBlick","username":"This is another comment"}],"solutions":[{"difficulty":"HARD","image":"2ndimage.png","code":"This is another solution","rating":4.5,"language":"PYTHON","comment":[{"rating":5.0,"content":"JMoneyUpDaBlick","username":"This is another comment on a solution"}],"sections":[{"sectionName":"Solution Section 2","imgUrl":"null","content":"This is the second section of the solution"}],"username":"JMoneyUpDaBlick"}],"description":"yea i just love 5 guys so much","language":"HTML","source":"me","title":"dude i rlly love 5 guys","goalTime":"TEN_MINUTES","sections":[{"sectionName":"Section 2","imgUrl":"null","content":"This is the second section"}],"difficulty":"HARD","course":"CSCE240","id":"2c71b3eb-1d41-4910-a48c-550b4409182c","category":"Other","username":"fiveguysdabesh"}]
+[
+    {
+        "comments": [
+            {
+                "rating": 4.0,
+                "content": "fiveguysdabesh",
+                "username": "This is a comment"
+            }
+        ],
+        "solutions": [
+            {
+                "difficulty": "HARD",
+                "image": "image.png",
+                "code": "This is a solution",
+                "rating": 4.5,
+                "language": "PYTHON",
+                "comment": [
+                    {
+                        "rating": 4.0,
+                        "content": "fiveguysdabesh",
+                        "username": "This is a comment on a solution"
+                    }
+                ],
+                "sections": [
+                    {
+                        "sectionName": "Solution Section 1",
+                        "imgUrl": "null",
+                        "content": "This is the first section of the solution"
+                    }
+                ],
+                "username": "fiveguysdabesh"
+            }
+        ],
+        "description": "i cant understand dataloader someone help me pls",
+        "language": "JAVA",
+        "source": "me",
+        "title": "dataloader is so hard",
+        "goalTime": "FIVE_MINUTES",
+        "sections": [
+            {
+                "sectionName": "Section 1",
+                "imgUrl": "null",
+                "content": "This is the first section"
+            }
+        ],
+        "difficulty": "CHALLENGING",
+        "course": "CSCE240",
+        "id": "e827c719-7dda-4a00-98a5-0d8a843a9110",
+        "category": "Other",
+        "username": "JMoneyUpDaBlick"
+    },
+    {
+        "comments": [
+            {
+                "rating": 5.0,
+                "content": "JMoneyUpDaBlick",
+                "username": "This is another comment"
+            }
+        ],
+        "solutions": [
+            {
+                "difficulty": "HARD",
+                "image": "2ndimage.png",
+                "code": "This is another solution",
+                "rating": 4.5,
+                "language": "PYTHON",
+                "comment": [
+                    {
+                        "rating": 5.0,
+                        "content": "JMoneyUpDaBlick",
+                        "username": "This is another comment on a solution"
+                    }
+                ],
+                "sections": [
+                    {
+                        "sectionName": "Solution Section 2",
+                        "imgUrl": "null",
+                        "content": "This is the second section of the solution"
+                    }
+                ],
+                "username": "JMoneyUpDaBlick"
+            }
+        ],
+        "description": "yea i just love 5 guys so much",
+        "language": "HTML",
+        "source": "me",
+        "title": "dude i rlly love 5 guys",
+        "goalTime": "TEN_MINUTES",
+        "sections": [
+            {
+                "sectionName": "Section 2",
+                "imgUrl": "null",
+                "content": "This is the second section"
+            }
+        ],
+        "difficulty": "HARD",
+        "course": "CSCE240",
+        "id": "2c71b3eb-1d41-4910-a48c-550b4409182c",
+        "category": "Other",
+        "username": "fiveguysdabesh"
+    }
+]
