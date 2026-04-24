@@ -12,6 +12,7 @@ public class Solution {
     // private boolean approveSolution; might not need anymore.
     private String username;
     private String image;
+    private String Title;
     private String content;
     private double rating;
     private Language language;
@@ -29,6 +30,7 @@ public class Solution {
      * @param image image reference (e.g., Url or file path)
      */
     public Solution(String content,
+                    String Title,
                     String username,
                     Language language,
                     Difficulty difficulty,
@@ -36,6 +38,7 @@ public class Solution {
                     double rating,
                     ArrayList<Section> sections) {
         this.content = content;
+        this.Title = Title;
         this.username = username;
         this.language = language;
         this.difficulty = difficulty;
@@ -54,12 +57,14 @@ public class Solution {
      * @param difficulty the difficulty level of the related questions
      */
     public Solution(String content,
+                    String Title,
                     String username,
                     Language language,
                     Difficulty difficulty,
                     double rating,
                     ArrayList<Section> sections) {
         this.content = content;
+        this.Title = Title;
         this.username = username;
         this.language = language;
         this.difficulty = difficulty;
@@ -73,6 +78,14 @@ public class Solution {
      */
     public String getContent() {
         return content;
+    }
+
+    /**
+     * Gets the title of the solution.
+     * @return
+     */
+    public String getTitle() {
+        return Title;
     }
     /**
      * Gets the username of the person who submitted the solution.
