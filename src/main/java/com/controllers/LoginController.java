@@ -25,13 +25,13 @@ public class LoginController implements Initializable {
     @FXML private TextField DOB;
     @FXML private TextField USCID;
     
-    @FXML private Button btnlogin;
-    @FXML private Button btnSignUp;
-    @FXML private Button btnHome;
-    @FXML private Button btnDashBoard;
-    @FXML private Button btnForgotPassword;
+    @FXML @SuppressWarnings("unused") private Button btnlogin;
+    @FXML @SuppressWarnings("unused") private Button btnSignUp;
+    @FXML @SuppressWarnings("unused") private Button btnHome;
+    @FXML @SuppressWarnings("unused") private Button btnDashBoard;
+    @FXML @SuppressWarnings("unused") private Button btnForgotPassword;
     
-    @FXML private VBox loginBox;
+    @FXML @SuppressWarnings("unused") private VBox loginBox;
 
     @Override
     public void initialize(URL location, ResourceBundle resources) {
@@ -39,7 +39,7 @@ public class LoginController implements Initializable {
         System.out.println("Login screen loaded.");
     }
 
-    @FXML
+    @FXML @SuppressWarnings("unused")
     void login(ActionEvent event) throws IOException {
 
         String username = txtUserName.getText();
@@ -65,7 +65,7 @@ public class LoginController implements Initializable {
 
     }
 
-    @FXML
+    @FXML @SuppressWarnings("unused")
     void signUp(ActionEvent event) throws IOException {
         System.out.println("Sign Up Clicked");
         App.setRoot("signUp");
@@ -74,7 +74,7 @@ public class LoginController implements Initializable {
     /*
     * Action that goes to the home screen when the home button is clicked
      */
-    @FXML
+    @FXML @SuppressWarnings("unused")
     void Home(ActionEvent event) throws IOException {
         App.setRoot("Dashboard"); // or whatever screen you want
     }

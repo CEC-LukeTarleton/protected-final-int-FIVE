@@ -2,6 +2,7 @@ package com.controllers;
 
 import java.io.IOException;
 
+import com.model.User;
 import com.techhelp.App;
 
 import javafx.event.ActionEvent;
@@ -41,6 +42,23 @@ public class UserInfoController {
     public void initialize() {
         // Code here runs when the page loads
         // You could fetch data from a Database or User session here
+
+        // Get the current user from your application
+        User currentUser = null; // Replace with actual user retrieval logic
+
+        if (currentUser != null) {
+            mainUsernameLabel.setText(currentUser.getUsername());
+            streakLabel.setText("🔥 " + currentUser.getStreak() + " day streak!");
+
+            detailUsername.setText("Username: " + currentUser.getUsername());
+            detailEmail.setText("Email: " + currentUser.getEmail());
+            detailDOB.setText("DOB: " + (currentUser.getDOB() != null ? currentUser.getDOB().toString() : "N/A"));
+            detailUSCID.setText("USCID: " + (currentUser.getUSCID() != null ? currentUser.getUSCID() : "N/A"));
+            userRole.setText("Role: " + currentUser.getRole());
+        } else {
+            mainUsernameLabel.setText("No user logged in");
+            System.out.println("No user is currently logged in.");
+        }
     }
 
     @FXML

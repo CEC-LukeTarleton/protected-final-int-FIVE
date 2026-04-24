@@ -6,13 +6,11 @@ import java.time.LocalDate;
 import java.util.ResourceBundle;
 import com.model.QuestionApplication;
 import com.model.Roles;
-import com.model.User;
 import com.techhelp.App;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Button;
-import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.VBox;
 
@@ -26,9 +24,9 @@ public class SignUpController implements Initializable {
     @FXML private Button btnUser1;
     @FXML private Button btnUser11;
     @FXML private Button btnUser111;
-    @FXML private Button btnRegister;
-    @FXML private Button btnLogin;
-    @FXML private VBox signUpBox;
+    @FXML @SuppressWarnings("unused") private Button btnRegister;
+    @FXML @SuppressWarnings("unused") private Button btnLogin;
+    @FXML @SuppressWarnings("unused") private VBox signUpBox;
 
     @FXML @SuppressWarnings("unused") private TextField usernameField;
     private String selectedRole = "";
@@ -58,17 +56,17 @@ public class SignUpController implements Initializable {
         }
     }
 
-    @FXML
+    @FXML @SuppressWarnings("unused")
     void user(ActionEvent event) {
         handleToggle("User", btnUser1);
     }
 
-    @FXML
+    @FXML @SuppressWarnings("unused")
     void editor(ActionEvent event) {
         handleToggle("Editor", btnUser11);
     }
 
-    @FXML
+    @FXML @SuppressWarnings("unused")
     void register(ActionEvent event) throws IOException {
         String username = usernameField.getText();
         String email = Email.getText();
@@ -89,7 +87,7 @@ public class SignUpController implements Initializable {
             QuestionApplication app = QuestionApplication.getInstance();
             boolean success;
 
-            if (uscID == null || uscID.trim().isEmpty()) {
+            if (uscID.trim().isEmpty()) {
                 success = app.mkAccount(username, password, dobDate, email, roleEnum);
             } else {
                 success = app.mkAccount(username, password, dobDate, email, uscID, roleEnum);
@@ -102,13 +100,12 @@ public class SignUpController implements Initializable {
                 System.out.println("Failed to create account. Please try again.");
             }
 
-        } catch (Exception e) {
+        } catch (IllegalArgumentException e) {
             System.out.println("Invalid input for date of birth or role.");
-            return;
         }
     }
 
-    @FXML
+    @FXML @SuppressWarnings("unused")
     void goToLogin(ActionEvent event) throws IOException {
         App.setRoot("Login");
     }

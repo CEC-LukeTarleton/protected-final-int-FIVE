@@ -58,11 +58,11 @@ public class AddQuestionController {
         btnPublish.setOnAction(this::handlePublish);
     }
 
-    private void handleDelete(ActionEvent event) {
+    private void handleDelete(@SuppressWarnings("unused") ActionEvent event) {
         clearFields();
     }
 
-    private void handleSaveAsDraft(ActionEvent event) {
+    private void handleSaveAsDraft(@SuppressWarnings("unused") ActionEvent event) {
         if (!validateInput()) {
             return;
         }
@@ -72,7 +72,7 @@ public class AddQuestionController {
         clearFields();
     }
 
-    private void handlePublish(ActionEvent event) {
+    private void handlePublish(@SuppressWarnings("unused") ActionEvent event) {
         if (!validateInput()) {
             return;
         }
@@ -94,7 +94,8 @@ public class AddQuestionController {
                 false,
                 course.getValue(),
                 null,
-                null);
+                null,
+                false);
     }
 
     private boolean validateInput() {
