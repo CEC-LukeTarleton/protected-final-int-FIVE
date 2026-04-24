@@ -32,9 +32,9 @@ public class QuestionApplication {
      * @param email
      * @param USCID
      */
-    public void mkAccount(String username, String password, LocalDate DOB, String email, String USCID, Roles role) {
+    public boolean mkAccount(String username, String password, LocalDate DOB, String email, String USCID, Roles role) {
         UserList.getInstance().mkAccount(null, username, password, DOB, email, USCID, role); //call userlist mk account method if account is made with USCID
-
+        return true;
     }
     
     public static QuestionApplication getInstance() {
@@ -52,8 +52,9 @@ public class QuestionApplication {
      * @param DOB
      * @param email
      */
-    public void mkAccount(String username, String password, LocalDate DOB, String email, Roles role) {
+    public boolean mkAccount(String username, String password, LocalDate DOB, String email, Roles role) {
         UserList.getInstance().mkAccount(null, username, password, DOB, email, role); //call userlist mk account method if account is made without USCID
+        return true;
     }
 
     /**
