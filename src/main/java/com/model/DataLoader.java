@@ -142,6 +142,7 @@ public class DataLoader extends DataConstants {
                         for (int k = 0; k < solutionsJSON.size(); k++) {
                             JSONObject solutionJSON = (JSONObject) solutionsJSON.get(k);
                             String solutionUsername = (String) solutionJSON.get(QUESTION_SOLUTION_USERNAME);
+                            String solutionTitle = (String) solutionJSON.get("title");
                             String code = (String) solutionJSON.get(QUESTION_SOLUTION_CODE);
                             String langFromSol = (String) solutionJSON.get(QUESTION_SOLUTION_LANGUAGE);
                             Language languageSol = Language.valueOf(langFromSol); //convert string to enum for language in solution
@@ -164,7 +165,7 @@ public class DataLoader extends DataConstants {
                                     solSections.add(new Section(secName, secContent, secImage));
                                 }
                             }
-                            Solution solution = new Solution(code, solutionUsername, languageSol, diffString, imStringSol, rating, solSections);
+                            Solution solution = new Solution(code, solutionTitle, solutionUsername, languageSol, diffString, imStringSol, rating, solSections);
 
                             //comments for each solution
                             JSONArray solCommentsJSON = (JSONArray) solutionJSON.get(QUESTION_SOLUTION_COMMENT);
