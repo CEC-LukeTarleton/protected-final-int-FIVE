@@ -21,7 +21,7 @@ public class App extends Application {
         // Load inital FXML file - Login Screen
         Parent root = loadFXML("login");
         // Set window size
-        scene = new Scene(root, 800, 600);
+        scene = new Scene(root, 1920, 1080);
         // Apply CSS
         applyStyle(scene);
 
@@ -38,7 +38,7 @@ public class App extends Application {
         URL url = App.class.getResource(fxml + ".fxml");
 
         if (url == null) {
-        throw new IOException("Cannot find FXML file: " + fxml + ".fxml");
+            throw new IOException("Cannot find FXML file: " + fxml + ".fxml");
         }
 
         FXMLLoader fxmlLoader = new FXMLLoader(url);
@@ -47,6 +47,7 @@ public class App extends Application {
 
     /**
      * Helper Method to apply Style.CSS
+     *
      * @param scene
      */
     private void applyStyle(Scene scene) {
@@ -57,6 +58,7 @@ public class App extends Application {
             System.out.println("Warning: Style.css not fount.)");
         }
     }
+
     public static void main(String[] args) {
         launch();
     }

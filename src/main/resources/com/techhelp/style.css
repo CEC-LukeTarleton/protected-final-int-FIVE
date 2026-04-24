@@ -34,15 +34,14 @@
 }
 
 
-
 .toggle-button::before {
-    -fx-radius: 16;
+    -fx-radius: 20;
     -fx-background-color: #2C2C2C;
     -fx-text-color: white;
 }
 
 .toggle-button {
-    -fx-radius: 16;
+    -fx-radius: 20;
     -fx-background-color: #ADDBDF;
     -fx-text-color: #2C2C2C;
     -fx-font-family: "PtCaption";
@@ -61,16 +60,6 @@
     -fx-font-family: "PtCaption";
 }
 
-/*Login Background */
-.login-container {
-    -fx-font-family: "PtCaption";
-    -fx-width: 340px;
-    -fx-padding: 30 25 30 25;
-    -fx-background: #2A2F4B;
-    -fx-border-radius: 20;
-    -fx-alignment: center;
-    -fx-spacing: 15;
-}
 
 /* Input Fields */
 .inputField {
@@ -79,7 +68,7 @@
     -fx-background-radius: 15;
     -fx-font-size: 20;
     -fx-text-alignment: CENTER LEFT;
-    -fx-text-color: #A8A9CB;
+    -fx-text-color: #799497;
     -fx-pref-width: 350;
     -fx-pref-height: 50;
     -fx-font-style: italic;
@@ -89,35 +78,43 @@
 /* Focus Effect */
 .inputField::focused {
     -fx-font-family: "PtCaption";
+    -fx-text-color: #A8A9CB;
     -fx-background-color: #343766;
     -fx-border-color: #ADDBDF;
 }
 
 .login-btn {
     -fx-font-family: 'PtCaption';
+    -fx-pref-width: 150;
+    -fx-pref-height: 75;
+    -fx-background-radius: 15;
+    -fx-background-color: #1A1B2B;
+    -fx-text-color: #ADDBDF;
     -fx-alignment: CENTER;
     -fx-font-size: 20;
+    -fx-cursor: pointer;
+    -fx-transition: 0.3s;
 }
 
 .login-btn:hover {
     -fx-background-color: #7fb0ae;
-
+    -fx-text-color: black;
 }
 
 .signup-btn {
-    -fx-margin-top: 10px;
-    -fx-padding: 8px 15px;
-    -fx-border-radius: 15px;
+    -fx-pref-width: 125;
+    -fx-pref-height: 50;
+    -fx-background-radius: 15;
     -fx-background-color: #3A627A;
-    -fx-border: none;
-    -fx-color: #242631;
-    -fx-text-color: black;
+    -fx-text-color: #ADDBDF;
+    -fx-alignment: CENTER;
     -fx-cursor: pointer;
     -fx-transition: 0.3s;
 }
 
 .signup-btn:hover {
     -fx-background-color: #ADDBDF;
+    -fx-text-color: black;
 }
 
 
