@@ -14,32 +14,30 @@ import javafx.fxml.Initializable;
 import javafx.scene.control.Button;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
+import javafx.scene.layout.VBox;
 
 // This will match the Login screen
 public class LoginController implements Initializable {
 
-    @FXML
-    private TextField txtUserName;
-    @FXML
-    private PasswordField txtPassWord;
+    @FXML private TextField txtUserName;
+    @FXML private PasswordField txtPassWord;
+    @FXML private TextField Email;
+    @FXML private TextField DOB;
+    @FXML private TextField USCID;
+    
+    @FXML private Button btnlogin;
+    @FXML private Button btnSignUp;
+    @FXML private Button btnHome;
+    @FXML private Button btnDashBoard;
+    @FXML private Button btnForgotPassword;
+    
+    @FXML private VBox loginBox;
 
-    @FXML
-    private TextField Email;
-    @FXML
-    private TextField DOB;
-    @FXML
-    private TextField USCID;
-
-    @FXML
-    private Button btnlogin;
-    @FXML
-    private Button btnHome;
-    @FXML
-    private Button btnDashBoard;
-    @FXML
-    private Button btnForgotPassword;
-    @FXML
-    private Button btnSignUp;
+    @Override
+    public void initialize(URL location, ResourceBundle resources) {
+        // TODO Auto-generated method stub
+        System.out.println("Login screen loaded.");
+    }
 
     @FXML
     void login(ActionEvent event) throws IOException {
@@ -51,18 +49,18 @@ public class LoginController implements Initializable {
         User enteredUser = app.loginAccount(username, password);
 
         /**
-         * Action that marks a inncorrect login as invalid
+         * Action that marks a incorrect login as invalid
          */
-        if (enteredUser == null) {
-            System.out.println("Invalid Credientials."); //do smth with this in actual app
+        if (enteredUser == null ||
+            enteredUser.getUsername() == null ||
+            !enteredUser.getUsername().equals(username) ||
+            !enteredUser.getPassword().equals(password)) {
+
+            System.out.println("Invalid Credientials.");
             return;
         }
 
-        if (enteredUser.getUsername() == null || !enteredUser.getUsername().equals(username) || !enteredUser.getPassword().equals(password)) {
-            System.out.println("Invalid Credientials."); //do something with this in actual app
-            return;
-        }
-
+        System.out.println("Login successful!");
         App.setRoot("Dashboard");
 
     }
@@ -95,11 +93,4 @@ public class LoginController implements Initializable {
     @FXML
     void user(ActionEvent event) {
     }
-
-    @Override
-    public void initialize(URL location, ResourceBundle resources) {
-        // TODO Auto-generated method stub
-        System.out.println("Login screen loaded.");
-    }
-
 }
