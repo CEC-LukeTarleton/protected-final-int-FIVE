@@ -11,26 +11,26 @@
 <?import javafx.scene.shape.Line?>
 <?import javafx.scene.text.Font?>
 
-<Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="2078.0" prefWidth="1463.0" style="-fx-background-color: #1A1B2B;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
+<Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="2078.0" prefWidth="1463.0" style="-fx-background-color: #1A1B2B;" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ViewSolutionController">
    <children>
       <Pane layoutX="14.0" layoutY="33.0" prefHeight="496.0" prefWidth="173.0" style="-fx-background-color: #2A2F4B; -fx-background-radius: 10;" stylesheets="@style.css">
          <children>
-            <Button layoutX="31.0" layoutY="46.0" mnemonicParsing="false" prefHeight="47.0" prefWidth="112.0" style="-fx-background-color: #2A2F4B20;" text="Dashboard" textFill="WHITE">
+            <Button fx:id="dashboardButton" layoutX="31.0" layoutY="46.0" mnemonicParsing="false" prefHeight="47.0" prefWidth="112.0" style="-fx-background-color: #2A2F4B20;" text="Dashboard" textFill="WHITE">
                <font>
                   <Font size="18.0" />
                </font>
             </Button>
-            <Button layoutX="31.0" layoutY="112.0" mnemonicParsing="false" prefHeight="47.0" prefWidth="112.0" style="-fx-background-color: #2A2F4B20;" text="Questions" textFill="WHITE">
+            <Button fx:id="questionsButton" layoutX="31.0" layoutY="112.0" mnemonicParsing="false" prefHeight="47.0" prefWidth="112.0" style="-fx-background-color: #2A2F4B20;" text="Questions" textFill="WHITE">
                <font>
                   <Font size="18.0" />
                </font>
             </Button>
-            <Button layoutX="3.0" layoutY="166.0" mnemonicParsing="false" prefHeight="47.0" prefWidth="164.0" style="-fx-background-color: #3A627A; -fx-background-radius: 10;" text="+ Add Questions" textFill="WHITE">
+            <Button fx:id="addQuestionsButton" layoutX="3.0" layoutY="166.0" mnemonicParsing="false" prefHeight="47.0" prefWidth="164.0" style="-fx-background-color: #3A627A; -fx-background-radius: 10;" text="+ Add Questions" textFill="WHITE">
                <font>
                   <Font size="18.0" />
                </font>
             </Button>
-            <Button layoutX="36.0" layoutY="410.0" mnemonicParsing="false" prefHeight="47.0" prefWidth="99.0" style="-fx-background-color: #2A2F4B20;" text="Logout" textFill="WHITE">
+            <Button fx:id="logoutButton" layoutX="36.0" layoutY="410.0" mnemonicParsing="false" prefHeight="47.0" prefWidth="99.0" style="-fx-background-color: #2A2F4B20;" text="Logout" textFill="WHITE">
                <font>
                   <Font size="18.0" />
                </font>
@@ -40,7 +40,7 @@
       </Pane>
       <Pane layoutX="223.0" layoutY="62.0" prefHeight="384.0" prefWidth="1006.0" style="-fx-background-color: #24263A;">
          <children>
-            <Label layoutX="8.0" layoutY="80.0" text="Two Sum" textFill="WHITE">
+            <Label fx:id="questionTitleLabel" layoutX="8.0" layoutY="80.0" text="Two Sum" textFill="WHITE">
                <font>
                   <Font size="28.0" />
                </font>
@@ -56,27 +56,27 @@
                   <Font size="18.0" />
                </font>
             </Button>
-            <Label layoutX="10.0" layoutY="122.0" text="Given an array of integers nums and integer target," textFill="WHITE">
+            <Label fx:id="questionLine1Label" layoutX="10.0" layoutY="122.0" text="Given an array of integers nums and integer target," textFill="WHITE">
                <font>
                   <Font size="28.0" />
                </font>
             </Label>
-            <Label layoutX="9.0" layoutY="153.0" text="return the indices of thetwo numbers such that they add up to target." textFill="WHITE">
+            <Label fx:id="questionLine2Label" layoutX="9.0" layoutY="153.0" text="return the indices of thetwo numbers such that they add up to target." textFill="WHITE">
                <font>
                   <Font size="28.0" />
                </font>
             </Label>
-            <Label layoutX="29.0" layoutY="213.0" styleClass="tag" text="Easy" textFill="#22c55e">
+            <Label fx:id="difficultyTag" layoutX="29.0" layoutY="213.0" styleClass="tag" text="Easy" textFill="#22c55e">
                <font>
                   <Font size="24.0" />
                </font>
             </Label>
-            <Label layoutX="96.0" layoutY="217.0" styleClass="tag" text="Array" textFill="#3b82f6">
+            <Label fx:id="tag1" layoutX="96.0" layoutY="217.0" styleClass="tag" text="Array" textFill="#3b82f6">
                <font>
                   <Font size="24.0" />
                </font>
             </Label>
-            <Label layoutX="181.0" layoutY="215.0" styleClass="tag" text="Hash Table" textFill="#3b82f6">
+            <Label fx:id="tag2" layoutX="181.0" layoutY="215.0" styleClass="tag" text="Hash Table" textFill="#3b82f6">
                <font>
                   <Font size="24.0" />
                </font>
@@ -100,19 +100,19 @@
          </font>
       </Button>
       <Line endX="-17.5" layoutX="452.0" layoutY="504.0" startX="-100.0" stroke="#3b82f6" />
-      <Pane layoutX="221.0" layoutY="523.0" prefHeight="192.0" prefWidth="1023.0" style="-fx-background-color: #24263A;">
+      <Pane fx:id="solutionPane" layoutX="221.0" layoutY="523.0" prefHeight="192.0" prefWidth="1023.0" style="-fx-background-color: #24263A;">
          <children>
-            <Label layoutX="14.0" layoutY="14.0" text="JAVA 🔥 | EASY SOLUTION ✅ | &lt;5MINS" textFill="WHITE">
+            <Label fx:id="solutionTitleLabel" layoutX="14.0" layoutY="14.0" text="JAVA 🔥 | EASY SOLUTION ✅ | &lt;5MINS" textFill="WHITE">
                <font>
                   <Font size="36.0" />
                </font>
             </Label>
-            <Label layoutX="14.0" layoutY="67.0" text="BreadLord" textFill="WHITE">
+            <Label fx:id="solutionUsernameLabel" layoutX="14.0" layoutY="67.0" text="BreadLord" textFill="WHITE">
                <font>
                   <Font size="18.0" />
                </font>
             </Label>
-            <Label layoutX="14.0" layoutY="94.0" text="The Brute Force approach is the fastest way to solve two sum in java. Loop through each element in x and find if" textFill="WHITE">
+            <Label fx:id="solutionContentLabel" layoutX="14.0" layoutY="94.0" text="The Brute Force approach is the fastest way to solve two sum in java. Loop through each element in x and find if" textFill="WHITE">
                <font>
                   <Font size="18.0" />
                </font>
@@ -124,16 +124,16 @@
             </Label>
          </children>
       </Pane>
-      <Pane layoutX="221.0" layoutY="754.0" prefHeight="312.0" prefWidth="1023.0" style="-fx-background-color: #24263A;">
+      <Pane fx:id="solutionCardPane" layoutX="221.0" layoutY="754.0" prefHeight="312.0" prefWidth="1023.0" style="-fx-background-color: #24263A;">
          <children>
-            <TextField layoutX="14.0" layoutY="7.0" prefHeight="40.0" prefWidth="202.0" promptText="Enter code here..." style="-fx-background-color: #24263A;">
+            <TextField fx:id="solutionInput" layoutX="14.0" layoutY="7.0" prefHeight="40.0" prefWidth="202.0" promptText="Enter code here..." style="-fx-background-color: #24263A;">
                <font>
                   <Font size="18.0" />
                </font>
             </TextField>
          </children>
       </Pane>
-      <Pane layoutX="220.0" layoutY="1111.0" prefHeight="144.0" prefWidth="1024.0" style="-fx-background-color: #24263A;">
+      <Pane fx:id="solutionPane1" layoutX="220.0" layoutY="1111.0" prefHeight="144.0" prefWidth="1024.0" style="-fx-background-color: #24263A;">
          <children>
             <Label layoutX="11.0" layoutY="7.0" text="C++ O(N) Solution" textFill="WHITE">
                <font>
@@ -163,7 +163,7 @@
             </BottomNavigationButton>
          </children>
       </Pane>
-      <Pane layoutX="218.0" layoutY="1292.0" prefHeight="144.0" prefWidth="1024.0" style="-fx-background-color: #24263A;">
+      <Pane fx:id="solutionPane2" layoutX="218.0" layoutY="1292.0" prefHeight="144.0" prefWidth="1024.0" style="-fx-background-color: #24263A;">
          <children>
             <Label layoutX="11.0" layoutY="7.0" text="Light Work Python Hash Map" textFill="WHITE">
                <font>
@@ -193,7 +193,7 @@
             </BottomNavigationButton>
          </children>
       </Pane>
-      <Pane layoutX="219.0" layoutY="1467.0" prefHeight="144.0" prefWidth="1024.0" style="-fx-background-color: #24263A;">
+      <Pane fx:id="solutionPane3" layoutX="219.0" layoutY="1467.0" prefHeight="144.0" prefWidth="1024.0" style="-fx-background-color: #24263A;">
          <children>
             <Label layoutX="11.0" layoutY="7.0" text="SUPER EASY PYTHON SOLUTION!!" textFill="WHITE">
                <font>
@@ -260,29 +260,29 @@
             <Image url="@../../../../../../../../Downloads/Share.png" />
          </image>
       </ImageView>
-      <Pane layoutX="224.0" layoutY="1831.0" prefHeight="200.0" prefWidth="993.0" style="-fx-background-color: #24263A;">
+      <Pane fx:id="rootPane" layoutX="224.0" layoutY="1831.0" prefHeight="200.0" prefWidth="993.0" style="-fx-background-color: #24263A;">
          <children>
             <ImageView fitHeight="73.0" fitWidth="69.0" layoutX="13.0" layoutY="11.0" pickOnBounds="true" preserveRatio="true">
                <image>
                   <Image url="@../../../../../../../../Downloads/Mask%20group.png" />
                </image>
             </ImageView>
-            <Label layoutX="88.0" layoutY="8.0" text="ClubOnASub" textFill="WHITE">
+            <Label fx:id="usernameLabel" layoutX="88.0" layoutY="8.0" text="ClubOnASub" textFill="WHITE">
                <font>
                   <Font size="36.0" />
                </font>
             </Label>
-            <Label layoutX="92.0" layoutY="48.0" text="June 21, 2021" textFill="#94a3b8">
+            <Label fx:id="dateLabel" layoutX="92.0" layoutY="48.0" text="June 21, 2021" textFill="#94a3b8">
                <font>
                   <Font size="24.0" />
                </font>
             </Label>
-            <Label layoutX="99.0" layoutY="90.0" text="I struggled so much with brute force before this, thank you 🙏" textFill="WHITE">
+            <Label fx:id="commentTextLabel" layoutX="99.0" layoutY="90.0" text="I struggled so much with brute force before this, thank you 🙏" textFill="WHITE">
                <font>
                   <Font size="24.0" />
                </font>
             </Label>
-            <Button layoutX="100.0" layoutY="141.0" mnemonicParsing="false" style="-fx-background-color: #8C00FF20;" text="Reply" textFill="#5fa1c4">
+            <Button fx:id="replyButton" layoutX="100.0" layoutY="141.0" mnemonicParsing="false" style="-fx-background-color: #8C00FF20;" text="Reply" textFill="#5fa1c4">
                <font>
                   <Font size="24.0" />
                </font>
@@ -292,7 +292,7 @@
                   <Image url="@../../../../../../../../Downloads/Thumbs%20up.png" />
                </image>
             </ImageView>
-            <Label layoutX="874.0" layoutY="15.0" text="167" textFill="#addbdf">
+            <Label fx:id="likesLabel" layoutX="874.0" layoutY="15.0" text="167" textFill="#addbdf">
                <font>
                   <Font size="24.0" />
                </font>
@@ -302,7 +302,7 @@
                   <Image url="@../../../../../../../../Downloads/Icon.png" />
                </image>
             </ImageView>
-            <Button layoutX="776.0" layoutY="140.0" mnemonicParsing="false" prefHeight="51.0" prefWidth="204.0" style="-fx-background-color: #8C00FF20;" text="54 Replies" textFill="#5fa1c4">
+            <Button fx:id="repliesButton" layoutX="776.0" layoutY="140.0" mnemonicParsing="false" prefHeight="51.0" prefWidth="204.0" style="-fx-background-color: #8C00FF20;" text="54 Replies" textFill="#5fa1c4">
                <font>
                   <Font size="24.0" />
                </font>
