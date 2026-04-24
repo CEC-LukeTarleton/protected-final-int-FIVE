@@ -4,7 +4,6 @@
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.Separator?>
 <?import javafx.scene.control.TextArea?>
-<?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
@@ -238,18 +237,18 @@
                         <Font name="PT Serif Caption" size="18.0" />
                      </font>
                   </Label>
-                  <TextField layoutX="14.0" layoutY="47.0" text="Write Solution Here">
+                  <TextArea id="txtboxSolutionCode" layoutX="14.0" layoutY="55.0" prefHeight="13.0" prefWidth="225.0" style="-fx-background-color: #2C2F46; -fx-region-background: #2C2F46; -fx-control-inner-background: #2C2F46;" text="Write your solution">
                      <font>
-                        <Font name="PT Serif Caption" size="13.0" />
+                        <Font name="PT Serif Caption" size="18.0" />
                      </font>
-                  </TextField>
+                  </TextArea>
                </children>
             </Pane>
             <Pane layoutX="778.0" layoutY="481.0" prefHeight="317.0" prefWidth="591.0" style="-fx-background-color: #24263A; -fx-background-radius: 10;">
                <children>
-                  <TextArea layoutX="23.0" layoutY="17.0" opacity="0.17" prefHeight="278.0" prefWidth="543.0" style="-fx-background-color: #24263A; -fx-control-inner-background-color: #24263A;" stylesheets="@style.css" text="1.   class Solution {&#10;2.         public int[] twoSum(int[] nums, int target) {&#10;3.                for (int i = 0; i &lt; nums.length; i++) {&#10;4.                      for (int j = i + 1; j &lt; nums.length; j++) {&#10;5.                             if (nums[j] == target - nums[i]) {&#10;6.                                 return new int[] { i, j };&#10;7.                }&#10;8.             }">
+                  <TextArea id="txtboxSolutionCode" layoutX="10.0" layoutY="12.0" prefHeight="293.0" prefWidth="571.0" style="-fx-background-color: #2C2F46; -fx-region-background: #2C2F46; -fx-control-inner-background: #2C2F46;" text="   1.   class Solution {&#10;   2.         public int[] twoSum(int[] nums, int target) {&#10;   3.                for (int i = 0; i &lt; nums.length; i++) {&#10;   4.                      for (int j = i + 1; j &lt; nums.length; j++) {&#10;   5.                             if (nums[j] == target - nums[i]) {&#10;   6.                                 return new int[] { i, j };&#10;   7.                }&#10;   8.             }">
                      <font>
-                        <Font name="PT Serif Caption" size="16.0" />
+                        <Font size="18.0" />
                      </font>
                   </TextArea>
                </children>
