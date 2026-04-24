@@ -134,7 +134,9 @@
     -fx-text-fill: White;
 }
 
-.dashboardButton:focus {}
+.dashboardButton:focus {
+    -fx-text-fill: #ADDBDF;
+}
 
 
 
