@@ -1,11 +1,14 @@
 import java.io.IOException;
 
+import com.techhelp.App;
+
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.stage.Stage;
 
@@ -23,6 +26,13 @@ public class UserInfoController {
     @FXML private Label detailEmail;
     @FXML private Label detailDOB;
     @FXML private Label detailUSCID;
+    @FXML private Label userRole;
+
+    // Navigation Buttons
+    @FXML private Button btnDashBoard1;
+    @FXML private Button btn_addQuestion1;
+    @FXML private Button btn_allQuestions1;
+    @FXML private Button btnlogout1;
 
 
     @FXML
@@ -31,6 +41,25 @@ public class UserInfoController {
         // You could fetch data from a Database or User session here
     }
 
+    @FXML
+    void goToAddQuestion(ActionEvent event) throws IOException{
+        App.setRoot("addQuestion");
+    }
+
+    @FXML
+    void goToAllQuestions(ActionEvent event) throws IOException{
+        App.setRoot("allQuestions");
+    }
+
+    @FXML
+    void goToDashboard(ActionEvent event) throws IOException{
+        App.setRoot("Dashboard");
+    }
+
+    @FXML
+    void goToLogin(ActionEvent event) throws IOException{
+        App.setRoot("login");
+    }
 
     @FXML
     private void handleDashboardNav(ActionEvent event) throws IOException {
@@ -71,5 +100,6 @@ public class UserInfoController {
         stage.setScene(new Scene(root));
         stage.show();
     }
+
 }
 
