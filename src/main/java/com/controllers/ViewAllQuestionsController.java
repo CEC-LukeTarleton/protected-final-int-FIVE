@@ -1,15 +1,21 @@
 package com.controllers;
 
-import com.model.Category;
+import java.io.IOException;
+
 import com.model.Difficulty;
 import com.model.Question;
+import com.model.QuestionList;
+import com.techhelp.App;
 
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
+import javafx.scene.control.cell.PropertyValueFactory;
 
 public class ViewAllQuestionsController {
 
@@ -17,10 +23,10 @@ public class ViewAllQuestionsController {
     private TableColumn<Question, Difficulty> DiffColumn;
 
     @FXML
-    private TableColumn<Question, Boolean> SolvedColumn;
+    private TableColumn<Question, String> SolvedColumn;
 
     @FXML
-    private TableColumn<Question, Category> TagsColumn;
+    private TableColumn<Question, Question> TagsColumn;
 
     @FXML
     private TableColumn<Question, String> TitleColumn;
@@ -54,7 +60,8 @@ public class ViewAllQuestionsController {
     }
 
     @FXML
-    void goToDashboard(ActionEvent event) {
+    void goToDashboard(ActionEvent event) throws IOException {
+        App.setRoot("Dashboard");
 
     }
 
@@ -63,25 +70,54 @@ public class ViewAllQuestionsController {
 
     }
 
-    @FXML
     public void initialize() {
 
-        // TitleColumn.setCellValueFactory(new PropertyValueFactory<>("title"));
-        // DiffColumn.setCellValueFactory(new PropertyValueFactory<>("difficulty"));
-        // TagsColumn.setCellValueFactory(new PropertyValueFactory<>("category"));
-        // //SolvedColumn.setCellValueFactory(new PropertyValueFactory<>("solved"));
+        TitleColumn.setCellFactory(col -> new javafx.scene.control.TableCell<>() {
 
-        // loadQuestions();
+            private final javafx.scene.control.Label titleLabel = new javafx.scene.control.Label();
+            private final javafx.scene.control.Label authorLabel = new javafx.scene.control.Label();
+            private final javafx.scene.layout.VBox box = new javafx.scene.layout.VBox(titleLabel, authorLabel);
+
+            @Override
+            protected void updateItem(String item, boolean empty) {
+                super.updateItem(item, empty);
+
+                if (empty) {
+                    setGraphic(null);
+                } else {
+                    Question q = getTableView().getItems().get(getIndex());
+
+                    titleLabel.setText(q.getTitle());
+                    authorLabel.setText("by " + q.getUsername());
+
+                    setGraphic(box);
+                }
+            }
+        });
+
+        DiffColumn.setCellValueFactory(new PropertyValueFactory<>("difficulty"));
+
+        System.out.println(QuestionList.getInstance().getQuestionList().get(0).getTitle());
+
+        SolvedColumn.setCellValueFactory(cellData -> {
+            Question q = cellData.getValue(); //a question for each cell
+
+            String text = "Solutions: " + String.valueOf(q.getSolutions().size() + "\nComments: " + String.valueOf(q.getComments().size()));
+
+            return new javafx.beans.property.SimpleStringProperty(text);
+        });
+
+        loadQuestions();
     }
 
-    // public void loadQuestions() {
+    public void loadQuestions() {
 
-    //     ObservableList<Question> questions
-    //             = FXCollections.observableArrayList(
-    //                     QuestionList.getInstance().getQuestionList()
-    //             );
+        ObservableList<Question> questions
+                = FXCollections.observableArrayList(
+                        QuestionList.getInstance().getQuestionList()
+                );
 
-    //     questionTABLE.setItems(questions);
-    // }
+        questionTABLE.setItems(questions);
+    }
 
 }

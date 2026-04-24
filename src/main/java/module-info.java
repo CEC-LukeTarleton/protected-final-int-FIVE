@@ -7,5 +7,6 @@ module com.techhelp {
     
     opens com.controllers to javafx.fxml;
     opens com.techhelp to javafx.fxml;
+    opens com.model to javafx.base;
     exports com.techhelp;
 }

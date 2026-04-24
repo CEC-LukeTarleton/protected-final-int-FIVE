@@ -12,7 +12,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<VBox alignment="CENTER" prefHeight="1080.0" prefWidth="1920.0" spacing="20.0" style="-fx-background-color: #24263A;" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.controllers.ViewAllQuestionsController">
+<VBox alignment="CENTER" spacing="20.0" style="-fx-background-color: #24263A;" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.controllers.ViewAllQuestionsController">
    <padding>
       <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
    </padding>
@@ -60,14 +60,14 @@
                   </ImageView>
                </children>
             </Pane>
-            <Pane layoutX="261.0" layoutY="105.0" prefHeight="793.0" prefWidth="1454.0" style="-fx-background-color: #404667; -fx-background-radius: 25;">
+            <Pane layoutX="261.0" layoutY="105.0" prefHeight="815.0" prefWidth="1592.0" style="-fx-background-color: #404667; -fx-background-radius: 25;">
                <children>
-                  <TableView fx:id="questionTABLE" layoutX="2.0" layoutY="3.0" prefHeight="784.0" prefWidth="1447.0" style="-fx-background-color: #404667;">
+                  <TableView fx:id="questionTABLE" layoutX="2.0" layoutY="12.0" prefHeight="775.0" prefWidth="1585.0" style="-fx-background-color: #404667;">
                      <columns>
-                        <TableColumn id="TitleHeader" fx:id="TitleColumn" prefWidth="455.7579345703125" text="Title" />
-                        <TableColumn id="DifHeader" fx:id="DiffColumn" prefWidth="268.2420654296875" text="Difficulty" />
-                        <TableColumn id="TagsHeader" fx:id="TagsColumn" prefWidth="361.75" text="Tags" />
-                        <TableColumn id="SolvedHeader" fx:id="SolvedColumn" prefWidth="361.75" text="Solved" />
+                        <TableColumn fx:id="TitleColumn" prefWidth="396.25" text="Title" />
+                        <TableColumn fx:id="DiffColumn" prefWidth="396.25" text="Difficulty" />
+                        <TableColumn fx:id="TagsColumn" prefWidth="396.25" text="Tags" />
+                        <TableColumn fx:id="SolvedColumn" prefWidth="396.25" text="Solved" />
                      </columns>
                   </TableView>
                </children>

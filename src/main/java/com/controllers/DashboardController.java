@@ -14,7 +14,6 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
-import javafx.scene.input.MouseEvent;
 
 public class DashboardController {
 
@@ -69,7 +68,7 @@ public class DashboardController {
     }
 
     @FXML
-    void goToAllQuestions(MouseEvent event) throws IOException {
+    void goToAllQuestions(ActionEvent event) throws IOException {
         App.setRoot("allQuestions");
 
     }
@@ -81,7 +80,7 @@ public class DashboardController {
     }
 
     @FXML
-    void goToPrevQuestion(MouseEvent event) {
+    void goToPrevQuestion(ActionEvent event) {
 
     }
 

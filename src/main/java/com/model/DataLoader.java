@@ -39,7 +39,7 @@ public class DataLoader extends DataConstants {
 
                 String dobString = (String) personJSON.get(USER_DOB); //parse dob
                 LocalDate dob = LocalDate.parse(dobString); //convert string to LocalDate for dob
-                
+
                 Object streakObj = personJSON.get("streak");
                 int streak = (streakObj == null) ? 0 : ((Long) streakObj).intValue();
 
@@ -48,8 +48,6 @@ public class DataLoader extends DataConstants {
 
                 Object solutionsAddedCounter = personJSON.get("solutionsAdded");
                 int solutionsAdded = (solutionsAddedCounter == null) ? 0 : ((Long) solutionsAddedCounter).intValue();
-
-
 
                 User user = new User(id, username, password, email, USCID, dob, role, streak, questionsViewed, solutionsAdded);
                 users.add(user);
@@ -99,7 +97,8 @@ public class DataLoader extends DataConstants {
                 String courseString = (String) questionJSON.get("course"); //this is just a string already
                 Course courseEnum = Course.valueOf(courseString); //convert string to enum for source
 
-                Boolean solved = (Boolean) questionJSON.get("solved"); //get solved as boolean for question
+                Boolean solvedObj = (Boolean) questionJSON.get("solved");
+                boolean solved = (solvedObj != null) ? solvedObj : false;
 
                 //LOAD SECTIONS
                 ArrayList<Section> section = new ArrayList<>();
@@ -153,7 +152,6 @@ public class DataLoader extends DataConstants {
                             String imStringSol = (String) solutionJSON.get(QUESTION_SOLUTION_IMAGE);
                             Double rating = (double) solutionJSON.get(QUESTION_SOLUTION_RATING); //get rating as double for solution
 
-                            
                             //sections for each solution
                             JSONArray solSectionsJSON = (JSONArray) solutionJSON.get("sections");
                             ArrayList<Section> solSections = new ArrayList<>();
@@ -167,11 +165,11 @@ public class DataLoader extends DataConstants {
                                 }
                             }
                             Solution solution = new Solution(code, solutionUsername, languageSol, diffString, imStringSol, rating, solSections);
-                            
+
                             //comments for each solution
                             JSONArray solCommentsJSON = (JSONArray) solutionJSON.get(QUESTION_SOLUTION_COMMENT);
                             if (solCommentsJSON != null) {
-                                
+
                                 for (int m = 0; m < solCommentsJSON.size(); m++) {
                                     JSONObject comJSON = (JSONObject) solCommentsJSON.get(m);
                                     String commentUser = (String) comJSON.get(QUESTION_COMMENTS_USERNAME);
@@ -227,7 +225,7 @@ public class DataLoader extends DataConstants {
             System.out.println("Source: " + ques.getSource());
             System.out.println("----------------------");
             // Displaying Sections: to help complete Scenario 3
-            for (Section sec: ques.getSections()) {
+            for (Section sec : ques.getSections()) {
                 System.out.println(sec.getTitle());
 
                 if (sec.getDescription() != null) {
@@ -271,7 +269,8 @@ public class DataLoader extends DataConstants {
     }
 
     /**
-     * Reads from the list of challenges pulled by DailyChallenges 
+     * Reads from the list of challenges pulled by DailyChallenges
+     *
      * @return An ArrayList of ChallengeList objects
      */
     public static ArrayList<ChallengeList> getChallengeList() {
@@ -280,6 +279,7 @@ public class DataLoader extends DataConstants {
 
     /**
      * Reads the list of single task
+     *
      * @return An ArrayList of TaskLisk objects
      */
     public static ArrayList<TaskList> getTaskList() {
