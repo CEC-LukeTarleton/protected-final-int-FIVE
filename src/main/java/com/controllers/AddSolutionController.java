@@ -9,10 +9,6 @@ import com.techhelp.App;
 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import com.model.Question;
-import com.model.Solution;
-import com.model.User;
-
 import javafx.fxml.Initializable;
 import javafx.scene.control.Button;
 import javafx.scene.control.TextArea;
