@@ -109,6 +109,7 @@ public class DataWriter extends DataConstants {
             for (Solution solution : question.getSolutions()) {
                 JSONObject solutionJSON = new JSONObject();
                 solutionJSON.put("username", solution.getUsername());
+                solutionJSON.put("title", solution.getTitle());
                 solutionJSON.put("code", solution.getContent());
                 solutionJSON.put("rating", solution.getRating());
                 solutionJSON.put("language", solution.getLanguage().name());
