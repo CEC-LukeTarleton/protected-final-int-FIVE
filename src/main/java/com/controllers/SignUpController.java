@@ -2,8 +2,10 @@ package com.controllers;
 
 import java.io.IOException;
 import java.net.URL;
+import java.time.LocalDate;
 import java.util.ResourceBundle;
 import com.model.QuestionApplication;
+import com.model.Roles;
 import com.model.User;
 import com.techhelp.App;
 import javafx.event.ActionEvent;
@@ -29,8 +31,8 @@ public class SignUpController implements Initializable {
     @FXML private VBox signUpBox;
 
     @FXML @SuppressWarnings("unused") private TextField usernameField;
-    
     private String selectedRole = "";
+
 
     @Override
     public void initialize(URL location, ResourceBundle resources) {
@@ -80,14 +82,29 @@ public class SignUpController implements Initializable {
             return;
         }
 
-        QuestionApplication app = QuestionApplication.getInstance();
-        boolean success = app.mkAccount(username, password, DOB, email, uscID, selectedRole);
+        try {
+            Roles roleEnum = Roles.valueOf(selectedRole);
+            LocalDate dobDate = LocalDate.parse(dob);
+            
+            QuestionApplication app = QuestionApplication.getInstance();
+            boolean success;
 
-        if(success) {
-            System.out.println("Account created successfully!");
-            App.setRoot("Login");
-        } else {
-            System.out.println("Failed to create account. Please try again.");
+            if (uscID == null || uscID.trim().isEmpty()) {
+                success = app.mkAccount(username, password, dobDate, email, roleEnum);
+            } else {
+                success = app.mkAccount(username, password, dobDate, email, uscID, roleEnum);
+            }
+
+            if (success) {
+                System.out.println("Account created successfully!");
+                App.setRoot("Login");
+            } else {
+                System.out.println("Failed to create account. Please try again.");
+            }
+
+        } catch (Exception e) {
+            System.out.println("Invalid input for date of birth or role.");
+            return;
         }
     }
 
