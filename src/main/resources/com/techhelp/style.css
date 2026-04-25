@@ -157,3 +157,74 @@
 .mygridStyle Line {
     -fx-stroke: white;
 }
+
+
+/*
+TableView Styles
+*/
+.table-view {
+    -fx-background-color: #1A1B2B;
+    -fx-border-color: transparent;
+}
+
+.table-view .column-header-background {
+    -fx-background-color: #404667;
+    -fx-background-radius: 12 12 0 0;
+}
+
+.table-view .column-header,
+.table-view .filler {
+    -fx-size: 50px;
+    -fx-border-color: transparent;
+    -fx-background-color: #404667;
+    -fx-border-color: transparent;
+    -fx-font-size: 30px;
+    -fx-text-fill: #ADDBDF;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: #ADDBDF;
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+}
+
+.table-row-cell {
+    -fx-background-color: #2A2F4B;
+    -fx-text-fill: white;
+    -fx-font-size: 16px;
+}
+
+.table-row-cell:odd {
+    -fx-background-color: #24263A;
+}
+
+.table-row-cell:selected {
+    -fx-background-color: #5A82F0;
+}
+
+.table-cell {
+    -fx-text-fill: white;
+    -fx-font-size: 15px;
+}
+
+.table-view .table-cell {
+    -fx-border-color: #1A1B2B;
+}
+
+.table-row-cell {
+    -fx-cell-size: 60px;
+}
+
+.table-view {
+    -fx-background-radius: 20;
+    -fx-padding: 5px;
+    -fx-background-color: #2A2F4B;
+}
+
+.table-view .virtual-flow {
+    -fx-background-color: #2A2F4B;
+}
+
+.table-view .viewport {
+    -fx-background-color: #2A2F4B;
+}

@@ -165,7 +165,7 @@ public class DataLoader extends DataConstants {
                                     solSections.add(new Section(secName, secContent, secImage));
                                 }
                             }
-                            Solution solution = new Solution(code, solutionTitle, solutionUsername, languageSol, diffString, imStringSol, rating, solSections);
+                            Solution solution = new Solution(solutionUsername, solutionTitle, code, languageSol, diffString, imStringSol, rating, solSections);
 
                             //comments for each solution
                             JSONArray solCommentsJSON = (JSONArray) solutionJSON.get(QUESTION_SOLUTION_COMMENT);

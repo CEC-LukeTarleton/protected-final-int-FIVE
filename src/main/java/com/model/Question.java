@@ -161,6 +161,29 @@ public class Question {
     }
 
     /**
+     * Gets the tags associated with the question, which may include language,
+     * @return arraylist of strings of the tags. (category, course, language, and goal time)
+     */
+    public ArrayList<String> getTags() {
+        ArrayList<String> tags = new java.util.ArrayList<>();
+
+        if (language != null) {
+            tags.add(language.toString());
+        }
+        if (category != null) {
+            tags.add(category.toString());
+        }
+        if (course != null) {
+            tags.add(course.toString());
+        }
+        if (goalTime != null) {
+            tags.add(goalTime.toString());
+        }
+
+        return tags;
+    }
+
+    /**
      * Gets the validity of the company associated with the question.
      *
      * @return type boolean representing whether the company is valid.

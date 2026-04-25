@@ -29,14 +29,14 @@ public class Solution {
      * @param difficulty the difficulty level of the related questions
      * @param image image reference (e.g., Url or file path)
      */
-    public Solution(String content, String Title, String username, Language language, Difficulty difficulty, String image, Double rating, ArrayList<Section> sections) {
+    public Solution(String username, String Title, String content, Language language, Difficulty difficulty, String image, double rating2, ArrayList<Section> sections) {
         this.content = content;
         this.Title = Title;
         this.username = username;
         this.language = language;
         this.difficulty = difficulty;
         this.image = image;
-        this.rating = rating;
+        this.rating = rating2;
         this.commentList = new ArrayList<>();
         this.sections = sections != null ? sections : new ArrayList<>(); // Initialize sections with provided list or an empty list if null
     }

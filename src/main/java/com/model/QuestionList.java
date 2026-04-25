@@ -2,9 +2,9 @@ package com.model;
 
 import java.util.ArrayList;
 
-    /**
-     * The QuestionList Class tested by Austin Harrelson
-     */
+/**
+ * The QuestionList Class tested by Austin Harrelson
+ */
 public class QuestionList {
 
     private static QuestionList instance;
@@ -46,6 +46,7 @@ public class QuestionList {
 
     /**
      * Returns a list of all questions in the QuestionList.
+     *
      * @return A complete list of all questions found within QuestionList.
      */
     public ArrayList<Question> getQuestionList() {
@@ -53,7 +54,8 @@ public class QuestionList {
     }
 
     /**
-     * Clears the list of questions. This method will remove all question data from the
+     * Clears the list of questions. This method will remove all question data
+     * from the
      */
     public void clearQuestionList() {
         QuestionList.getInstance().getQuestionList().clear();
@@ -82,7 +84,7 @@ public class QuestionList {
         }
 
         if (QuestionList.getInstance().getQuestionList().isEmpty()) {
-            Question question = new Question(user.getUsername(), title, description, category, language, goalTime, difficulty, source, validCompany, course, null, sections);
+            Question question = new Question(user.getUsername(), title, description, category, language, goalTime, difficulty, source, validCompany, course, null, sections, false);
             QuestionList.getInstance().getQuestionList().add(question);
             System.out.println("Question added successfully: " + title);
             DataWriter.saveQuestions();
@@ -96,7 +98,7 @@ public class QuestionList {
             }
         }
         // If no duplicate title is found, add the question to the list
-        Question question = new Question(user.getUsername(), title, description, category, language, goalTime, difficulty, source, validCompany, course, null, sections);
+        Question question = new Question(user.getUsername(), title, description, category, language, goalTime, difficulty, source, validCompany, course, null, sections, false);
         QuestionList.getInstance().getQuestionList().add(question);
         System.out.println("Question added successfully: " + title);
         DataWriter.saveQuestions();
@@ -106,12 +108,12 @@ public class QuestionList {
     /**
      * Removes a question from the list based on its ID. If a question with the
      * specified ID is found, it will be removed from the list.
-    
+     *
      * @param question The question to be removed from the list.
      * @param user The User attempting to remove question from the list.
      */
     public void removeQuestion(Question question, User user) {
-        if (!question.username.equalsIgnoreCase(user.getUsername()) && user.isAdmin() != true ) { //check if the questions username matches the users username, or check if user is admin
+        if (!question.username.equalsIgnoreCase(user.getUsername()) && user.isAdmin() != true) { //check if the questions username matches the users username, or check if user is admin
             System.out.println("Only admins and the creator of this question can remove this question.");
             return;
         }
@@ -123,12 +125,14 @@ public class QuestionList {
         }
     }
 
-
     /**
      * Edits an existing question within the Question List.
+     *
      * @param updatedQuestion The question that is to be changed.
-     * @param user The user that is trying to call the function; must match that of the creator.
-     * @return Bool if it was passed successfully or not; True if done, False if denied. 
+     * @param user The user that is trying to call the function; must match that
+     * of the creator.
+     * @return Bool if it was passed successfully or not; True if done, False if
+     * denied.
      */
     public boolean editQuestion(Question updatedQuestion, User user) {
         if (!updatedQuestion.username.equalsIgnoreCase(user.getUsername()) && user.isAdmin() != true || user == null) { //check if the questions username matches the users username, or check if user is admin
@@ -179,7 +183,7 @@ public class QuestionList {
 
         return questionsByTitle;
     }
-    
+
     public Question findQuestion(Question question) {
         for (Question q : QuestionList.getInstance().getQuestionList()) {
             if (q.getID().equals(question.getID())) {
@@ -513,8 +517,6 @@ public class QuestionList {
         return null;
     }
 
-    
-
     /**
      * Finds a solution by its username. It iterates through all questions and
      * their associated solutions, checking if the solution's username matches
@@ -637,10 +639,11 @@ public class QuestionList {
 
     /**
      * The ability to comment on a selected solution.
+     *
      * @param content The text that will be said within the comment.
      */
     public void commentOnSolution(String content, User user) { //todo?
-        
+
     }
 
     public void removeComment(Question question, User user) {
@@ -651,8 +654,8 @@ public class QuestionList {
         }
     }
 
-    public void editComment(Question question,User user) {
-        for(int i= 0; i< questionList.size(); i++) {
+    public void editComment(Question question, User user) {
+        for (int i = 0; i < questionList.size(); i++) {
             if (questionList.get(i).getID().equals(question.getID())) {
                 questionList.set(i, question);
                 System.out.println("Comment updated succesfully.");

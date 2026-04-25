@@ -8,6 +8,7 @@ public class QuestionApplication {
 
     // Private attributes
     private QuestionList questionList;
+    private Question currentQuestion;
     private UserList userList;
     private User currentUser;
     private DailyChallenge dailyChallenge;
@@ -257,12 +258,17 @@ public class QuestionApplication {
         if (currentUser != null) {
             currentUser.incrementQuestionsViewed();
             DataWriter.saveUsers(); // save viewed question.
+
         }
         
-
+        this.currentQuestion = question;
         question.displayFull();
         return question;
 
+    }
+
+    public Question getCurrentQuestion() {
+        return this.currentQuestion;
     }
 
 
@@ -337,7 +343,7 @@ public class QuestionApplication {
      * @param difficulty
      * @param image
      */
-    public void addSolution(Question currQuestion, String username, String content, Language language, Difficulty difficulty, String image,
+    public void addSolution(Question currQuestion, String username, String title, String content, Language language, Difficulty difficulty, String image,
             ArrayList<Section> sections) {
         if (currQuestion == null) { //curr question cant be null
             System.out.println("No question selected to add a solution to.");
@@ -347,9 +353,9 @@ public class QuestionApplication {
         Solution solution;
 
         if (image != null) { //if image is not null, create solution with image, call other constructor that doesnt use image
-            solution = new Solution(content, username, language, difficulty, image, 0, sections); //rating will always be 0, since its JUST being made.
+            solution = new Solution(username, title, content, language, difficulty, image, 0, sections); //rating will always be 0, since its JUST being made.
         } else {
-            solution = new Solution(content, username, language, difficulty, 0, sections);
+            solution = new Solution(username, title, content, language, difficulty, 0, sections);
         }
         currQuestion.getSolutions().add(solution);
         
@@ -363,9 +369,9 @@ public class QuestionApplication {
         
     }
 
-    public void addSolution(Question currQuestion, String username, String content, Language language, Difficulty difficulty,
+    public void addSolution(Question currQuestion, String username, String title, String content, Language language, Difficulty difficulty,
             ArrayList<Section> sections) {
-        addSolution(currQuestion, username, content, language, difficulty, null, sections); //call the other add solution method with image as null
+        addSolution(currQuestion, username, title, content, language, difficulty, null, sections); //call the other add solution method with image as null
         //helps with simplicity.
     }
 
