@@ -19,7 +19,7 @@
 
 <AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" pickOnBounds="false" prefHeight="1080.0" prefWidth="1920.0" stylesheets="@style.css" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.controllers.SignUpController">
    <children>
-      <VBox alignment="CENTER" layoutX="581.8" layoutY="90.4" prefHeight="894.0" prefWidth="760.0" spacing="20.0" style="-fx-background-color: #2A2F4B; -fx-background-radius: 25;" AnchorPane.bottomAnchor="90.39999999999998" AnchorPane.leftAnchor="581.8" AnchorPane.rightAnchor="578.2" AnchorPane.topAnchor="90.4">
+      <VBox alignment="CENTER" layoutX="581.8" layoutY="90.4" prefHeight="940.0" prefWidth="760.0" spacing="20.0" style="-fx-background-color: #2A2F4B; -fx-background-radius: 25;" AnchorPane.bottomAnchor="90.39999999999998" AnchorPane.leftAnchor="581.8" AnchorPane.rightAnchor="578.2" AnchorPane.topAnchor="90.4">
          <stylesheets>
             <URL value="@style.css" />
          </stylesheets>
