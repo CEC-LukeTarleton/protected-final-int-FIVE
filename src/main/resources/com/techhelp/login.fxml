@@ -8,9 +8,6 @@
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
-<?import javafx.scene.layout.ColumnConstraints?>
-<?import javafx.scene.layout.GridPane?>
-<?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.shape.Line?>
 <?import javafx.scene.text.Font?>
@@ -20,54 +17,38 @@
   <children>
     <VBox alignment="CENTER" layoutX="579.0" layoutY="138.0" prefHeight="809.0" prefWidth="765.0" spacing="20.0" style="-fx-background-color: #2A2F4B; -fx-background-radius: 25;" AnchorPane.bottomAnchor="90.0" AnchorPane.leftAnchor="580.0" AnchorPane.rightAnchor="580.0" AnchorPane.topAnchor="90.0">
       <children>
-        <GridPane alignment="CENTER" prefHeight="182.0" prefWidth="760.0">
-          <columnConstraints>
-            <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
-            <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
-            <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
-          </columnConstraints>
-          <rowConstraints>
-            <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-            <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-            <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-          </rowConstraints>
-          <children>
-            <ImageView fitHeight="199.0" fitWidth="170.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="1" GridPane.rowIndex="1">
-              <image>
-                <Image url="@images/Logo.png" />
-              </image>
-              <GridPane.margin>
-                <Insets left="45.0" />
-              </GridPane.margin>
-            </ImageView>
-          </children>
+        <ImageView fitHeight="199.0" fitWidth="170.0" pickOnBounds="true" preserveRatio="true">
+          <image>
+            <Image url="@images/Logo.png"/>
+          </image>
           <VBox.margin>
-            <Insets top="-150.0" />
+            <Insets right="-20.0"/>
           </VBox.margin>
-        </GridPane>
+        </ImageView>
         <VBox fx:id="loginBox" alignment="CENTER" spacing="10.0">
           <children>
-                  <Text fill="WHITE" strokeType="OUTSIDE" strokeWidth="0.0" styleClass="text" text="Login" textAlignment="CENTER">
-                     <font>
-                        <Font size="40.0" />
-                     </font>
-                     <VBox.margin>
-                        <Insets bottom="20.0" top="20.0" />
-                     </VBox.margin>
-                  </Text>
+            <Text fill="WHITE" strokeType="OUTSIDE" strokeWidth="0.0" styleClass="text" text="Login" textAlignment="CENTER">
+              <font>
+                <Font size="40.0"/>
+              </font>
+              <VBox.margin>
+                <Insets bottom="20.0" top="20.0"/>
+              </VBox.margin>
+            </Text>
             <Line endX="100.0" startX="-100.0" stroke="WHITE">
-                     <VBox.margin>
-                        <Insets bottom="20.0" />
-                     </VBox.margin></Line>
-            <TextField fx:id="txtUserName" maxHeight="-Infinity" maxWidth="-Infinity" prefHeight="50.0" prefWidth="400.0" promptText="Enter Username or Email..." styleClass="inputField" stylesheets="@style.css" />
-            <PasswordField fx:id="txtPassWord" maxHeight="-Infinity" maxWidth="-Infinity" prefHeight="50.0" prefWidth="400.0" promptText="Enter Password..." styleClass="inputField" stylesheets="@style.css" />
-            <Button id="LoginButton" fx:id="btnlogin" alignment="CENTER" onAction="#login" prefHeight="75.0" prefWidth="150.0" styleClass="login-btn" text="Login" />
-            <Button id="SignUpButton" fx:id="btnSignUp" alignment="CENTER" onAction="#signUp" prefHeight="75.0" prefWidth="150.0" styleClass="signup-btn" text="Register" textOverrun="WORD_ELLIPSIS" />
+              <VBox.margin>
+                <Insets bottom="20.0"/>
+              </VBox.margin>
+            </Line>
+            <TextField fx:id="txtUserName" maxHeight="-Infinity" maxWidth="-Infinity" prefHeight="50.0" prefWidth="400.0" promptText="Enter Username or Email..." styleClass="inputField" stylesheets="@style.css"/>
+            <PasswordField fx:id="txtPassWord" maxHeight="-Infinity" maxWidth="-Infinity" prefHeight="50.0" prefWidth="400.0" promptText="Enter Password..." styleClass="inputField" stylesheets="@style.css"/>
+            <Button id="LoginButton" fx:id="btnlogin" alignment="CENTER" onAction="#login" prefHeight="75.0" prefWidth="150.0" styleClass="login-btn" text="Login"/>
+            <Button id="SignUpButton" fx:id="btnSignUp" alignment="CENTER" onAction="#signUp" prefHeight="75.0" prefWidth="150.0" styleClass="signup-btn" text="Register" textOverrun="WORD_ELLIPSIS"/>
           </children>
         </VBox>
       </children>
       <stylesheets>
-        <URL value="@style.css" />
+        <URL value="@style.css"/>
       </stylesheets>
     </VBox>
   </children>

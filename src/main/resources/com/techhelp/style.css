@@ -1,40 +1,24 @@
-@font-face {
-    font-family: "PtCaption";
-    src: url('./fonts/PTSerifCaption-Regular.ttf') format('truetype'),
-        url('./fonts/PTSerifCaption-Italic.ttf') format('truetype');
-    font-weight: normal;
-    font-style: normal;
-    font-display: swap;
-    fallback: serif;
-}
-
-@font-face {
-    font-family: "Witt";
-    src: url('fonts/Wittgenstein-Regular.ttf') format('truetype'),
-        url('fonts/Wittgenstein-Italic.ttf') format('truetype');
-    font-weight: normal;
-    font-style: normal;
-    font-display: swap;
-    fallback: serif;
-}
-
 /*Root/Body Backgound */
 .root {
-    -fx-font-family: "PtCaption";
+    -fx-font-family: "Cambria";
     -fx-background-color: #1A1B2B;
     -fx-inner-border: transparent;
 }
 
+.scroll-pane {
+    -fx-scrollbar-color: black;
+}
+
 .button {
-    -fx-radius: 16;
-    -fx-text-color: white;
+    -fx-radius: 20;
+    -fx-text-fill: white;
     -fx-background-color: #1A1B2B;
-    -fx-font-family: "PtCaption";
+    -fx-font-family: "Cambria";
     -transition-duration: 0.4s;
 }
 
 
-.toggle-button::before {
+.toggle-button:before {
     -fx-radius: 20;
     -fx-background-color: #2C2C2C;
     -fx-text-color: white;
@@ -44,23 +28,25 @@
     -fx-radius: 20;
     -fx-background-color: #ADDBDF;
     -fx-text-color: #2C2C2C;
-    -fx-font-family: "PtCaption";
+    -fx-font-family: "Cambria";
     -transition-duration: 0.4s;
 }
 
 .text {
-    -fx-font-family: "PtCaption";
+    -fx-font-family: "Cambria";
+    -fx-fill: white;
 }
 
 
 /* Input Fields */
 .inputField {
-    -fx-font-family: 'PtCaption';
+    -fx-font-family: 'Cambria';
     -fx-background-color: #1A1B2B;
     -fx-background-radius: 15;
     -fx-font-size: 20;
     -fx-text-alignment: CENTER LEFT;
     -fx-text-color: #799497;
+    -fx-text-fill: black;
     -fx-pref-width: 350;
     -fx-pref-height: 50;
     -fx-font-style: italic;
@@ -68,22 +54,20 @@
 }
 
 /* Focus Effect */
-.inputField::focused {
-    -fx-font-family: "PtCaption";
-    -fx-text-color: #A8A9CB;
+.inputField:focused {
+    -fx-font-family: "Cambria";
+    -fx-text-fill: #A8A9CB;
     -fx-background-color: #343766;
-    -fx-border-color: #ADDBDF;
 }
 
 .login-btn {
-    -fx-font-family: 'PtCaption';
+    -fx-font-family: 'Cambria';
     -fx-pref-width: 150;
     -fx-pref-height: 75;
     -fx-background-radius: 15;
     -fx-background-color: #1A1B2B;
     -fx-text-color: #ADDBDF;
     -fx-alignment: CENTER;
-    -fx-font-size: 20;
     -fx-cursor: pointer;
     -fx-transition: 0.3s;
 }
@@ -123,7 +107,7 @@
 }
 
 .role-btn:hover,
-.role-btn:focus {
+.role-btn:focused {
     -fx-background-color: #3A627A;
     -fx-color: white;
 }
@@ -134,7 +118,7 @@
     -fx-text-fill: White;
 }
 
-.dashboardButton:focus {
+.dashboardButton:focused {
     -fx-text-fill: #ADDBDF;
 }
 
