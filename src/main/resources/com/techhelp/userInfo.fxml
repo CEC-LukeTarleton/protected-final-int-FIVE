@@ -36,7 +36,7 @@
                         <Font size="28.0" />
                      </font>
                   </Label>
-                  <ImageView fitHeight="58.0" fitWidth="68.0" layoutX="1479.0" layoutY="60.0" pickOnBounds="true" preserveRatio="true">
+                  <ImageView fitHeight="58.0" fitWidth="68.0" layoutX="1457.0" layoutY="58.0" pickOnBounds="true" preserveRatio="true">
                      <image>
                         <Image url="@images/fire%20emoji.png" />
                      </image>
@@ -316,47 +316,47 @@
                   </Label>
                </children>
             </Pane>
-            <Pane id="dashboard blob" layoutX="14.0" layoutY="19.0" prefHeight="969.0" prefWidth="215.0" style="-fx-background-color: #2A2F4B; -fx-background-radius: 20;">
-               <children>
-                  <Button id="btnDashboard" fx:id="btnDashBoard1" layoutX="19.0" layoutY="150.0" mnemonicParsing="false" onAction="#goToDashboard" prefWidth="168.0" style="-fx-background-color: transparent;" text="Dashboard" textFill="WHITE">
-                     <font>
-                        <Font size="26.0" />
-                     </font>
-                  </Button>
-                  <Button id="btnAllQuestions" fx:id="btn_allQuestions1" layoutX="19.0" layoutY="212.0" mnemonicParsing="false" onAction="#goToAllQuestions" prefWidth="168.0" style="-fx-background-color: transparent;" text="Questions" textFill="WHITE">
-                     <font>
-                        <Font size="26.0" />
-                     </font>
-                  </Button>
-                  <Button id="btnAddQuestion" fx:id="btn_addQuestion1" layoutX="-2.0" layoutY="294.0" mnemonicParsing="false" onAction="#goToAddQuestion" prefHeight="51.0" prefWidth="215.0" style="-fx-background-color: #3A627A;" text="+ Add Question  " textFill="WHITE">
-                     <font>
-                        <Font size="24.0" />
-                     </font>
-                  </Button>
-                  <Button id="btnLogout" fx:id="btnlogout1" layoutX="33.0" layoutY="903.0" mnemonicParsing="false" onAction="#goToLogin" prefWidth="168.0" style="-fx-background-color: transparent;" text="Logout" textFill="WHITE">
-                     <font>
-                        <Font size="26.0" />
-                     </font>
-                  </Button>
-                  <ImageView fitHeight="45.0" fitWidth="49.0" layoutX="16.0" layoutY="914.0">
-                     <image>
-                        <Image url="@images/logout_icon.png" />
-                     </image>
-                  </ImageView>
-                  <ImageView id="imgLogo" fitHeight="114.0" fitWidth="78.0" layoutX="67.0" layoutY="13.0" pickOnBounds="true" preserveRatio="true">
-                     <image>
-                        <Image url="@images/Logo.png" />
-                     </image>
-                  </ImageView>
-                  <Line endX="186.19998168945312" endY="80.80000305175781" layoutX="17.0" layoutY="55.0" startX="-10.799993515014648" startY="80.80000305175781" stroke="WHITE" />
-                  <Line endX="203.60000610351562" endY="80.79998779296875" layoutX="-5.0" layoutY="821.0" startX="21.999988555908203" startY="80.80000305175781" stroke="WHITE" />
-               </children>
-            </Pane>
-            <Text id="txtPageTitle" fill="WHITE" layoutX="264.0" layoutY="62.0" strokeType="OUTSIDE" strokeWidth="0.0" style="-fx-font-size: 40;" text="User Info" wrappingWidth="262.59033074894046">
+            <Text id="txtPageTitle" fill="WHITE" layoutX="282.0" layoutY="83.0" strokeType="OUTSIDE" strokeWidth="0.0" style="-fx-font-size: 40;" text="User Info" wrappingWidth="262.59033074894046">
                <font>
                   <Font size="36.0" />
                </font>
             </Text>
+            <Pane id="dashboard blob" layoutX="10.0" layoutY="20.0" prefHeight="800.0" prefWidth="200.0" style="-fx-background-color: #2A2F4B; -fx-background-radius: 20;">
+               <children>
+                  <Button id="dashbp" fx:id="btnDashBoard1" layoutX="16.0" layoutY="158.0" mnemonicParsing="false" onAction="#goToDashboard" prefWidth="168.0" style="-fx-background-color: transparent; -fx-font-size: 18;" styleClass="text" text="Dashboard" textFill="WHITE">
+                     <font>
+                        <Font size="26.0" />
+                     </font>
+                  </Button>
+                  <Button fx:id="btn_allQuestions1" layoutX="16.0" layoutY="210.0" mnemonicParsing="false" onAction="#goToAllQuestions" prefWidth="168.0" style="-fx-background-color: transparent; -fx-font-size: 18;" text="Questions" textFill="WHITE">
+                     <font>
+                        <Font size="26.0" />
+                     </font>
+                  </Button>
+                  <Button fx:id="btn_addQuestion1" layoutX="1.0" layoutY="273.0" mnemonicParsing="false" onAction="#goToAddQuestion" prefHeight="51.0" prefWidth="198.0" style="-fx-background-color: #3A627A; -fx-font-size: 18;" text="+ Add Question  " textFill="WHITE">
+                     <font>
+                        <Font size="24.0" />
+                     </font>
+                  </Button>
+                  <Button fx:id="btnlogout1" layoutX="31.0" layoutY="718.0" mnemonicParsing="false" onAction="#goToLogin" prefWidth="168.0" style="-fx-background-color: transparent;" text="Logout" textFill="WHITE">
+                     <font>
+                        <Font size="26.0" />
+                     </font>
+                  </Button>
+                  <ImageView fitHeight="45.0" fitWidth="49.0" layoutX="22.0" layoutY="729.0">
+                     <image>
+                        <Image url="@images/logout_icon.png" />
+                     </image>
+                  </ImageView>
+                  <ImageView fitHeight="114.0" fitWidth="78.0" layoutX="64.0" layoutY="27.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@images/Logo.png" />
+                     </image>
+                  </ImageView>
+                  <Line endX="186.19998168945312" endY="80.80000305175781" layoutX="12.0" layoutY="57.0" startX="-10.799993515014648" startY="80.80000305175781" stroke="WHITE" />
+                  <Line endX="203.60000610351562" endY="80.79998779296875" layoutX="-15.0" layoutY="628.0" startX="21.999988555908203" startY="80.80000305175781" stroke="WHITE" />
+               </children>
+            </Pane>
          </children>
       </Pane>
    </children>

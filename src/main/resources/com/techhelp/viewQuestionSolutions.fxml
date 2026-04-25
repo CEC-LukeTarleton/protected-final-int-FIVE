@@ -71,47 +71,6 @@
                   </BottomNavigationButton>
                </children>
             </Pane>
-            <Button layoutX="1137.0" layoutY="1738.0" mnemonicParsing="false" prefHeight="67.0" prefWidth="78.0" style="-fx-background-color: #A8A9CB;">
-               <font>
-                  <Font size="18.0" />
-               </font>
-            </Button>
-            <Pane id="dashboard blob" layoutX="14.0" layoutY="20.0" prefHeight="969.0" prefWidth="196.0" style="-fx-background-color: #2A2F4B; -fx-background-radius: 20;">
-               <children>
-                  <Button id="btnDashBoard" fx:id="btnDashBoard" layoutX="19.0" layoutY="150.0" mnemonicParsing="false" onAction="#goToDashboard" prefWidth="168.0" style="-fx-background-color: transparent;" text="Dashboard" textFill="WHITE">
-                     <font>
-                        <Font size="24.0" />
-                     </font>
-                  </Button>
-                  <Button id="btn_allQuestions" fx:id="btn_allQuestions" layoutX="19.0" layoutY="212.0" mnemonicParsing="false" onAction="#goToAllQuestions" prefWidth="168.0" style="-fx-background-color: transparent;" text="Questions" textFill="WHITE">
-                     <font>
-                        <Font size="24.0" />
-                     </font>
-                  </Button>
-                  <Button id="btn_addQuestion" fx:id="btn_addQuestion" layoutX="4.0" layoutY="294.0" mnemonicParsing="false" onAction="#goToAddQuestion" prefHeight="51.0" prefWidth="190.0" style="-fx-background-color: #3A627A;" text="+ Add Question  " textFill="WHITE">
-                     <font>
-                        <Font size="24.0" />
-                     </font>
-                  </Button>
-                  <Button id="btnlogout" fx:id="btnlogout" layoutX="33.0" layoutY="903.0" mnemonicParsing="false" onAction="#goToLogin" prefWidth="168.0" style="-fx-background-color: transparent;" text="Logout" textFill="WHITE">
-                     <font>
-                        <Font size="26.0" />
-                     </font>
-                  </Button>
-                  <ImageView fitHeight="45.0" fitWidth="49.0" layoutX="16.0" layoutY="914.0">
-                     <image>
-                        <Image url="@images/logout_icon.png" />
-                     </image>
-                  </ImageView>
-                  <ImageView fitHeight="114.0" fitWidth="78.0" layoutX="67.0" layoutY="13.0" pickOnBounds="true" preserveRatio="true">
-                     <image>
-                        <Image url="@images/Logo.png" />
-                     </image>
-                  </ImageView>
-                  <Line endX="179.00003051757812" endY="80.80000305175781" layoutX="17.0" layoutY="55.0" startX="-10.799993515014648" startY="80.80000305175781" stroke="WHITE" />
-                  <Line endX="203.60000610351562" endY="80.79998779296875" layoutX="-5.0" layoutY="821.0" startX="21.999988555908203" startY="80.80000305175781" stroke="WHITE" />
-               </children>
-            </Pane>
             <Pane layoutX="236.0" layoutY="20.0" prefHeight="312.0" prefWidth="1285.0" style="-fx-background-color: #24263A; -fx-background-radius: 15;">
                <children>
                   <Label fx:id="questionTitleLabel" layoutX="8.0" layoutY="80.0" text="Two Sum" textFill="WHITE">
@@ -154,7 +113,7 @@
             </Pane>
             <Pane fx:id="solutionCardPane1" layoutX="236.0" layoutY="369.0" prefHeight="115.0" prefWidth="1295.0" style="-fx-background-color: #24263A; -fx-background-radius: 15;">
                <children>
-                  <TextArea id="txtboxSolutionCode" prefHeight="115.0" prefWidth="1295.0" style="-fx-background-color: #2C2F46; -fx-region-background: #2C2F46; -fx-control-inner-background: #2C2F46;" text="JAVA 🔥 | EASY SOLUTION ✅ | &lt;5MINS &#10;BreadLord &#10;The Brute Force approach is the fastest way to solve two sum in java. Loop through each element in x and find if there is another value that equals to target - x.&#10;&#10;">
+                  <TextArea id="txtboxSolutionCode" prefHeight="115.0" prefWidth="1295.0" style="-fx-background-color: #2C2F46; -fx-region-background: #2C2F46; -fx-control-inner-background: #2C2F46;" text="JAVA 🔥 | EASY SOLUTION ✅ | &lt;5MINS &#10;BreadLord &#10;The Brute Force approach is the fastest way to solve two sum in java. Loop through each element in x and find if there is another value that equals to target - x.&#10;&#10;" wrapText="true">
                      <font>
                         <Font size="18.0" />
                      </font>
@@ -302,6 +261,42 @@
                   <Image url="@../../../../../../../../Downloads/Chevron%20down.png" />
                </image>
             </ImageView>
+         </children>
+      </Pane>
+      <Pane id="dashboard blob" layoutX="10.0" layoutY="20.0" prefHeight="800.0" prefWidth="200.0" style="-fx-background-color: #2A2F4B; -fx-background-radius: 20;">
+         <children>
+            <Button id="dashbp" fx:id="btnDashBoard1" layoutX="16.0" layoutY="158.0" mnemonicParsing="false" onAction="#goToDashboard" prefWidth="168.0" style="-fx-background-color: transparent; -fx-font-size: 18;" styleClass="text" text="Dashboard" textFill="WHITE">
+               <font>
+                  <Font size="26.0" />
+               </font>
+            </Button>
+            <Button fx:id="btn_allQuestions1" layoutX="16.0" layoutY="210.0" mnemonicParsing="false" onAction="#goToAllQuestions" prefWidth="168.0" style="-fx-background-color: transparent; -fx-font-size: 18;" text="Questions" textFill="WHITE">
+               <font>
+                  <Font size="26.0" />
+               </font>
+            </Button>
+            <Button fx:id="btn_addQuestion1" layoutX="1.0" layoutY="273.0" mnemonicParsing="false" onAction="#goToAddQuestion" prefHeight="51.0" prefWidth="198.0" style="-fx-background-color: #3A627A; -fx-font-size: 18;" text="+ Add Question  " textFill="WHITE">
+               <font>
+                  <Font size="24.0" />
+               </font>
+            </Button>
+            <Button fx:id="btnlogout1" layoutX="31.0" layoutY="718.0" mnemonicParsing="false" onAction="#goToLogin" prefWidth="168.0" style="-fx-background-color: transparent;" text="Logout" textFill="WHITE">
+               <font>
+                  <Font size="26.0" />
+               </font>
+            </Button>
+            <ImageView fitHeight="45.0" fitWidth="49.0" layoutX="22.0" layoutY="729.0">
+               <image>
+                  <Image url="@images/logout_icon.png" />
+               </image>
+            </ImageView>
+            <ImageView fitHeight="114.0" fitWidth="78.0" layoutX="64.0" layoutY="27.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@images/Logo.png" />
+               </image>
+            </ImageView>
+            <Line endX="186.19998168945312" endY="80.80000305175781" layoutX="12.0" layoutY="57.0" startX="-10.799993515014648" startY="80.80000305175781" stroke="WHITE" />
+            <Line endX="203.60000610351562" endY="80.79998779296875" layoutX="-15.0" layoutY="628.0" startX="21.999988555908203" startY="80.80000305175781" stroke="WHITE" />
          </children>
       </Pane>
    </children>
