@@ -16,13 +16,13 @@
    <children>
       <Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="1080.0" prefWidth="1920.0" style="-fx-background-color: #1A1B2B;">
          <children>
-            <Button fx:id="detailsBtn" layoutX="236.0" layoutY="332.0" mnemonicParsing="false" style="-fx-background-color: #1A1B2B;" text="Details" textFill="#95a3b8">
+            <Button id="detailsBtn" fx:id="detailsBtn" layoutX="236.0" layoutY="332.0" mnemonicParsing="false" style="-fx-background-color: #1A1B2B;" text="Details" textFill="#95a3b8">
                <font>
                   <Font size="18.0" />
                </font>
             </Button>
             <Line endX="9.5" endY="8.0" layoutX="308.0" layoutY="357.0" startX="9.5" startY="-22.5" stroke="WHITE" />
-            <Button fx:id="solutionsBtn" layoutX="326.0" layoutY="334.0" mnemonicParsing="false" style="-fx-background-color: #1A1B2B;" text="Solutions" textFill="WHITE">
+            <Button id="solutionsBtn" fx:id="solutionsBtn" layoutX="326.0" layoutY="334.0" mnemonicParsing="false" style="-fx-background-color: #1A1B2B;" text="Solutions" textFill="WHITE">
                <font>
                   <Font size="18.0" />
                </font>
@@ -78,22 +78,22 @@
             </Button>
             <Pane id="dashboard blob" layoutX="14.0" layoutY="20.0" prefHeight="969.0" prefWidth="196.0" style="-fx-background-color: #2A2F4B; -fx-background-radius: 20;">
                <children>
-                  <Button fx:id="btnDashBoard" layoutX="19.0" layoutY="150.0" mnemonicParsing="false" onAction="#goToDashboard" prefWidth="168.0" style="-fx-background-color: transparent;" text="Dashboard" textFill="WHITE">
+                  <Button id="btnDashBoard" fx:id="btnDashBoard" layoutX="19.0" layoutY="150.0" mnemonicParsing="false" onAction="#goToDashboard" prefWidth="168.0" style="-fx-background-color: transparent;" text="Dashboard" textFill="WHITE">
                      <font>
                         <Font size="24.0" />
                      </font>
                   </Button>
-                  <Button fx:id="btn_allQuestions" layoutX="19.0" layoutY="212.0" mnemonicParsing="false" onAction="#goToAllQuestions" prefWidth="168.0" style="-fx-background-color: transparent;" text="Questions" textFill="WHITE">
+                  <Button id="btn_allQuestions" fx:id="btn_allQuestions" layoutX="19.0" layoutY="212.0" mnemonicParsing="false" onAction="#goToAllQuestions" prefWidth="168.0" style="-fx-background-color: transparent;" text="Questions" textFill="WHITE">
                      <font>
                         <Font size="24.0" />
                      </font>
                   </Button>
-                  <Button fx:id="btn_addQuestion" layoutX="4.0" layoutY="294.0" mnemonicParsing="false" onAction="#goToAddQuestion" prefHeight="51.0" prefWidth="190.0" style="-fx-background-color: #3A627A;" text="+ Add Question  " textFill="WHITE">
+                  <Button id="btn_addQuestion" fx:id="btn_addQuestion" layoutX="4.0" layoutY="294.0" mnemonicParsing="false" onAction="#goToAddQuestion" prefHeight="51.0" prefWidth="190.0" style="-fx-background-color: #3A627A;" text="+ Add Question  " textFill="WHITE">
                      <font>
                         <Font size="24.0" />
                      </font>
                   </Button>
-                  <Button fx:id="btnlogout" layoutX="33.0" layoutY="903.0" mnemonicParsing="false" onAction="#goToLogin" prefWidth="168.0" style="-fx-background-color: transparent;" text="Logout" textFill="WHITE">
+                  <Button id="btnlogout" fx:id="btnlogout" layoutX="33.0" layoutY="903.0" mnemonicParsing="false" onAction="#goToLogin" prefWidth="168.0" style="-fx-background-color: transparent;" text="Logout" textFill="WHITE">
                      <font>
                         <Font size="26.0" />
                      </font>
@@ -272,7 +272,7 @@
                   <Font size="18.0" />
                </font>
             </Label>
-            <Button fx:id="replyButton" layoutX="38.0" layoutY="100.0" mnemonicParsing="false" style="-fx-background-color: #8C00FF20;" text="Replies" textFill="#5fa1c4">
+            <Button id="repliesButton" fx:id="replyButton" layoutX="38.0" layoutY="100.0" mnemonicParsing="false" style="-fx-background-color: #8C00FF20;" text="Replies" textFill="#5fa1c4">
                <font>
                   <Font size="24.0" />
                </font>
