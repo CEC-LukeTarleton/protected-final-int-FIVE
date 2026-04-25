@@ -27,6 +27,7 @@ public class App extends Application {
 
         stage.setTitle("TechHelp Prototype v1.0");
         stage.setScene(scene);
+        stage.setFullScreen(true);
         stage.show();
     }
 
