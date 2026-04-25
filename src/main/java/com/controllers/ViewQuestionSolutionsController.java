@@ -8,15 +8,24 @@ import javafx.scene.control.TextArea;
 
 public class ViewQuestionSolutionsController {
 
-    @FXML private Label questionTitleLabel;
-    @FXML private Label likesLabel;
-    @FXML private TextArea solutionDisplayArea; 
-    
-    @FXML private Button detailsBtn;
-    @FXML private Button solutionsBtn;
-    @FXML private Button repliesButton;
-    @FXML private Button btnDashBoard;
-    @FXML private Button btn_allQuestions;
-    @FXML private Button btn_addQuestion;
+    @FXML
+    private Label questionTitleLabel;
+    @FXML
+    private Label likesLabel;
+    @FXML
+    private TextArea solutionDisplayArea;
+
+    @FXML
+    private Button detailsBtn;
+    @FXML
+    private Button solutionsBtn;
+    @FXML
+    private Button repliesButton;
+    @FXML
+    private Button btnDashBoard;
+    @FXML
+    private Button btn_allQuestions;
+    @FXML
+    private Button btn_addQuestion;
 
 }

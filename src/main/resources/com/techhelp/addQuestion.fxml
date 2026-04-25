@@ -225,26 +225,6 @@
                   </TextArea>
                </children>
             </Pane>
-            <Button layoutX="1161.0" layoutY="821.0" mnemonicParsing="false" style="-fx-background-color: E19C00;" text="Save As Draft">
-               <font>
-                  <Font size="14.0" />
-               </font>
-            </Button>
-            <Button layoutX="1283.0" layoutY="821.0" mnemonicParsing="false" prefHeight="30.0" prefWidth="68.0" style="-fx-background-color: #18BE97;" text="Publish">
-               <font>
-                  <Font size="14.0" />
-               </font>
-            </Button>
-            <Button layoutX="1082.0" layoutY="821.0" mnemonicParsing="false" style="-fx-background-color: #CF0E52;" text="Delete">
-               <font>
-                  <Font size="14.0" />
-               </font>
-            </Button>
-            <TextArea id="txtboxProblemDescription" layoutX="239.0" layoutY="146.0" prefHeight="251.0" prefWidth="505.0" style="-fx-background-color: #2C2F46; -fx-region-background: #2C2F46; -fx-control-inner-background: #2C2F46;" text="The Problem Goes Here......">
-               <font>
-                  <Font size="18.0" />
-               </font>
-            </TextArea>
             <Pane id="dashboard blob" layoutX="10.0" layoutY="20.0" prefHeight="800.0" prefWidth="200.0" style="-fx-background-color: #2A2F4B; -fx-background-radius: 20;">
                <children>
                   <Button id="dashbp" fx:id="btnDashBoard1" layoutX="16.0" layoutY="158.0" mnemonicParsing="false" onAction="#goToDashboard" prefWidth="168.0" style="-fx-background-color: transparent; -fx-font-size: 18;" styleClass="text" text="Dashboard" textFill="WHITE">
@@ -281,6 +261,26 @@
                   <Line endX="203.60000610351562" endY="80.79998779296875" layoutX="-15.0" layoutY="628.0" startX="21.999988555908203" startY="80.80000305175781" stroke="WHITE" />
                </children>
             </Pane>
+            <Button layoutX="1161.0" layoutY="821.0" mnemonicParsing="false" style="-fx-background-color: E19C00;" text="Save As Draft">
+               <font>
+                  <Font size="14.0" />
+               </font>
+            </Button>
+            <Button layoutX="1283.0" layoutY="821.0" mnemonicParsing="false" prefHeight="30.0" prefWidth="68.0" style="-fx-background-color: #18BE97;" text="Publish">
+               <font>
+                  <Font size="14.0" />
+               </font>
+            </Button>
+            <Button layoutX="1082.0" layoutY="821.0" mnemonicParsing="false" style="-fx-background-color: #CF0E52;" text="Delete">
+               <font>
+                  <Font size="14.0" />
+               </font>
+            </Button>
+            <TextArea id="txtboxProblemDescription" layoutX="239.0" layoutY="146.0" prefHeight="251.0" prefWidth="505.0" style="-fx-background-color: #2C2F46; -fx-region-background: #2C2F46; -fx-control-inner-background: #2C2F46;" text="The Problem Goes Here......">
+               <font>
+                  <Font size="18.0" />
+               </font>
+            </TextArea>
          </children>
       </Pane>
    </children>

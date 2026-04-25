@@ -17,8 +17,7 @@
     -transition-duration: 0.4s;
 }
 
-
-.toggle-button:before {
+.tableView .toggle-button:before {
     -fx-radius: 20;
     -fx-background-color: #2C2C2C;
     -fx-text-color: white;
