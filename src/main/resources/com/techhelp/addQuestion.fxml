@@ -63,17 +63,17 @@
                         </Label>
                         <Button layoutX="14.0" layoutY="40.0" mnemonicParsing="false" prefHeight="30.0" prefWidth="59.0" style="-fx-background-color: #18BE97;" text="Easy">
                            <font>
-                              <Font name="PT Serif Caption" size="14.0" />
+                              <Font size="14.0" />
                            </font>
                         </Button>
                         <Button layoutX="86.0" layoutY="40.0" mnemonicParsing="false" style="-fx-background-color: E19C00;" text="Challenging">
                            <font>
-                              <Font name="PT Serif Caption" size="14.0" />
+                              <Font size="14.0" />
                            </font>
                         </Button>
-                        <Button layoutX="199.0" layoutY="39.0" mnemonicParsing="false" prefHeight="33.0" prefWidth="73.0" style="-fx-background-color: #CF0E52;" text="Hard">
+                        <Button layoutX="189.0" layoutY="39.0" mnemonicParsing="false" prefHeight="33.0" prefWidth="73.0" style="-fx-background-color: #CF0E52;" text="Hard">
                            <font>
-                              <Font name="PT Serif Caption" size="14.0" />
+                              <Font size="14.0" />
                            </font>
                         </Button>
                      </children>
@@ -92,22 +92,22 @@
                         </Label>
                         <Button layoutX="14.0" layoutY="40.0" mnemonicParsing="false" prefHeight="30.0" prefWidth="59.0" style="-fx-background-color: #18BE97;" text="Java">
                            <font>
-                              <Font name="PT Serif Caption" size="14.0" />
+                              <Font size="14.0" />
                            </font>
                         </Button>
                         <Button layoutX="84.0" layoutY="40.0" mnemonicParsing="false" prefHeight="30.0" prefWidth="59.0" style="-fx-background-color: #18BE97;" text="C++">
                            <font>
-                              <Font name="PT Serif Caption" size="14.0" />
+                              <Font size="14.0" />
                            </font>
                         </Button>
                         <Button layoutX="152.0" layoutY="40.0" mnemonicParsing="false" prefHeight="30.0" prefWidth="68.0" style="-fx-background-color: #18BE97;" text="HTML">
                            <font>
-                              <Font name="PT Serif Caption" size="14.0" />
+                              <Font size="14.0" />
                            </font>
                         </Button>
                         <Button layoutX="231.0" layoutY="40.0" mnemonicParsing="false" prefHeight="30.0" prefWidth="73.0" style="-fx-background-color: #18BE97;" text="Python">
                            <font>
-                              <Font name="PT Serif Caption" size="14.0" />
+                              <Font size="14.0" />
                            </font>
                         </Button>
                      </children>
@@ -247,7 +247,7 @@
             </TextArea>
             <Pane id="dashboard blob" layoutX="14.0" layoutY="31.0" prefHeight="793.0" prefWidth="206.0" style="-fx-background-color: #2A2F4B; -fx-background-radius: 20;">
                <children>
-                  <Button fx:id="btnDashBoard1" layoutX="19.0" layoutY="157.0" mnemonicParsing="false" onAction="#goToDashboard" prefWidth="168.0" style="-fx-background-color: transparent; -fx-font-size: 18;" text="Dashboard" textFill="WHITE">
+                  <Button id="dashbp" fx:id="btnDashBoard1" layoutX="19.0" layoutY="157.0" mnemonicParsing="false" onAction="#goToDashboard" prefWidth="168.0" style="-fx-background-color: transparent; -fx-font-size: 18;" styleClass="text" text="Dashboard" textFill="WHITE">
                      <font>
                         <Font size="26.0" />
                      </font>
