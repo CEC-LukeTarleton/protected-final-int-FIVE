@@ -184,7 +184,6 @@ public class ViewAllQuestionsController {
 
         TagsColumn.setCellFactory(col -> new javafx.scene.control.TableCell<>() {
 
-            
             private final javafx.scene.layout.HBox container = new javafx.scene.layout.HBox();
 
             {
@@ -199,7 +198,6 @@ public class ViewAllQuestionsController {
                     setGraphic(null);
                     return;
                 }
-                
 
                 container.getChildren().clear();
 

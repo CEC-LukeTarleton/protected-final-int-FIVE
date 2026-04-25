@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.String?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.text.Font?>
+
+
+<AnchorPane prefHeight="1080.0" prefWidth="1920.0" style="-fx-background-color: #1A1B2B;" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.controllers.ViewQuestionDetailsController">
+   <children>
+      <Pane id="dashboard blob" layoutX="19.0" layoutY="69.0" prefHeight="838.0" prefWidth="223.0" style="-fx-background-color: #2A2F4B; -fx-background-radius: 20;">
+         <children>
+            <Button fx:id="btnDashBoard" ellipsisString="" layoutX="27.0" layoutY="222.0" mnemonicParsing="false" onAction="#goToDashboard" prefHeight="60.0" prefWidth="170.0" style="-fx-background-color: transparent;" text="Dashboard" textAlignment="CENTER" textFill="WHITE" textOverrun="CLIP">
+               <font>
+                  <Font size="26.0" />
+               </font>
+               <styleClass>
+                  <String fx:value="text" />
+                  <String fx:value="dashboardButton" />
+               </styleClass>
+            </Button>
+            <Button fx:id="btn_allQuestions" ellipsisString="" layoutX="28.0" layoutY="290.0" mnemonicParsing="false" onAction="#goToAllQuestions" prefWidth="168.0" style="-fx-background-color: transparent;" text="Questions" textAlignment="CENTER" textFill="WHITE" textOverrun="CLIP">
+               <font>
+                  <Font size="26.0" />
+               </font>
+               <styleClass>
+                  <String fx:value="text" />
+                  <String fx:value="dashboardButton" />
+               </styleClass>
+            </Button>
+            <Button fx:id="btn_addQuestion" ellipsisString="" layoutX="7.0" layoutY="368.0" mnemonicParsing="false" onAction="#goToAddQuestion" prefHeight="51.0" prefWidth="210.0" style="-fx-background-color: #3a627a;" text="+ Add Question      " textAlignment="CENTER" textFill="WHITE" textOverrun="CLIP">
+               <font>
+                  <Font size="24.0" />
+               </font>
+               <styleClass>
+                  <String fx:value="text" />
+                  <String fx:value="dashboardButton" />
+               </styleClass>
+            </Button>
+            <Button fx:id="btnlogout" layoutX="28.0" layoutY="768.0" mnemonicParsing="false" onAction="#goToLogin" prefWidth="168.0" style="-fx-background-color: transparent;" text="Logout" textAlignment="CENTER" textFill="WHITE" textOverrun="CLIP">
+               <font>
+                  <Font size="26.0" />
+               </font>
+               <styleClass>
+                  <String fx:value="text" />
+                  <String fx:value="dashboardButton" />
+               </styleClass>
+            </Button>
+            <ImageView fitHeight="150.0" fitWidth="140.0" layoutX="54.0" layoutY="40.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@images/Logo.png" />
+               </image>
+            </ImageView>
+         </children>
+      </Pane>
+   </children>
+</AnchorPane>
