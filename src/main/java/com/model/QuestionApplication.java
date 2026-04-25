@@ -3,7 +3,6 @@ package com.model;
 import java.time.LocalDate;
 import java.util.ArrayList;
 
-
 public class QuestionApplication {
 
     // Private attributes
@@ -37,7 +36,7 @@ public class QuestionApplication {
         UserList.getInstance().mkAccount(null, username, password, DOB, email, USCID, role); //call userlist mk account method if account is made with USCID
         return true;
     }
-    
+
     public static QuestionApplication getInstance() {
         if (questionApp == null) {
             questionApp = new QuestionApplication();
@@ -60,6 +59,7 @@ public class QuestionApplication {
 
     /**
      * calls the Login method in backend. Returns User.
+     *
      * @param username
      * @param password
      * @return User
@@ -254,13 +254,14 @@ public class QuestionApplication {
             System.out.println("Question not found.");
             return null;
         }
-       
+
         if (currentUser != null) {
+            currentUser.setLastViewedQuestion(question); // set the last viewed question for the user
             currentUser.incrementQuestionsViewed();
             DataWriter.saveUsers(); // save viewed question.
 
         }
-        
+
         this.currentQuestion = question;
         question.displayFull();
         return question;
@@ -270,7 +271,6 @@ public class QuestionApplication {
     public Question getCurrentQuestion() {
         return this.currentQuestion;
     }
-
 
     public void displayAllQuestions() {
         QuestionList.getInstance().displayAllQuestions();
@@ -358,15 +358,14 @@ public class QuestionApplication {
             solution = new Solution(username, title, content, language, difficulty, 0, sections);
         }
         currQuestion.getSolutions().add(solution);
-        
+
         if (currentUser != null) {
             currentUser.incrementSolutionsAdded(); //increment the number of solutions added by the user
             DataWriter.saveUsers();
         }
-       
+
         DataWriter.saveQuestions();
 
-        
     }
 
     public void addSolution(Question currQuestion, String username, String title, String content, Language language, Difficulty difficulty,
@@ -488,6 +487,7 @@ public class QuestionApplication {
 
     /**
      * Gets the current daily streak from the user
+     *
      * @return The current streak count
      */
     public int getStreakCount() {
@@ -498,16 +498,15 @@ public class QuestionApplication {
     }
 
     /**
-     * Completes the daily task for the current user
-     * Increments the streak by one and upates to user.json
+     * Completes the daily task for the current user Increments the streak by
+     * one and upates to user.json
      */
     public void completeDailyTask() {
-        if (currentUser != null ) {
+        if (currentUser != null) {
             currentUser.incrementStreak();
             DataWriter.saveUsers();
             System.out.println("Great Coding! Your daily streak is now: " + currentUser.getStreak());
         }
     }
-
 
 }

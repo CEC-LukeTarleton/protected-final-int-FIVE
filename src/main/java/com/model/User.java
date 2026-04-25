@@ -21,6 +21,7 @@ public class User {
     private int streak;
     private int questionsViewed;
     private int solutionsAdded;
+    private Question lastViewedQuestion; //store the question that the user last viewed, for the "jump back in" feature.
 
     /**
      * If the user already has a UUID, read in that UUID. else, generate a new
@@ -69,7 +70,7 @@ public class User {
      * @param Roles
      */
     public User(UUID id, String username, String password, String email, LocalDate DOB, Roles Roles, int streak, int questionsViewed,
-        int solutionsAdded
+            int solutionsAdded
     ) {
 
         if (id == null) {
@@ -235,6 +236,20 @@ public class User {
         return Roles;
     }
 
+    /**
+     * returns the last viewed question in the frontend
+     *
+     * @return last viewed question.
+     */
+    public Question getLastViewedQuestion() {
+        return this.lastViewedQuestion;
+    }
+
+    public void setLastViewedQuestion(Question question) {
+        this.lastViewedQuestion = question;
+
+    }
+
     // Favorite Question Methods
     public void addFavoriteQuestion(Question question) {
         if (!favoriteQuestion.contains(question)) {
@@ -346,7 +361,5 @@ public class User {
     public void incrementSolutionsAdded() {
         this.solutionsAdded++;
     }
+
 }
-
-
-

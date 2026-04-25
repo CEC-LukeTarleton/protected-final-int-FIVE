@@ -117,7 +117,7 @@
                               <Pane layoutX="21.0" layoutY="18.0" prefHeight="206.0" prefWidth="582.0" style="-fx-background-color: #1A1B2B; -fx-background-radius: 15;">
                                  <children>
                                     <Pane layoutX="158.0" layoutY="-3.0" prefHeight="200.0" prefWidth="200.0" />
-                                    <Label layoutX="20.0" layoutY="49.0" prefHeight="125.0" prefWidth="536.0" style="-fx-background-color: #2C2F46; -fx-background-radius: 15;" text="(Previous Question Details)" textFill="WHITE">
+                                    <Label fx:id="prevQuestion" layoutX="20.0" layoutY="49.0" prefHeight="125.0" prefWidth="536.0" style="-fx-background-color: #2C2F46; -fx-background-radius: 15; -fx-font-size: 23;" text="(Previous Question Details)" textFill="WHITE">
                                        <font>
                                           <Font size="19.0" />
                                        </font>
@@ -180,22 +180,22 @@
                                                 <Font name="PT Serif Caption Italic" size="24.0" />
                                              </font>
                                           </Text>
-                                          <Label fx:id="Question1" layoutX="19.0" layoutY="90.0" text="(Question Details)" textFill="WHITE">
+                                          <Label fx:id="Question1" layoutX="19.0" layoutY="90.0" onMouseClicked="#goToQuestion" style="-fx-font-size: 23;" text="(Question Details)" textFill="WHITE">
                                              <font>
                                                 <Font size="19.0" />
                                              </font>
                                           </Label>
-                                          <Label fx:id="Question2" layoutX="19.0" layoutY="200.0" text="(Question Details)" textFill="WHITE">
+                                          <Label fx:id="Question2" layoutX="19.0" layoutY="200.0" onMouseClicked="#goToQuestion" style="-fx-font-size: 23;" text="(Question Details)" textFill="WHITE">
                                              <font>
                                                 <Font size="19.0" />
                                              </font>
                                           </Label>
-                                          <Label fx:id="Question3" layoutX="19.0" layoutY="300.0" text="(Question Details)" textFill="WHITE">
+                                          <Label fx:id="Question3" layoutX="19.0" layoutY="300.0" onMouseClicked="#goToQuestion" style="-fx-font-size: 23;" text="(Question Details)" textFill="WHITE">
                                              <font>
                                                 <Font size="19.0" />
                                              </font>
                                           </Label>
-                                          <Label fx:id="Question4" layoutX="19.0" layoutY="415.0" text="(Question Details)" textFill="WHITE">
+                                          <Label fx:id="Question4" layoutX="19.0" layoutY="415.0" onMouseClicked="#goToQuestion" style="-fx-font-size: 23;" text="(Question Details)" textFill="WHITE">
                                              <font>
                                                 <Font size="19.0" />
                                              </font>
@@ -216,9 +216,29 @@
                                                 <Point3D />
                                              </rotationAxis>
                                           </Line>
-                                          <Label fx:id="btn_viewQuestionBtn" alignment="CENTER" layoutX="496.0" layoutY="8.0" onMouseClicked="#goToAllQuestions" prefHeight="45.0" prefWidth="227.0" style="-fx-background-color: #3a627a; -fx-background-radius: 13;" text="View Questions..." textAlignment="CENTER" textFill="WHITE" textOverrun="CLIP">
+                                          <Label fx:id="btn_viewAllQuestions" alignment="CENTER" layoutX="570.0" layoutY="8.0" onMouseClicked="#viewGoToAllQuestions" prefHeight="45.0" prefWidth="152.0" style="-fx-background-color: #3a627a; -fx-background-radius: 13; -fx-font-size: 19;" styleClass="column-header" text="View Questions..." textAlignment="CENTER" textFill="WHITE">
                                              <font>
-                                                <Font name="System Bold" size="30.0" />
+                                                <Font size="19.0" />
+                                             </font>
+                                          </Label>
+                                          <Label fx:id="difficultyQ1" layoutX="585.0" layoutY="90.0" style="-fx-font-size: 23;" text="Difficulty" textFill="WHITE">
+                                             <font>
+                                                <Font size="23.0" />
+                                             </font>
+                                          </Label>
+                                          <Label fx:id="difficultyQ2" layoutX="585.0" layoutY="200.0" style="-fx-font-size: 23;" text="Difficulty" textFill="WHITE">
+                                             <font>
+                                                <Font size="23.0" />
+                                             </font>
+                                          </Label>
+                                          <Label fx:id="difficultyQ3" layoutX="585.0" layoutY="300.0" style="-fx-font-size: 23;" text="Difficulty" textFill="WHITE">
+                                             <font>
+                                                <Font size="23.0" />
+                                             </font>
+                                          </Label>
+                                          <Label fx:id="difficultyQ4" layoutX="585.0" layoutY="415.0" style="-fx-font-size: 23;" text="Difficulty" textFill="WHITE">
+                                             <font>
+                                                <Font size="23.0" />
                                              </font>
                                           </Label>
                                        </children>

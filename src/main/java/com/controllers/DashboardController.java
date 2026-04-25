@@ -4,6 +4,7 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Collections;
 
+import com.model.Difficulty;
 import com.model.Question;
 import com.model.QuestionApplication;
 import com.model.QuestionList;
@@ -14,6 +15,7 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.input.MouseEvent;
 
 public class DashboardController {
 
@@ -26,7 +28,7 @@ public class DashboardController {
     private Button btn_addQuestion;
 
     @FXML
-    private Label btn_viewQuestionBtn;
+    private Label btn_viewAllQuestions;
 
     @FXML
     private Button btnlogout;
@@ -50,6 +52,12 @@ public class DashboardController {
     private Label username;
 
     @FXML
+    private Label prevQuestion;
+
+    @FXML
+    private Question q1, q2, q3, q4;
+
+    @FXML
     private Label Question1;
 
     @FXML
@@ -62,6 +70,18 @@ public class DashboardController {
     private Label Question4;
 
     @FXML
+    private Label difficultyQ1;
+
+    @FXML
+    private Label difficultyQ2;
+
+    @FXML
+    private Label difficultyQ3;
+
+    @FXML
+    private Label difficultyQ4;
+
+    @FXML
     void goToAddQuestion(ActionEvent event) throws IOException {
         App.setRoot("addQuestion");
 
@@ -69,6 +89,12 @@ public class DashboardController {
 
     @FXML
     void goToAllQuestions(ActionEvent event) throws IOException {
+        App.setRoot("allQuestions");
+
+    }
+
+    @FXML
+    void viewGoToAllQuestions(MouseEvent event) throws IOException { //for when the user clicks the 'view questions' button
         App.setRoot("allQuestions");
 
     }
@@ -91,12 +117,35 @@ public class DashboardController {
     }
 
     @FXML
+    void goToQuestion(MouseEvent event) throws IOException {
+
+        Object source = event.getSource();
+        Question selected = null;
+
+        if (source == Question1) {
+            selected = q1;
+        } else if (source == Question2) {
+            selected = q2;
+        } else if (source == Question3) {
+            selected = q3;
+        } else if (source == Question4) {
+            selected = q4;
+        }
+
+        if (selected != null) {
+            QuestionApplication.getInstance().viewQuestion(selected);
+            App.setRoot("viewQuestion");
+        }
+    }
+
+    @FXML
     public void initialize() {
         User user = QuestionApplication.getInstance().getCurrentUser();
         if (user != null) {
             setUser(user);
             setUpProgressTab();
             setUpQuestionsMayLike();
+            setUpPrevQuestion();
         } else {
             System.out.println("No user is currently logged in.");
         }
@@ -136,38 +185,63 @@ public class DashboardController {
         //shuffle questions
         Collections.shuffle(questions);
 
-        String questionINFO = "";
-
         if (questions.size() > 0) {
+            q1 = questions.get(0);
 
-            questionINFO = questions.get(0).getTitle() + " by" + questions.get(0).getUsername()
-                    + " | " + questions.get(0).getDifficulty() + " | " + questions.get(0).getLanguage();
-            Question1.setText(questionINFO);
+            Question1.setText(q1.getTitle());
+            styleDifficulty(difficultyQ1, q1.getDifficulty());
         }
 
         if (questions.size() > 1) {
+            q2 = questions.get(1);
 
-            questionINFO = questions.get(1).getTitle() + " by" + questions.get(1).getUsername()
-                    + " | " + questions.get(1).getDifficulty() + " | " + questions.get(1).getLanguage();
-            Question2.setText(questionINFO);
+            Question2.setText(q2.getTitle());
+            styleDifficulty(difficultyQ2, q2.getDifficulty());
         }
 
         if (questions.size() > 2) {
+            q3 = questions.get(2);
 
-            questionINFO = questions.get(2).getTitle() + " by" + questions.get(2).getUsername()
-                    + " | " + questions.get(2).getDifficulty() + " | " + questions.get(2).getLanguage();
-            Question3.setText(questionINFO);
+            Question3.setText(q3.getTitle());
+            styleDifficulty(difficultyQ3, q3.getDifficulty());
         }
 
         if (questions.size() > 3) {
+            q4 = questions.get(3);
 
-            questionINFO = questions.get(3).getTitle() + " by" + questions.get(3).getUsername()
-                    + " | " + questions.get(3).getDifficulty() + " | " + questions.get(3).getLanguage();
-            Question4.setText(questionINFO);
+            Question4.setText(q4.getTitle());
+            styleDifficulty(difficultyQ4, q4.getDifficulty());
         }
-
     }
 
     public void setUpPrevQuestion() {
+        Question prevQ = this.currentUser.getLastViewedQuestion();
+
+        if (prevQ != null) {
+            prevQuestion.setText(prevQ.getTitle());
+        } else {
+            prevQuestion.setText("No previous question");
+
+        }
     }
+
+    private void styleDifficulty(Label label, Difficulty diff) {
+
+        label.setText(diff.toString());
+
+        switch (diff) {
+            case EASY:
+                label.setStyle("-fx-background-color: #18BE97; -fx-text-fill: white; -fx-padding: 4 10; -fx-font-size: 22; -fx-background-radius: 12;");
+                break;
+
+            case CHALLENGING:
+                label.setStyle("-fx-background-color: #E19C00; -fx-text-fill: white; -fx-padding: 4 10; -fx-font-size: 22; -fx-background-radius: 12;");
+                break;
+
+            case HARD:
+                label.setStyle("-fx-background-color: #CF0E52; -fx-text-fill: white; -fx-padding: 4 10; -fx-font-size: 22; -fx-background-radius: 12;");
+                break;
+        }
+    }
+
 }

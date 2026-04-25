@@ -77,7 +77,7 @@ public class ViewAllQuestionsController {
     public void initialize() {
 
         questionTABLE.setOnMouseClicked(event -> {
-            if (event.getClickCount() == 1) { // single click (use 2 if you want double click)
+            if (event.getClickCount() == 2) { // single click (use 2 if you want double click)
                 Question selected = questionTABLE.getSelectionModel().getSelectedItem();
 
                 if (selected != null) {
