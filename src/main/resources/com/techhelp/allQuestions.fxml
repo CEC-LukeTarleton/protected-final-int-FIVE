@@ -34,7 +34,7 @@
             </TableView>
             <Pane id="dashboard blob" layoutX="36.0" layoutY="70.0" prefHeight="838.0" prefWidth="223.0" style="-fx-background-color: #2A2F4B; -fx-background-radius: 20;">
                <children>
-                  <Button fx:id="btnDashBoard" ellipsisString="" layoutX="27.0" layoutY="222.0" mnemonicParsing="false" onAction="#goToDashboard" prefHeight="60.0" prefWidth="170.0" text="Dashboard" textAlignment="CENTER" textFill="WHITE" textOverrun="CLIP">
+                  <Button fx:id="btnDashBoard" ellipsisString="" layoutX="27.0" layoutY="288.0" mnemonicParsing="false" onAction="#goToDashboard" prefHeight="60.0" prefWidth="170.0" text="Dashboard" textAlignment="CENTER" textFill="WHITE" textOverrun="CLIP">
                      <font>
                         <Font size="26.0" />
                      </font>
@@ -43,7 +43,7 @@
                         <String fx:value="dashboardButton" />
                      </styleClass>
                   </Button>
-                  <Button fx:id="btn_allQuestions" ellipsisString="" layoutX="28.0" layoutY="290.0" mnemonicParsing="false" onAction="#goToAllQuestions" prefWidth="168.0" text="Questions" textAlignment="CENTER" textFill="WHITE" textOverrun="CLIP">
+                  <Button fx:id="btn_allQuestions" ellipsisString="" layoutX="28.0" layoutY="364.0" mnemonicParsing="false" onAction="#goToAllQuestions" prefWidth="168.0" text="Questions" textAlignment="CENTER" textFill="WHITE" textOverrun="CLIP">
                      <font>
                         <Font size="26.0" />
                      </font>
@@ -52,7 +52,7 @@
                         <String fx:value="dashboardButton" />
                      </styleClass>
                   </Button>
-                  <Button fx:id="btn_addQuestion" ellipsisString="" layoutX="7.0" layoutY="368.0" mnemonicParsing="false" onAction="#goToAddQuestion" prefHeight="51.0" prefWidth="210.0" style="-fx-background-color: #3a627a;" text="+ Add Question      " textAlignment="CENTER" textFill="WHITE" textOverrun="CLIP">
+                  <Button fx:id="btn_addQuestion" ellipsisString="" layoutX="7.0" layoutY="419.0" mnemonicParsing="false" onAction="#goToAddQuestion" prefHeight="51.0" prefWidth="210.0" style="-fx-background-color: #3a627a;" text="+ Add Question      " textAlignment="CENTER" textFill="WHITE" textOverrun="CLIP">
                      <font>
                         <Font size="24.0" />
                      </font>
@@ -75,6 +75,15 @@
                         <Image url="@images/Logo.png" />
                      </image>
                   </ImageView>
+                  <Button fx:id="btnDashBoard1" ellipsisString="" layoutX="27.0" layoutY="220.0" mnemonicParsing="false" onAction="#goToDashboard" prefHeight="60.0" prefWidth="170.0" text="View My Profile" textAlignment="CENTER" textFill="WHITE" textOverrun="CLIP">
+                     <font>
+                        <Font size="26.0" />
+                     </font>
+                     <styleClass>
+                        <String fx:value="text" />
+                        <String fx:value="dashboardButton" />
+                     </styleClass>
+                  </Button>
                </children>
             </Pane>
             <Pane id="Search Questions Blob" layoutX="466.0" layoutY="46.0" prefHeight="55.0" prefWidth="970.0" style="-fx-background-color: #2A2F4B; -fx-background-radius: 15;" stylesheets="@style.css">
