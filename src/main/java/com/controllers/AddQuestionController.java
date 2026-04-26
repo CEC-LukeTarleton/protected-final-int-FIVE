@@ -24,6 +24,8 @@ public class AddQuestionController {
     private Button btnSaveAsDraft;
     @FXML
     private Button btnPublish;
+    @FXML
+    private Button btnProfile;
 
     @FXML
     private TextField txtQuestionTitle;
@@ -59,6 +61,11 @@ public class AddQuestionController {
     @FXML
     public void goToLogin(ActionEvent event) throws IOException {
         App.setRoot("login");
+    }
+    
+    @FXML
+    public void goToProfile(ActionEvent event) throws IOException {
+        App.setRoot("userInfo");
     }
 
     @FXML

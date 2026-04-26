@@ -35,6 +35,10 @@ public class ViewQuestionSolutionsController {
     private Button btn_allQuestions;
     @FXML
     private Button btn_addQuestion;
+    @FXML
+    private Button btnProfile;
+    @FXML
+    private Button btnlogout;
 
     //Check ListView for both Comments and Solutions
 
@@ -81,6 +85,10 @@ public class ViewQuestionSolutionsController {
     @FXML
     void goToLogin(ActionEvent event) throws IOException {
         App.setRoot("login");
+    }
+    @FXML
+    public void goToProfile(ActionEvent event) throws IOException {
+        App.setRoot("userInfo");
     }
 }
 

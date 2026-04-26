@@ -297,7 +297,7 @@
             </ImageView>
             <Line endX="186.19998168945312" endY="80.80000305175781" layoutX="12.0" layoutY="57.0" startX="-10.799993515014648" startY="80.80000305175781" stroke="WHITE" />
             <Line endX="203.60000610351562" endY="80.79998779296875" layoutX="-15.0" layoutY="628.0" startX="21.999988555908203" startY="80.80000305175781" stroke="WHITE" />
-            <Button id="dashbp" fx:id="btnDashBoard11" layoutX="14.0" layoutY="154.0" mnemonicParsing="false" onAction="#goToDashboard" prefWidth="168.0" style="-fx-background-color: transparent; -fx-font-size: 18;" styleClass="text" text="View My Profile" textFill="WHITE">
+            <Button id="btnProfile" fx:id="btnDashBoard11" layoutX="14.0" layoutY="154.0" mnemonicParsing="false" onAction="#goToDashboard" prefWidth="168.0" style="-fx-background-color: transparent; -fx-font-size: 18;" styleClass="text" text="View My Profile" textFill="WHITE">
                <font>
                   <Font size="26.0" />
                </font>
