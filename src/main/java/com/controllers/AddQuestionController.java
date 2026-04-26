@@ -1,7 +1,6 @@
 package com.controllers;
 
 import java.io.IOException;
-import java.lang.classfile.Label;
 
 import com.model.Course;
 import com.model.Difficulty;
@@ -29,8 +28,7 @@ public class AddQuestionController {
     private Button btnProfile;
 
     @FXML
-    private Label txtQuestionTitle;
-    
+    private TextField txtQuestionTitle;
     @FXML
     private TextArea problemDescription;
     @FXML
