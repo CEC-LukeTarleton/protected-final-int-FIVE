@@ -80,6 +80,7 @@ public class DashboardController {
 
     @FXML
     private Label difficultyQ4;
+    @FXML private Button btnProfile;
 
     @FXML
     void goToAddQuestion(ActionEvent event) throws IOException {
@@ -116,6 +117,11 @@ public class DashboardController {
         App.setRoot("login"); //maybe this should do smth else? idk what 
 
     }
+    @FXML
+    void goToProfile(ActionEvent event) throws IOException{
+        App.setRoot("userInfo");
+    }
+    
 
     @FXML
     void goToQuestion(MouseEvent event) throws IOException {

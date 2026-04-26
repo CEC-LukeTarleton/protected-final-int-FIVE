@@ -36,6 +36,7 @@ public class UserInfoController {
     @FXML private Button btn_addQuestion1;
     @FXML private Button btn_allQuestions1;
     @FXML private Button btnlogout1;
+    @FXML private Button btnProfile;
 
 
     @FXML
@@ -79,6 +80,11 @@ public class UserInfoController {
     @FXML
     void goToLogin(ActionEvent event) throws IOException{
         App.setRoot("login");
+    }
+
+    @FXML
+    void goToProfile(ActionEvent event) throws IOException{
+        App.setRoot("userInfo");
     }
 
     @FXML
