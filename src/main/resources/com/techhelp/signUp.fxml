@@ -17,94 +17,95 @@
 <?import javafx.scene.text.Font?>
 <?import javafx.scene.text.Text?>
 
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" pickOnBounds="false" prefHeight="1080.0" prefWidth="1920.0" stylesheets="@style.css" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.controllers.SignUpController">
-   <children>
-      <VBox alignment="CENTER" layoutX="581.8" layoutY="90.4" prefHeight="894.0" prefWidth="760.0" spacing="20.0" style="-fx-background-color: #2A2F4B; -fx-background-radius: 25;" AnchorPane.bottomAnchor="90.39999999999998" AnchorPane.leftAnchor="581.8" AnchorPane.rightAnchor="578.2" AnchorPane.topAnchor="90.4">
-         <stylesheets>
-            <URL value="@style.css" />
-         </stylesheets>
-         <children>
-            <ImageView fitHeight="137.0" fitWidth="145.0" pickOnBounds="true" preserveRatio="true">
-               <image>
-                  <Image url="@images/anonUserPFP.png" />
-               </image>
-               <VBox.margin>
-                  <Insets top="40.0" />
-               </VBox.margin>
-            </ImageView>
-            <Text fill="WHITE" strokeType="OUTSIDE" strokeWidth="0.0" styleClass="text" text="Registration" textAlignment="CENTER">
-               <font>
-                  <Font name="Cambria Bold" size="40.0" />
-               </font>
-               <VBox.margin>
-                  <Insets bottom="-40.0" />
-               </VBox.margin>
-            </Text>
-            <GridPane prefHeight="0.0" prefWidth="760.0">
-               <columnConstraints>
-                  <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
-               </columnConstraints>
-               <rowConstraints>
-                  <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                  <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-               </rowConstraints>
-            </GridPane>
-            <Line endX="100.0" startX="-100.0" styleClass="line">
-               <VBox.margin>
-                  <Insets bottom="-20.0" />
-               </VBox.margin></Line>
-            <Text fill="WHITE" strokeType="OUTSIDE" strokeWidth="0.0" text="Select Role:" textAlignment="CENTER">
-               <VBox.margin>
-                  <Insets bottom="-20.0" />
-               </VBox.margin>
-               <font>
-                  <Font size="25.0" />
-               </font>
-            </Text>
-            <HBox alignment="TOP_CENTER" prefHeight="49.0" prefWidth="201.0" spacing="15.0">
-               <children>
-                  <ToggleButton contentDisplay="CENTER" mnemonicParsing="false" prefHeight="30.0" prefWidth="100.0" text="User" textAlignment="CENTER">
-                     <HBox.margin>
-                        <Insets top="5.0" />
-                     </HBox.margin>
-                     <font>
-                        <Font size="16.0" />
-                     </font>
-                  </ToggleButton>
-                  <ToggleButton contentDisplay="CENTER" mnemonicParsing="false" prefHeight="30.0" prefWidth="100.0" text="Student" textAlignment="CENTER">
-                     <HBox.margin>
-                        <Insets top="5.0" />
-                     </HBox.margin>
-                     <font>
-                        <Font size="16.0" />
-                     </font>
-                  </ToggleButton>
-                  <ToggleButton contentDisplay="CENTER" mnemonicParsing="false" prefHeight="30.0" prefWidth="100.0" text="Editor" textAlignment="CENTER">
-                     <HBox.margin>
-                        <Insets top="5.0" />
-                     </HBox.margin>
-                     <font>
-                        <Font size="16.0" />
-                     </font>
-                  </ToggleButton>
-               </children>
-            </HBox>
-            <VBox fx:id="signUpBox" alignment="CENTER" prefWidth="933.0" spacing="20.0">
-               <children>
-                  <TextField fx:id="Email" maxHeight="-Infinity" maxWidth="-Infinity" prefHeight="40.0" prefWidth="350.0" promptText="Enter Username..." styleClass="inputField" stylesheets="@style.css" />
-                  <TextField fx:id="Email2" maxHeight="-Infinity" maxWidth="-Infinity" prefHeight="40.0" prefWidth="350.0" promptText="Enter Email..." styleClass="inputField" stylesheets="@style.css" />
-                  <TextField fx:id="Email1" maxHeight="-Infinity" maxWidth="-Infinity" prefHeight="40.0" prefWidth="350.0" promptText="Enter Password..." styleClass="inputField" stylesheets="@style.css" />
-                  <TextField fx:id="DOB" maxHeight="-Infinity" maxWidth="-Infinity" prefHeight="40.0" prefWidth="350.0" promptText="Enter Date of Birth..." styleClass="inputField" stylesheets="@style.css" />
-                  <TextField fx:id="USCID" maxHeight="-Infinity" maxWidth="-Infinity" prefHeight="40.0" prefWidth="350.0" promptText="Enter USC ID...                  (Optional)" styleClass="inputField" stylesheets="@style.css" />
-               </children>
-            </VBox>
-            <VBox alignment="TOP_CENTER" prefHeight="274.0" prefWidth="760.0" spacing="10.0">
-               <children>
-                  <Button id="SignUpButton" fx:id="btnUser1" maxHeight="-Infinity" maxWidth="-Infinity" onAction="#user" prefHeight="75.0" prefWidth="200.0" styleClass="login-btn" text="Register" />
-                  <Button id="LoginButton" fx:id="btnUser11" maxHeight="-Infinity" maxWidth="-Infinity" onAction="#user" prefHeight="75.0" prefWidth="200.0" styleClass="signup-btn" text="Login" textAlignment="CENTER" />
-               </children>
-            </VBox>
-         </children>
-      </VBox>
-   </children>
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" pickOnBounds="false" prefHeight="1041.0" prefWidth="1677.0" stylesheets="@style.css" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.controllers.SignUpController">
+  <children>
+    <VBox alignment="CENTER" layoutX="581.8" layoutY="90.4" prefHeight="920.0" prefWidth="1277.0" spacing="20.0" style="-fx-background-color: #2A2F4B; -fx-background-radius: 25;" AnchorPane.bottomAnchor="31.0" AnchorPane.leftAnchor="200.0" AnchorPane.rightAnchor="200.0" AnchorPane.topAnchor="90.0">
+      <stylesheets>
+        <URL value="@style.css" />
+      </stylesheets>
+      <children>
+        <ImageView fitHeight="117.0" fitWidth="145.0" pickOnBounds="true" preserveRatio="true">
+          <image>
+            <Image url="@images/anonUserPFP.png" />
+          </image>
+          <VBox.margin>
+            <Insets top="40.0" />
+          </VBox.margin>
+        </ImageView>
+        <Text fill="WHITE" strokeType="OUTSIDE" strokeWidth="0.0" styleClass="text" text="Registration" textAlignment="CENTER">
+          <font>
+            <Font name="Cambria Bold" size="40.0" />
+          </font>
+          <VBox.margin>
+            <Insets bottom="-40.0" />
+          </VBox.margin>
+        </Text>
+        <GridPane prefHeight="0.0" prefWidth="760.0">
+          <columnConstraints>
+            <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+          </columnConstraints>
+          <rowConstraints>
+            <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+            <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+          </rowConstraints>
+        </GridPane>
+        <Line endX="100.0" startX="-100.0" styleClass="line">
+          <VBox.margin>
+            <Insets bottom="-20.0" />
+          </VBox.margin>
+        </Line>
+        <Text fill="WHITE" strokeType="OUTSIDE" strokeWidth="0.0" text="Select Role:" textAlignment="CENTER">
+          <VBox.margin>
+            <Insets bottom="-20.0" />
+          </VBox.margin>
+          <font>
+            <Font size="25.0" />
+          </font>
+        </Text>
+        <HBox alignment="TOP_CENTER" prefHeight="49.0" prefWidth="201.0" spacing="15.0">
+          <children>
+            <ToggleButton fx:id="btnUser1" contentDisplay="CENTER" mnemonicParsing="false" prefHeight="30.0" prefWidth="100.0" text="User" textAlignment="CENTER">
+              <HBox.margin>
+                <Insets top="5.0" />
+              </HBox.margin>
+              <font>
+                <Font size="16.0" />
+              </font>
+            </ToggleButton>
+            <ToggleButton fx:id="btnUser11" contentDisplay="CENTER" mnemonicParsing="false" prefHeight="30.0" prefWidth="100.0" text="Student" textAlignment="CENTER">
+              <HBox.margin>
+                <Insets top="5.0" />
+              </HBox.margin>
+              <font>
+                <Font size="16.0" />
+              </font>
+            </ToggleButton>
+            <ToggleButton fx:id="btnUser111" contentDisplay="CENTER" mnemonicParsing="false" prefHeight="30.0" prefWidth="100.0" text="Editor" textAlignment="CENTER">
+              <HBox.margin>
+                <Insets top="5.0" />
+              </HBox.margin>
+              <font>
+                <Font size="16.0" />
+              </font>
+            </ToggleButton>
+          </children>
+        </HBox>
+        <VBox fx:id="signUpBox" alignment="CENTER" prefHeight="300.0" prefWidth="1277.0" spacing="20.0">
+          <children>
+            <TextField fx:id="Email" maxHeight="-Infinity" maxWidth="-Infinity" prefHeight="40.0" prefWidth="350.0" promptText="Enter Username..." styleClass="inputField" stylesheets="@style.css" />
+            <TextField fx:id="Email2" maxHeight="-Infinity" maxWidth="-Infinity" prefHeight="40.0" prefWidth="350.0" promptText="Enter Email..." styleClass="inputField" stylesheets="@style.css" />
+            <TextField fx:id="Email1" maxHeight="-Infinity" maxWidth="-Infinity" prefHeight="40.0" prefWidth="350.0" promptText="Enter Password..." styleClass="inputField" stylesheets="@style.css" />
+            <TextField fx:id="DOB" maxHeight="-Infinity" maxWidth="-Infinity" prefHeight="40.0" prefWidth="350.0" promptText="Enter Date of Birth... (MM/DD/YYYY)" styleClass="inputField" stylesheets="@style.css" />
+            <TextField fx:id="USCID" maxHeight="-Infinity" maxWidth="-Infinity" prefHeight="40.0" prefWidth="350.0" promptText="Enter USC ID... (Optional)" styleClass="inputField" stylesheets="@style.css" />
+          </children>
+        </VBox>
+        <VBox alignment="TOP_CENTER" prefHeight="274.0" prefWidth="760.0" spacing="10.0">
+          <children>
+            <Button id="SignUpButton" fx:id="btnUser1" maxHeight="-Infinity" maxWidth="-Infinity" onAction="#user" prefHeight="45.0" prefWidth="200.0" style="-fx-font-size: 20;" styleClass="login-btn" text="Register" />
+            <Button id="LoginButton" fx:id="btnUser11" maxHeight="-Infinity" maxWidth="-Infinity" onAction="#user" prefHeight="31.0" prefWidth="200.0" style="-fx-font-size: 20;" styleClass="signup-btn" text="Login" textAlignment="CENTER" />
+          </children>
+        </VBox>
+      </children>
+    </VBox>
+  </children>
 </AnchorPane>

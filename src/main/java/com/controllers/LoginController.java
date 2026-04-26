@@ -19,19 +19,36 @@ import javafx.scene.layout.VBox;
 // This will match the Login screen
 public class LoginController implements Initializable {
 
-    @FXML private TextField txtUserName;
-    @FXML private PasswordField txtPassWord;
-    @FXML private TextField Email;
-    @FXML private TextField DOB;
-    @FXML private TextField USCID;
-    
-    @FXML @SuppressWarnings("unused") private Button btnlogin;
-    @FXML @SuppressWarnings("unused") private Button btnSignUp;
-    @FXML @SuppressWarnings("unused") private Button btnHome;
-    @FXML @SuppressWarnings("unused") private Button btnDashBoard;
-    @FXML @SuppressWarnings("unused") private Button btnForgotPassword;
-    
-    @FXML @SuppressWarnings("unused") private VBox loginBox;
+    @FXML
+    private TextField txtUserName;
+    @FXML
+    private PasswordField txtPassWord;
+    @FXML
+    private TextField Email;
+    @FXML
+    private TextField DOB;
+    @FXML
+    private TextField USCID;
+
+    @FXML
+    @SuppressWarnings("unused")
+    private Button btnlogin;
+    @FXML
+    @SuppressWarnings("unused")
+    private Button btnSignUp;
+    @FXML
+    @SuppressWarnings("unused")
+    private Button btnHome;
+    @FXML
+    @SuppressWarnings("unused")
+    private Button btnDashBoard;
+    @FXML
+    @SuppressWarnings("unused")
+    private Button btnForgotPassword;
+
+    @FXML
+    @SuppressWarnings("unused")
+    private VBox loginBox;
 
     @Override
     public void initialize(URL location, ResourceBundle resources) {
@@ -39,7 +56,8 @@ public class LoginController implements Initializable {
         System.out.println("Login screen loaded.");
     }
 
-    @FXML @SuppressWarnings("unused")
+    @FXML
+    @SuppressWarnings("unused")
     void login(ActionEvent event) throws IOException {
 
         String username = txtUserName.getText();
@@ -51,10 +69,10 @@ public class LoginController implements Initializable {
         /**
          * Action that marks a incorrect login as invalid
          */
-        if (enteredUser == null ||
-            enteredUser.getUsername() == null ||
-            !enteredUser.getUsername().equals(username) ||
-            !enteredUser.getPassword().equals(password)) {
+        if (enteredUser == null
+                || enteredUser.getUsername() == null
+                || !enteredUser.getUsername().equals(username)
+                || !enteredUser.getPassword().equals(password)) {
 
             System.out.println("Invalid Credientials.");
             return;
@@ -65,7 +83,8 @@ public class LoginController implements Initializable {
 
     }
 
-    @FXML @SuppressWarnings("unused")
+    @FXML
+    @SuppressWarnings("unused")
     void signUp(ActionEvent event) throws IOException {
         System.out.println("Sign Up Clicked");
         App.setRoot("signUp");
@@ -74,7 +93,8 @@ public class LoginController implements Initializable {
     /*
     * Action that goes to the home screen when the home button is clicked
      */
-    @FXML @SuppressWarnings("unused")
+    @FXML
+    @SuppressWarnings("unused")
     void Home(ActionEvent event) throws IOException {
         App.setRoot("Dashboard"); // or whatever screen you want
     }

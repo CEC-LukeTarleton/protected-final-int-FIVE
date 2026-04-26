@@ -34,6 +34,7 @@ public class AddQuestionSectionController implements Initializable{
     @FXML private Button btn_addQuestion1;
     @FXML private Button btn_allQuestions1;
     @FXML private Button btnlogout1;
+    @FXML private Button btnProfile;
 
     @Override
     public void initialize(URL location, ResourceBundle resources) {
@@ -94,6 +95,10 @@ public class AddQuestionSectionController implements Initializable{
     void goToLogin(ActionEvent event) throws IOException {
         App.setRoot("login");
 
+    }
+    @FXML
+    public void goToProfile(ActionEvent event) throws IOException {
+        App.setRoot("userInfo");
     }
 
 

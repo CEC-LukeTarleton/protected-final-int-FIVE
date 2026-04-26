@@ -71,6 +71,10 @@ public class AddSolutionController implements Initializable {
         App.setRoot("login");
 
     }
+    @FXML
+    public void goToProfile(ActionEvent event) throws IOException {
+        App.setRoot("userInfo");
+    }
 
     @FXML
     void cancel(ActionEvent event) throws IOException {
