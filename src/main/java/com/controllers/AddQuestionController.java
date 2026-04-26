@@ -89,7 +89,7 @@ public class AddQuestionController {
             return;
         }
         Question question = createQuestionFromInput();
-        System.out.println("Draft saved: " + question);
+        System.out.println("Draft saved: " + question.getTitle());
 
         clearFields();
     }
