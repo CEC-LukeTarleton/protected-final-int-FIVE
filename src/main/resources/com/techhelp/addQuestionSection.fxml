@@ -286,7 +286,7 @@
                   <Font size="18.0" />
                </font>
             </TextArea>
-        <Pane layoutX="460.0" layoutY="120.0" prefHeight="500.0" prefWidth="600.0" style="-fx-background-color: #2A2F4B; -fx-border-color: #ADDBDF;">
+        <Pane fx:id="addSectionPane" layoutX="460.0" layoutY="120.0" prefHeight="500.0" prefWidth="600.0" style="-fx-background-color: #2A2F4B; -fx-border-color: #ADDBDF;">
           <children>
             <Label layoutX="14.0" layoutY="14.0" prefHeight="18.0" prefWidth="141.0" style="-fx-font-size: 20;" text="Header:" textFill="WHITE">
               <font>
@@ -298,17 +298,17 @@
                 <Font name="PT Serif Caption" size="18.0" />
               </font>
             </Label>
-            <TextArea id="txtboxProblemDescription" layoutX="14.0" layoutY="44.0" prefHeight="110.0" prefWidth="571.0" style="-fx-background-color: #2C2F46; -fx-region-background: #2C2F46; -fx-control-inner-background: #2C2F46;" text="Enter Header Here.....">
+            <TextArea id="txtboxProblemDescription" fx:id="txtboxSectionHeader" layoutX="14.0" layoutY="44.0" prefHeight="110.0" prefWidth="571.0" style="-fx-background-color: #2C2F46; -fx-region-background: #2C2F46; -fx-control-inner-background: #2C2F46;" text="Enter Header Here.....">
               <font>
                 <Font size="18.0" />
               </font>
             </TextArea>
-            <TextArea id="txtboxProblemDescription" layoutX="15.0" layoutY="223.0" prefHeight="219.0" prefWidth="571.0" style="-fx-background-color: #2C2F46; -fx-region-background: #2C2F46; -fx-control-inner-background: #2C2F46;" text="Enter Content Here.....">
+            <TextArea id="txtboxProblemDescription" fx:id="txtboxSectionContent" layoutX="15.0" layoutY="223.0" prefHeight="219.0" prefWidth="571.0" style="-fx-background-color: #2C2F46; -fx-region-background: #2C2F46; -fx-control-inner-background: #2C2F46;" text="Enter Content Here.....">
               <font>
                 <Font size="18.0" />
               </font>
             </TextArea>
-            <Label id="lblAddNewQuestion" alignment="CENTER" layoutX="348.0" layoutY="458.0" prefHeight="30.0" prefWidth="245.0" style="-fx-background-color: #6B6C7E; -fx-background-radius: 13; -fx-font-size: 20;" text="+ Add Section " textFill="WHITE">
+            <Label id="lblAddNewQuestion" fx:id="btnAddSection" alignment="CENTER" layoutX="348.0" layoutY="458.0" prefHeight="30.0" prefWidth="245.0" style="-fx-background-color: #6B6C7E; -fx-background-radius: 13; -fx-font-size: 20;" text="+ Add Section " textFill="WHITE">
               <font>
                 <Font size="28.0" />
               </font>
