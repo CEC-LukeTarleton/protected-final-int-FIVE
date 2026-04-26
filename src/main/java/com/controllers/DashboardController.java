@@ -114,11 +114,11 @@ public class DashboardController {
 
     @FXML
     void goToLogin(ActionEvent event) throws IOException {
-        App.setRoot("login"); //maybe this should do smth else? idk what 
+        App.setRoot("login");
 
     }
     @FXML
-    void goToProfile(ActionEvent event) throws IOException{
+    void goToProfile(MouseEvent event) throws IOException{
         App.setRoot("userInfo");
     }
     
