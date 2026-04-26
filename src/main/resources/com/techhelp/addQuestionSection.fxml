@@ -10,301 +10,236 @@
 <?import javafx.scene.shape.Line?>
 <?import javafx.scene.text.Font?>
 
-<Pane fx:id="paneWithEverything" prefHeight="877.0" prefWidth="1402.0"
-   style="-fx-background-color: #1A1B2B;" xmlns="http://javafx.com/javafx/25"
-   xmlns:fx="http://javafx.com/fxml/1">
+<Pane fx:id="paneWithEverything" prefHeight="877.0" prefWidth="1402.0" style="-fx-background-color: #1A1B2B;" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1">
    <children>
-      <Pane layoutX="228.0" layoutY="35.0" prefHeight="47.0" prefWidth="1143.0"
-         style="-fx-background-color: #2A2F4B; -fx-background-radius: 10;">
+      <Pane layoutX="228.0" layoutY="35.0" prefHeight="47.0" prefWidth="1143.0" style="-fx-background-color: #2A2F4B; -fx-background-radius: 10;">
          <children>
-            <Label layoutX="516.0" layoutY="6.0" prefHeight="35.0" prefWidth="99.0"
-               text="(required:)" textFill="#ee9f00">
+            <Label id="txtrequiredlbl" layoutX="516.0" layoutY="6.0" prefHeight="35.0" prefWidth="99.0" text="(required:)" textFill="#ee9f00">
                <font>
                   <Font name="PT Serif Caption" size="18.0" />
                </font>
             </Label>
-            <TextArea id="txtboxQuestionTitle" fx:id="problemDescription1" layoutX="16.0"
-               layoutY="6.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity"
-               prefHeight="33.0" prefWidth="496.0"
-               style="-fx-background-color: ; -fx-region-background: #2C2F46; -fx-control-inner-background: #2C2F46;"
-               text="Question Title......">
+            <TextArea id="txtboxQuestionTitle" fx:id="problemDescription1" layoutX="16.0" layoutY="6.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" prefHeight="33.0" prefWidth="496.0" style="-fx-background-color: ; -fx-region-background: #2C2F46; -fx-control-inner-background: #2C2F46;" text="Question Title......">
                <font>
                   <Font size="18.0" />
                </font>
             </TextArea>
          </children>
       </Pane>
-      <Pane layoutX="226.0" layoutY="91.0" prefHeight="365.0" prefWidth="534.0"
-         style="-fx-background-color: #24263A; -fx-background-radius: 10;">
+      <Pane layoutX="226.0" layoutY="91.0" prefHeight="365.0" prefWidth="534.0" style="-fx-background-color: #24263A; -fx-background-radius: 10;">
          <children>
-            <Label layoutX="14.0" layoutY="14.0" text="Problem Description: " textFill="WHITE">
+            <Label id="txtprobheader" layoutX="14.0" layoutY="14.0" text="Problem Description: " textFill="WHITE">
                <font>
                   <Font name="PT Serif Caption" size="18.0" />
                </font>
             </Label>
-            <Button id="btnAddSection" layoutX="368.0" layoutY="312.0" mnemonicParsing="false"
-               onAction="#openAddSectionPopup" prefHeight="39.0" prefWidth="152.0"
-               style="-fx-background-color: #3A627A; -fx-background-radius: 10;"
-               text="+ Add Section" textFill="WHITE">
+            <Button id="btnAddSection" layoutX="368.0" layoutY="312.0" mnemonicParsing="false" onAction="#openAddSectionPopup" prefHeight="39.0" prefWidth="152.0" style="-fx-background-color: #3A627A; -fx-background-radius: 10;" text="+ Add Section" textFill="WHITE">
                <font>
                   <Font name="PT Serif Caption" size="18.0" />
                </font>
             </Button>
          </children>
       </Pane>
-      <Pane layoutX="778.0" layoutY="91.0" prefHeight="365.0" prefWidth="591.0"
-         style="-fx-background-color: #24263A; -fx-background-radius: 10;">
+      <Pane layoutX="778.0" layoutY="91.0" prefHeight="365.0" prefWidth="591.0" style="-fx-background-color: #24263A; -fx-background-radius: 10;">
          <children>
-            <Pane layoutX="6.0" layoutY="6.0" prefHeight="76.0" prefWidth="565.0"
-               style="-fx-background-color: #1A1B2B; -fx-background-radius: 10;">
+            <Pane layoutX="6.0" layoutY="6.0" prefHeight="76.0" prefWidth="565.0" style="-fx-background-color: #1A1B2B; -fx-background-radius: 10;">
                <children>
                   <Label layoutX="10.0" layoutY="3.0" text="Difficulty" textFill="#faf9f9">
                      <font>
                         <Font name="Wittgenstein Regular" size="24.0" />
                      </font>
                   </Label>
-                  <Label layoutX="121.0" layoutY="3.0" prefHeight="35.0" prefWidth="104.0"
-                     text="(select:)" textFill="#e19c00">
+                  <Label layoutX="121.0" layoutY="3.0" prefHeight="35.0" prefWidth="104.0" text="(select:)" textFill="#e19c00">
                      <font>
                         <Font name="Wittgenstein Regular" size="24.0" />
                      </font>
                   </Label>
-                  <Button layoutX="14.0" layoutY="40.0" mnemonicParsing="false" prefHeight="30.0"
-                     prefWidth="59.0" style="-fx-background-color: #18BE97;" text="Easy">
+                  <Button layoutX="14.0" layoutY="40.0" mnemonicParsing="false" prefHeight="30.0" prefWidth="59.0" style="-fx-background-color: #18BE97;" text="Easy">
                      <font>
                         <Font size="14.0" />
                      </font>
                   </Button>
-                  <Button layoutX="86.0" layoutY="40.0" mnemonicParsing="false"
-                     style="-fx-background-color: E19C00;" text="Challenging">
+                  <Button layoutX="86.0" layoutY="40.0" mnemonicParsing="false" style="-fx-background-color: E19C00;" text="Challenging">
                      <font>
                         <Font size="14.0" />
                      </font>
                   </Button>
-                  <Button layoutX="189.0" layoutY="39.0" mnemonicParsing="false" prefHeight="33.0"
-                     prefWidth="73.0" style="-fx-background-color: #CF0E52;" text="Hard">
+                  <Button layoutX="189.0" layoutY="39.0" mnemonicParsing="false" prefHeight="33.0" prefWidth="73.0" style="-fx-background-color: #CF0E52;" text="Hard">
                      <font>
                         <Font size="14.0" />
                      </font>
                   </Button>
-                  <ChoiceBox fx:id="difficulty" layoutX="283.0" layoutY="8.0" prefWidth="150.0"
-                     style="-fx-background-color: #2C2F46;" />
+                  <ChoiceBox fx:id="difficulty" layoutX="283.0" layoutY="8.0" prefWidth="150.0" style="-fx-background-color: #2C2F46;" />
                </children>
             </Pane>
-            <Pane layoutX="6.0" layoutY="89.0" prefHeight="76.0" prefWidth="565.0"
-               style="-fx-background-color: #1A1B2B; -fx-background-radius: 10;">
+            <Pane layoutX="6.0" layoutY="89.0" prefHeight="76.0" prefWidth="565.0" style="-fx-background-color: #1A1B2B; -fx-background-radius: 10;">
                <children>
                   <Label layoutX="10.0" layoutY="3.0" text="Language" textFill="WHITE">
                      <font>
                         <Font name="Wittgenstein Regular" size="24.0" />
                      </font>
                   </Label>
-                  <Label layoutX="121.0" layoutY="3.0" prefHeight="35.0" prefWidth="99.0"
-                     text="(select:)" textFill="#e19c00">
+                  <Label layoutX="121.0" layoutY="3.0" prefHeight="35.0" prefWidth="99.0" text="(select:)" textFill="#e19c00">
                      <font>
                         <Font name="Wittgenstein Regular" size="24.0" />
                      </font>
                   </Label>
-                  <Button layoutX="14.0" layoutY="40.0" mnemonicParsing="false" prefHeight="30.0"
-                     prefWidth="59.0" style="-fx-background-color: #18BE97;" text="Java">
+                  <Button layoutX="14.0" layoutY="40.0" mnemonicParsing="false" prefHeight="30.0" prefWidth="59.0" style="-fx-background-color: #18BE97;" text="Java">
                      <font>
                         <Font size="14.0" />
                      </font>
                   </Button>
-                  <Button layoutX="84.0" layoutY="40.0" mnemonicParsing="false" prefHeight="30.0"
-                     prefWidth="59.0" style="-fx-background-color: #18BE97;" text="C++">
+                  <Button layoutX="84.0" layoutY="40.0" mnemonicParsing="false" prefHeight="30.0" prefWidth="59.0" style="-fx-background-color: #18BE97;" text="C++">
                      <font>
                         <Font size="14.0" />
                      </font>
                   </Button>
-                  <Button layoutX="152.0" layoutY="40.0" mnemonicParsing="false" prefHeight="30.0"
-                     prefWidth="68.0" style="-fx-background-color: #18BE97;" text="HTML">
+                  <Button layoutX="152.0" layoutY="40.0" mnemonicParsing="false" prefHeight="30.0" prefWidth="68.0" style="-fx-background-color: #18BE97;" text="HTML">
                      <font>
                         <Font size="14.0" />
                      </font>
                   </Button>
-                  <Button layoutX="231.0" layoutY="40.0" mnemonicParsing="false" prefHeight="30.0"
-                     prefWidth="73.0" style="-fx-background-color: #18BE97;" text="Python">
+                  <Button layoutX="231.0" layoutY="40.0" mnemonicParsing="false" prefHeight="30.0" prefWidth="73.0" style="-fx-background-color: #18BE97;" text="Python">
                      <font>
                         <Font size="14.0" />
                      </font>
                   </Button>
-                  <ChoiceBox fx:id="language" layoutX="283.0" layoutY="8.0" prefWidth="150.0"
-                     style="-fx-background-color: #2C2F46;" />
+                  <ChoiceBox fx:id="language" layoutX="283.0" layoutY="8.0" prefWidth="150.0" style="-fx-background-color: #2C2F46;" />
                </children>
             </Pane>
-            <Pane layoutX="6.0" layoutY="173.0" prefHeight="76.0" prefWidth="565.0"
-               style="-fx-background-color: #1A1B2B; -fx-background-radius: 10;">
+            <Pane layoutX="6.0" layoutY="173.0" prefHeight="76.0" prefWidth="565.0" style="-fx-background-color: #1A1B2B; -fx-background-radius: 10;">
                <children>
                   <Label layoutX="10.0" layoutY="3.0" text="Course" textFill="WHITE">
                      <font>
                         <Font name="Wittgenstein Regular" size="24.0" />
                      </font>
                   </Label>
-                  <Label layoutX="92.0" layoutY="3.0" prefHeight="35.0" prefWidth="102.0"
-                     text="(select:)" textFill="#e19c00">
+                  <Label layoutX="92.0" layoutY="3.0" prefHeight="35.0" prefWidth="102.0" text="(select:)" textFill="#e19c00">
                      <font>
                         <Font name="Wittgenstein Regular" size="24.0" />
                      </font>
                   </Label>
-                  <Button layoutX="14.0" layoutY="40.0" mnemonicParsing="false" prefHeight="30.0"
-                     prefWidth="78.0" style="-fx-background-color: #18BE97;" text="CSCE 145">
+                  <Button layoutX="14.0" layoutY="40.0" mnemonicParsing="false" prefHeight="30.0" prefWidth="78.0" style="-fx-background-color: #18BE97;" text="CSCE 145">
                      <font>
                         <Font size="14.0" />
                      </font>
                   </Button>
-                  <Button layoutX="97.0" layoutY="40.0" mnemonicParsing="false" prefHeight="30.0"
-                     prefWidth="74.0" style="-fx-background-color: #18BE97;" text="CSCE146">
+                  <Button layoutX="97.0" layoutY="40.0" mnemonicParsing="false" prefHeight="30.0" prefWidth="74.0" style="-fx-background-color: #18BE97;" text="CSCE146">
                      <font>
                         <Font size="14.0" />
                      </font>
                   </Button>
-                  <Button layoutX="175.0" layoutY="40.0" mnemonicParsing="false" prefHeight="30.0"
-                     prefWidth="74.0" style="-fx-background-color: #18BE97;" text="CSCE190">
+                  <Button layoutX="175.0" layoutY="40.0" mnemonicParsing="false" prefHeight="30.0" prefWidth="74.0" style="-fx-background-color: #18BE97;" text="CSCE190">
                      <font>
                         <Font size="14.0" />
                      </font>
                   </Button>
-                  <Button layoutX="256.0" layoutY="40.0" mnemonicParsing="false" prefHeight="30.0"
-                     prefWidth="78.0" style="-fx-background-color: #18BE97;" text="CSCE240">
+                  <Button layoutX="256.0" layoutY="40.0" mnemonicParsing="false" prefHeight="30.0" prefWidth="78.0" style="-fx-background-color: #18BE97;" text="CSCE240">
                      <font>
                         <Font size="14.0" />
                      </font>
                   </Button>
-                  <Button layoutX="342.0" layoutY="40.0" mnemonicParsing="false" prefHeight="30.0"
-                     prefWidth="78.0" style="-fx-background-color: #18BE97;" text="CSCE247">
+                  <Button layoutX="342.0" layoutY="40.0" mnemonicParsing="false" prefHeight="30.0" prefWidth="78.0" style="-fx-background-color: #18BE97;" text="CSCE247">
                      <font>
                         <Font size="14.0" />
                      </font>
                   </Button>
-                  <Button layoutX="426.0" layoutY="40.0" mnemonicParsing="false" prefHeight="30.0"
-                     prefWidth="68.0" style="-fx-background-color: #18BE97;" text="Other">
+                  <Button layoutX="426.0" layoutY="40.0" mnemonicParsing="false" prefHeight="30.0" prefWidth="68.0" style="-fx-background-color: #18BE97;" text="Other">
                      <font>
                         <Font size="14.0" />
                      </font>
                   </Button>
-                  <Button layoutX="500.0" layoutY="40.0" mnemonicParsing="false" prefHeight="30.0"
-                     prefWidth="49.0" style="-fx-background-color: #18BE97;" text="N/A">
+                  <Button layoutX="500.0" layoutY="40.0" mnemonicParsing="false" prefHeight="30.0" prefWidth="49.0" style="-fx-background-color: #18BE97;" text="N/A">
                      <font>
                         <Font size="14.0" />
                      </font>
                   </Button>
-                  <ChoiceBox fx:id="course" layoutX="283.0" layoutY="8.0" prefWidth="150.0"
-                     style="-fx-background-color: #2C2F46;" />
+                  <ChoiceBox fx:id="course" layoutX="283.0" layoutY="8.0" prefWidth="150.0" style="-fx-background-color: #2C2F46;" />
                </children>
             </Pane>
-            <Pane layoutX="6.0" layoutY="261.0" prefHeight="83.0" prefWidth="565.0"
-               style="-fx-background-color: #1A1B2B; -fx-background-radius: 10;">
+            <Pane layoutX="6.0" layoutY="261.0" prefHeight="83.0" prefWidth="565.0" style="-fx-background-color: #1A1B2B; -fx-background-radius: 10;">
                <children>
                   <Label layoutX="10.0" layoutY="3.0" text="Goal Time" textFill="WHITE">
                      <font>
                         <Font name="Wittgenstein Regular" size="24.0" />
                      </font>
                   </Label>
-                  <Label layoutX="129.0" layoutY="3.0" prefHeight="35.0" prefWidth="104.0"
-                     text="(select:)" textFill="#e19c00">
+                  <Label layoutX="129.0" layoutY="3.0" prefHeight="35.0" prefWidth="104.0" text="(select:)" textFill="#e19c00">
                      <font>
                         <Font name="Wittgenstein Regular" size="24.0" />
                      </font>
                   </Label>
-                  <Button layoutX="14.0" layoutY="40.0" mnemonicParsing="false" prefHeight="30.0"
-                     prefWidth="84.0" style="-fx-background-color: #18BE97;" text="5 minutes">
+                  <Button layoutX="14.0" layoutY="40.0" mnemonicParsing="false" prefHeight="30.0" prefWidth="84.0" style="-fx-background-color: #18BE97;" text="5 minutes">
                      <font>
                         <Font name="PT Serif Caption" size="14.0" />
                      </font>
                   </Button>
-                  <Button layoutX="107.0" layoutY="40.0" mnemonicParsing="false" prefHeight="30.0"
-                     prefWidth="92.0" style="-fx-background-color: #18BE97;" text="10 Minutes">
+                  <Button layoutX="107.0" layoutY="40.0" mnemonicParsing="false" prefHeight="30.0" prefWidth="92.0" style="-fx-background-color: #18BE97;" text="10 Minutes">
                      <font>
                         <Font size="14.0" />
                      </font>
                   </Button>
-                  <Button layoutX="212.0" layoutY="40.0" mnemonicParsing="false" prefHeight="30.0"
-                     prefWidth="92.0" style="-fx-background-color: #18BE97;" text="15 Minutes">
+                  <Button layoutX="212.0" layoutY="40.0" mnemonicParsing="false" prefHeight="30.0" prefWidth="92.0" style="-fx-background-color: #18BE97;" text="15 Minutes">
                      <font>
                         <Font size="14.0" />
                      </font>
                   </Button>
-                  <Button layoutX="317.0" layoutY="40.0" mnemonicParsing="false" prefHeight="30.0"
-                     prefWidth="92.0" style="-fx-background-color: #18BE97;" text="20 Minutes">
+                  <Button layoutX="317.0" layoutY="40.0" mnemonicParsing="false" prefHeight="30.0" prefWidth="92.0" style="-fx-background-color: #18BE97;" text="20 Minutes">
                      <font>
                         <Font size="14.0" />
                      </font>
                   </Button>
-                  <Button layoutX="419.0" layoutY="40.0" mnemonicParsing="false" prefHeight="30.0"
-                     prefWidth="104.0" style="-fx-background-color: #18BE97;" text="25+ Minutes">
+                  <Button layoutX="419.0" layoutY="40.0" mnemonicParsing="false" prefHeight="30.0" prefWidth="104.0" style="-fx-background-color: #18BE97;" text="25+ Minutes">
                      <font>
                         <Font size="14.0" />
                      </font>
                   </Button>
-                  <ChoiceBox fx:id="goalTime" layoutX="283.0" layoutY="8.0" prefWidth="150.0"
-                     style="-fx-background-color: #2C2F46;" />
+                  <ChoiceBox fx:id="goalTime" layoutX="283.0" layoutY="8.0" prefWidth="150.0" style="-fx-background-color: #2C2F46;" />
                </children>
             </Pane>
          </children>
       </Pane>
-      <Pane layoutX="229.0" layoutY="481.0" prefHeight="317.0" prefWidth="527.0"
-         style="-fx-background-color: #24263A; -fx-background-radius: 10;">
+      <Pane layoutX="229.0" layoutY="481.0" prefHeight="317.0" prefWidth="527.0" style="-fx-background-color: #24263A; -fx-background-radius: 10;">
          <children>
-            <Label id="lblSolutionHeader" layoutX="14.0" layoutY="14.0" text="Solution: "
-               textFill="WHITE">
+            <Label id="lblSolutionHeader" layoutX="14.0" layoutY="14.0" text="Solution: " textFill="WHITE">
                <font>
                   <Font name="PT Serif Caption" size="18.0" />
                </font>
             </Label>
-            <TextArea id="txtboxProblemDescription" fx:id="solutionDescription" layoutX="14.0"
-               layoutY="41.0" prefHeight="267.0" prefWidth="496.0"
-               style="-fx-background-color: #2C2F46; -fx-region-background: #2C2F46; -fx-control-inner-background: #2C2F46;"
-               text="Enter Solution Here....">
+            <TextArea id="txtboxSolution" fx:id="solutionDescription" layoutX="14.0" layoutY="41.0" prefHeight="267.0" prefWidth="496.0" style="-fx-background-color: #2C2F46; -fx-region-background: #2C2F46; -fx-control-inner-background: #2C2F46;" text="Enter Solution Here....">
                <font>
                   <Font size="18.0" />
                </font>
             </TextArea>
          </children>
       </Pane>
-      <Pane layoutX="778.0" layoutY="481.0" prefHeight="317.0" prefWidth="591.0"
-         style="-fx-background-color: #24263A; -fx-background-radius: 10;">
+      <Pane layoutX="778.0" layoutY="481.0" prefHeight="317.0" prefWidth="591.0" style="-fx-background-color: #24263A; -fx-background-radius: 10;">
          <children>
-            <TextArea id="txtboxSolutionCode" layoutX="10.0" layoutY="12.0" prefHeight="293.0"
-               prefWidth="571.0"
-               style="-fx-background-color: #2C2F46; -fx-region-background: #2C2F46; -fx-control-inner-background: #2C2F46;"
-               text="   1.   class Solution {&#10;   2.         public int[] twoSum(int[] nums, int target) {&#10;   3.                for (int i = 0; i &lt; nums.length; i++) {&#10;   4.                      for (int j = i + 1; j &lt; nums.length; j++) {&#10;   5.                             if (nums[j] == target - nums[i]) {&#10;   6.                                 return new int[] { i, j };&#10;   7.                }&#10;   8.             }">
+            <TextArea id="txtboxSolutionCode" layoutX="10.0" layoutY="12.0" prefHeight="293.0" prefWidth="571.0" style="-fx-background-color: #2C2F46; -fx-region-background: #2C2F46; -fx-control-inner-background: #2C2F46;" text="   1.   class Solution {&#10;   2.         public int[] twoSum(int[] nums, int target) {&#10;   3.                for (int i = 0; i &lt; nums.length; i++) {&#10;   4.                      for (int j = i + 1; j &lt; nums.length; j++) {&#10;   5.                             if (nums[j] == target - nums[i]) {&#10;   6.                                 return new int[] { i, j };&#10;   7.                }&#10;   8.             }">
                <font>
                   <Font size="18.0" />
                </font>
             </TextArea>
          </children>
       </Pane>
-      <Pane id="dashboard blob" layoutX="10.0" layoutY="20.0" prefHeight="800.0" prefWidth="200.0"
-         style="-fx-background-color: #2A2F4B; -fx-background-radius: 20;">
+      <Pane id="dashboard blob" layoutX="10.0" layoutY="20.0" prefHeight="800.0" prefWidth="200.0" style="-fx-background-color: #2A2F4B; -fx-background-radius: 20;">
          <children>
-            <Button id="btnDashBoard" fx:id="btnDashBoard1" layoutX="14.0" layoutY="205.0"
-               mnemonicParsing="false" onAction="#goToDashboard" prefWidth="168.0"
-               style="-fx-background-color: transparent; -fx-font-size: 18;" styleClass="text"
-               text="Dashboard" textFill="WHITE">
+            <Button id="btnDashBoard" fx:id="btnDashBoard1" layoutX="14.0" layoutY="205.0" mnemonicParsing="false" onAction="#goToDashboard" prefWidth="168.0" style="-fx-background-color: transparent; -fx-font-size: 18;" styleClass="text" text="Dashboard" textFill="WHITE">
                <font>
                   <Font size="26.0" />
                </font>
             </Button>
-            <Button id="btn_viewAllQuestions" fx:id="btn_allQuestions1" layoutX="14.0"
-               layoutY="257.0" mnemonicParsing="false" onAction="#goToAllQuestions"
-               prefWidth="168.0" style="-fx-background-color: transparent; -fx-font-size: 18;"
-               text="Questions" textFill="WHITE">
+            <Button id="btn_viewAllQuestions" fx:id="btn_allQuestions1" layoutX="14.0" layoutY="257.0" mnemonicParsing="false" onAction="#goToAllQuestions" prefWidth="168.0" style="-fx-background-color: transparent; -fx-font-size: 18;" text="Questions" textFill="WHITE">
                <font>
                   <Font size="26.0" />
                </font>
             </Button>
-            <Button id="btn_addQuestion" fx:id="btn_addQuestion1" layoutX="1.0" layoutY="321.0"
-               mnemonicParsing="false" onAction="#goToAddQuestion" prefHeight="51.0"
-               prefWidth="198.0" style="-fx-background-color: #3A627A; -fx-font-size: 18;"
-               text="+ Add Question  " textFill="WHITE">
+            <Button id="btn_addQuestion" fx:id="btn_addQuestion1" layoutX="1.0" layoutY="321.0" mnemonicParsing="false" onAction="#goToAddQuestion" prefHeight="51.0" prefWidth="198.0" style="-fx-background-color: #3A627A; -fx-font-size: 18;" text="+ Add Question  " textFill="WHITE">
                <font>
                   <Font size="24.0" />
                </font>
             </Button>
-            <Button id="btnlogout" fx:id="btnlogout1" layoutX="31.0" layoutY="718.0"
-               mnemonicParsing="false" onAction="#goToLogin" prefWidth="168.0"
-               style="-fx-background-color: transparent;" text="Logout" textFill="WHITE">
+            <Button id="btnlogout" fx:id="btnlogout1" layoutX="31.0" layoutY="718.0" mnemonicParsing="false" onAction="#goToLogin" prefWidth="168.0" style="-fx-background-color: transparent;" text="Logout" textFill="WHITE">
                <font>
                   <Font size="26.0" />
                </font>
@@ -314,90 +249,63 @@
                   <Image url="@images/logout_icon.png" />
                </image>
             </ImageView>
-            <ImageView fitHeight="114.0" fitWidth="78.0" layoutX="64.0" layoutY="27.0"
-               pickOnBounds="true" preserveRatio="true">
+            <ImageView fitHeight="114.0" fitWidth="78.0" layoutX="64.0" layoutY="27.0" pickOnBounds="true" preserveRatio="true">
                <image>
                   <Image url="@images/Logo.png" />
                </image>
             </ImageView>
-            <Line endX="186.19998168945312" endY="80.80000305175781" layoutX="12.0" layoutY="57.0"
-               startX="-10.799993515014648" startY="80.80000305175781" stroke="WHITE" />
-            <Line endX="203.60000610351562" endY="80.79998779296875" layoutX="-15.0" layoutY="628.0"
-               startX="21.999988555908203" startY="80.80000305175781" stroke="WHITE" />
-            <Button id="btnProfile" fx:id="btnDashBoard11" layoutX="19.0" layoutY="153.0"
-               mnemonicParsing="false" onAction="#goToDashboard" prefWidth="168.0"
-               style="-fx-background-color: transparent; -fx-font-size: 18;" styleClass="text"
-               text="View My Profile" textFill="WHITE">
+            <Line endX="186.19998168945312" endY="80.80000305175781" layoutX="12.0" layoutY="57.0" startX="-10.799993515014648" startY="80.80000305175781" stroke="WHITE" />
+            <Line endX="203.60000610351562" endY="80.79998779296875" layoutX="-15.0" layoutY="628.0" startX="21.999988555908203" startY="80.80000305175781" stroke="WHITE" />
+            <Button id="btnProfile" fx:id="btnDashBoard11" layoutX="19.0" layoutY="153.0" mnemonicParsing="false" onAction="#goToDashboard" prefWidth="168.0" style="-fx-background-color: transparent; -fx-font-size: 18;" styleClass="text" text="View My Profile" textFill="WHITE">
                <font>
                   <Font size="26.0" />
                </font>
             </Button>
          </children>
       </Pane>
-      <Button id="btnSaveAsDraft" fx:id="btnSaveAsDraft" layoutX="1161.0" layoutY="821.0"
-         mnemonicParsing="false" onAction="#handleSaveAsDraft" style="-fx-background-color: E19C00;"
-         text="Save As Draft">
+      <Button id="btnSaveAsDraft" fx:id="btnSaveAsDraft" layoutX="1161.0" layoutY="821.0" mnemonicParsing="false" onAction="#handleSaveAsDraft" style="-fx-background-color: E19C00;" text="Save As Draft">
          <font>
             <Font size="14.0" />
          </font>
       </Button>
-      <Button id="btnPublish" fx:id="btnPublish" layoutX="1283.0" layoutY="821.0"
-         mnemonicParsing="false" onAction="#handlePublish" prefHeight="30.0" prefWidth="68.0"
-         style="-fx-background-color: #18BE97;" text="Publish">
+      <Button id="btnPublish" fx:id="btnPublish" layoutX="1283.0" layoutY="821.0" mnemonicParsing="false" onAction="#handlePublish" prefHeight="30.0" prefWidth="68.0" style="-fx-background-color: #18BE97;" text="Publish">
          <font>
             <Font size="14.0" />
          </font>
       </Button>
-      <Button id="btnDelete" fx:id="btnDelete" layoutX="1082.0" layoutY="821.0"
-         mnemonicParsing="false" onAction="#handleDelete" style="-fx-background-color: #CF0E52;"
-         text="Delete">
+      <Button id="btnDelete" fx:id="btnDelete" layoutX="1082.0" layoutY="821.0" mnemonicParsing="false" onAction="#handleDelete" style="-fx-background-color: #CF0E52;" text="Delete">
          <font>
             <Font size="14.0" />
          </font>
       </Button>
-      <TextArea id="txtboxProblemDescription" fx:id="problemDescription" layoutX="239.0"
-         layoutY="146.0" prefHeight="251.0" prefWidth="505.0"
-         style="-fx-background-color: ; -fx-region-background: #2C2F46; -fx-control-inner-background: #2C2F46;"
-         text="The Problem Goes Here......">
+      <TextArea id="txtboxProblemDescription" fx:id="problemDescription" layoutX="239.0" layoutY="146.0" prefHeight="251.0" prefWidth="505.0" style="-fx-background-color: ; -fx-region-background: #2C2F46; -fx-control-inner-background: #2C2F46;" text="The Problem Goes Here......">
          <font>
             <Font size="18.0" />
          </font>
       </TextArea>
-      <Pane layoutX="502.0" layoutY="188.0" prefHeight="400.0" prefWidth="534.0"
-         style="-fx-background-color: #24263A; -fx-background-radius: 10;">
+      <Pane layoutX="502.0" layoutY="188.0" prefHeight="400.0" prefWidth="534.0" style="-fx-background-color: #24263A; -fx-background-radius: 10;">
          <children>
-            <TextArea id="txtboxProblemDescription" fx:id="solutionDescription1" layoutX="20.0"
-               layoutY="158.0" prefHeight="172.0" prefWidth="505.0"
-               style="-fx-background-color: #2C2F46; -fx-region-background: #2C2F46; -fx-control-inner-background: #2C2F46;"
-               text="Enter Content Here....">
+            <TextArea id="txtboxcontent" fx:id="solutionDescription1" layoutX="20.0" layoutY="158.0" prefHeight="172.0" prefWidth="505.0" style="-fx-background-color: #2C2F46; -fx-region-background: #2C2F46; -fx-control-inner-background: #2C2F46;" text="Enter Content Here....">
                <font>
                   <Font size="18.0" />
                </font>
             </TextArea>
-            <Button id="btnAddSection" layoutX="308.0" layoutY="347.0" mnemonicParsing="false"
-               onAction="#openAddSectionPopup" prefHeight="39.0" prefWidth="212.0"
-               style="-fx-background-color: #3A627A; -fx-background-radius: 10;"
-               text="+ Add Section" textFill="WHITE">
+            <Button id="btnPopUpAddSection" layoutX="308.0" layoutY="347.0" mnemonicParsing="false" onAction="#openAddSectionPopup" prefHeight="39.0" prefWidth="212.0" style="-fx-background-color: #3A627A; -fx-background-radius: 10;" text="+ Add Section" textFill="WHITE">
                <font>
                   <Font name="PT Serif Caption" size="18.0" />
                </font>
             </Button>
-            <Label id="lblSolutionHeader" layoutX="20.0" layoutY="119.0" text="Content:"
-               textFill="WHITE">
+            <Label id="lblPopUpContentHeader" layoutX="20.0" layoutY="119.0" text="Content:" textFill="WHITE">
                <font>
                   <Font name="PT Serif Caption" size="18.0" />
                </font>
             </Label>
-            <Label id="lblSolutionHeader" layoutX="20.0" layoutY="14.0" text="Header:"
-               textFill="WHITE">
+            <Label id="lblPopUpHeader" layoutX="20.0" layoutY="14.0" text="Header:" textFill="WHITE">
                <font>
                   <Font name="PT Serif Caption" size="18.0" />
                </font>
             </Label>
-            <TextArea id="txtboxProblemDescription" fx:id="solutionDescription11" layoutX="20.0"
-               layoutY="47.0" prefHeight="64.0" prefWidth="505.0"
-               style="-fx-background-color: #2C2F46; -fx-region-background: #2C2F46; -fx-control-inner-background: #2C2F46;"
-               text="Enter Header Here....">
+            <TextArea id="txtboxPopupHeader" fx:id="solutionDescription11" layoutX="20.0" layoutY="47.0" prefHeight="64.0" prefWidth="505.0" style="-fx-background-color: #2C2F46; -fx-region-background: #2C2F46; -fx-control-inner-background: #2C2F46;" text="Enter Header Here....">
                <font>
                   <Font size="18.0" />
                </font>
