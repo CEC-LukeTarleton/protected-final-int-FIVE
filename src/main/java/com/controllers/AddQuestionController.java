@@ -15,6 +15,7 @@ import javafx.scene.control.Button;
 import javafx.scene.control.ChoiceBox;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
+import javafx.scene.input.MouseButton;
 import javafx.scene.layout.Pane;
 
 public class AddQuestionController {
@@ -66,6 +67,14 @@ public class AddQuestionController {
 
     @FXML
     private TextField txtQuestionTitle;
+
+    @FXML
+    private Button btnAddSection;
+
+    @FXML
+    public void addSection(MouseButton event) throws IOException {
+        App.setRoot("AddQuestionSection");
+    }
 
     @FXML
     public void goToDashboard(ActionEvent event) throws IOException {
