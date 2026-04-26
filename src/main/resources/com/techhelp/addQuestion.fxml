@@ -4,7 +4,6 @@
 <?import javafx.scene.control.ChoiceBox?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.TextArea?>
-<?import javafx.scene.control.TextField?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.Pane?>
@@ -18,21 +17,16 @@
          <children>
             <Pane layoutX="228.0" layoutY="35.0" prefHeight="47.0" prefWidth="1143.0" style="-fx-background-color: #2A2F4B; -fx-background-radius: 10;">
                <children>
-                  <Label layoutX="182.0" layoutY="6.0" prefHeight="35.0" prefWidth="99.0" text="(required:)" textFill="#ee9f00">
+                  <Label layoutX="516.0" layoutY="6.0" prefHeight="35.0" prefWidth="99.0" text="(required:)" textFill="#ee9f00">
                      <font>
                         <Font name="PT Serif Caption" size="18.0" />
                      </font>
                   </Label>
-                  <Label layoutX="287.0" layoutY="6.0" prefHeight="35.0" prefWidth="124.0" text=" Sample Title" textFill="WHITE">
+                  <TextArea id="txtboxQuestionTitle" fx:id="problemDescription1" layoutX="16.0" layoutY="6.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" prefHeight="33.0" prefWidth="496.0" style="-fx-background-color: ; -fx-region-background: #2C2F46; -fx-control-inner-background: #2C2F46;" text="Question Title......">
                      <font>
-                        <Font name="PT Serif Caption" size="18.0" />
+                        <Font size="18.0" />
                      </font>
-                  </Label>
-                  <TextField fx:id="txtQuestionTitle" layoutX="14.0" layoutY="1.0" prefHeight="45.0" prefWidth="168.0" style="-fx-background-color: #2C2F46;" text="Question Title">
-                     <font>
-                        <Font size="24.0" />
-                     </font>
-                  </TextField>
+                  </TextArea>
                </children>
             </Pane>
             <Pane layoutX="226.0" layoutY="91.0" prefHeight="365.0" prefWidth="534.0" style="-fx-background-color: #24263A; -fx-background-radius: 10;">
@@ -78,7 +72,7 @@
                               <Font size="14.0" />
                            </font>
                         </Button>
-                        <ChoiceBox fx:id="difficulty" layoutX="208.0" layoutY="8.0" prefWidth="150.0" style="-fx-background-color: #2C2F46;" />
+                        <ChoiceBox fx:id="difficulty" layoutX="283.0" layoutY="8.0" prefWidth="150.0" style="-fx-background-color: #2C2F46;" />
                      </children>
                   </Pane>
                   <Pane layoutX="6.0" layoutY="89.0" prefHeight="76.0" prefWidth="565.0" style="-fx-background-color: #1A1B2B; -fx-background-radius: 10;">
@@ -113,7 +107,7 @@
                               <Font size="14.0" />
                            </font>
                         </Button>
-                        <ChoiceBox fx:id="language" layoutX="220.0" layoutY="8.0" prefWidth="150.0" style="-fx-background-color: #2C2F46;" />
+                        <ChoiceBox fx:id="language" layoutX="283.0" layoutY="8.0" prefWidth="150.0" style="-fx-background-color: #2C2F46;" />
                      </children>
                   </Pane>
                   <Pane layoutX="6.0" layoutY="173.0" prefHeight="76.0" prefWidth="565.0" style="-fx-background-color: #1A1B2B; -fx-background-radius: 10;">
@@ -163,10 +157,10 @@
                               <Font size="14.0" />
                            </font>
                         </Button>
-                        <ChoiceBox fx:id="course" layoutX="181.0" layoutY="8.0" prefWidth="150.0" style="-fx-background-color: #2C2F46;" />
+                        <ChoiceBox fx:id="course" layoutX="283.0" layoutY="8.0" prefWidth="150.0" style="-fx-background-color: #2C2F46;" />
                      </children>
                   </Pane>
-                  <Pane layoutX="6.0" layoutY="261.0" prefHeight="76.0" prefWidth="565.0" style="-fx-background-color: #1A1B2B; -fx-background-radius: 10;">
+                  <Pane layoutX="6.0" layoutY="261.0" prefHeight="83.0" prefWidth="565.0" style="-fx-background-color: #1A1B2B; -fx-background-radius: 10;">
                      <children>
                         <Label layoutX="10.0" layoutY="3.0" text="Goal Time" textFill="WHITE">
                            <font>
@@ -203,7 +197,7 @@
                               <Font size="14.0" />
                            </font>
                         </Button>
-                        <ChoiceBox fx:id="goalTime" layoutX="228.0" layoutY="8.0" prefWidth="150.0" style="-fx-background-color: #2C2F46;" />
+                        <ChoiceBox fx:id="goalTime" layoutX="283.0" layoutY="8.0" prefWidth="150.0" style="-fx-background-color: #2C2F46;" />
                      </children>
                   </Pane>
                </children>
