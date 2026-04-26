@@ -130,7 +130,11 @@ public class DashboardController {
 
     @FXML
     public void goToProfile(ActionEvent event) throws IOException {
-        App.setRoot("userInfo");
+        try {
+            App.setRoot("Userinfo");
+        } catch (IOException e) {
+            System.out.println("Error navigating to profile: " + e.getMessage());
+        }
     }
 
     @FXML
@@ -259,21 +263,6 @@ public class DashboardController {
             case HARD:
                 label.setStyle("-fx-background-color: #CF0E52; -fx-text-fill: white; -fx-padding: 4 10; -fx-font-size: 22; -fx-background-radius: 12;");
                 break;
-        }
-    }
-
-    @FXML
-    private void handleViewProfile(ActionEvent event) throws IOException {
-        try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/userInfo.fxml"));
-            Parent root = loader.load();
-
-            Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-            stage.setScene(new Scene(root));
-            stage.show();
-        }
-        catch (IOException e) {
-            e.printStackTrace();
         }
     }
 
