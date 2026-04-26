@@ -13,10 +13,15 @@ import com.techhelp.App;
 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Node;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.scene.input.MouseEvent;
+import javafx.stage.Stage;
 
 public class DashboardController {
 
@@ -254,6 +259,21 @@ public class DashboardController {
             case HARD:
                 label.setStyle("-fx-background-color: #CF0E52; -fx-text-fill: white; -fx-padding: 4 10; -fx-font-size: 22; -fx-background-radius: 12;");
                 break;
+        }
+    }
+
+    @FXML
+    private void handleViewProfile(ActionEvent event) throws IOException {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/userInfo.fxml"));
+            Parent root = loader.load();
+
+            Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+            stage.setScene(new Scene(root));
+            stage.show();
+        }
+        catch (IOException e) {
+            e.printStackTrace();
         }
     }
 
