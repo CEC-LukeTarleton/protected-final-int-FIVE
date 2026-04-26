@@ -24,7 +24,7 @@ public class DashboardController {
     private Question q2;
     private Question q3;
     private Question q4;
-    
+
     @FXML
     private Label Question1;
 
@@ -92,6 +92,12 @@ public class DashboardController {
     private Label username;
 
     @FXML
+    void goToviewAllQuestions(MouseEvent event) throws IOException { //for when the user clicks the 'view questions' button
+        App.setRoot("allQuestions");
+
+    }
+
+    @FXML
     void goToAddQuestion(MouseEvent event) throws IOException {
         App.setRoot("addQuestion");
 
@@ -99,12 +105,6 @@ public class DashboardController {
 
     @FXML
     void goToAllQuestions(MouseEvent event) throws IOException {
-        App.setRoot("allQuestions");
-
-    }
-
-    @FXML
-    void goToviewAllQuestions(MouseEvent event) throws IOException { //for when the user clicks the 'view questions' button
         App.setRoot("allQuestions");
 
     }
@@ -133,7 +133,7 @@ public class DashboardController {
     
 
     @FXML
-    void goToPracticeQuestion(MouseEvent event) throws IOException {
+    void goToQuestion(MouseEvent event) throws IOException {
 
         Object source = event.getSource();
         Question selected = null;
