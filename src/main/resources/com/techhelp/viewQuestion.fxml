@@ -14,7 +14,7 @@
 <?import javafx.scene.text.Font?>
 <?import javafx.scene.text.Text?>
 
-<ScrollPane fitToWidth="true" maxHeight="-Infinity" maxWidth="-Infinity" prefHeight="1635.0" prefWidth="1920.0" style="-fx-background-color: transparent; -fx-hbar-policy: ;" xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/25" fx:controller="com.controllers.ViewQuestionDetailsController">
+<ScrollPane fitToWidth="true" maxHeight="-Infinity" maxWidth="-Infinity" prefHeight="1635.0" prefWidth="1920.0" style="-fx-background-color: transparent; -fx-hbar-policy: ;" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.controllers.ViewQuestionDetailsController">
   <content>
     <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="1632.0" prefWidth="1904.0" style="-fx-background-color: transparent;">
          <children>
@@ -124,17 +124,17 @@
             </VBox>
             <Pane id="dashboard blob" layoutX="24.0" layoutY="30.0" prefHeight="969.0" prefWidth="196.0" style="-fx-background-color: #2A2F4B; -fx-background-radius: 20;">
                <children>
-                  <Button fx:id="btnDashBoard" layoutX="19.0" layoutY="150.0" mnemonicParsing="false" onAction="#goToDashboard" prefWidth="168.0" style="-fx-background-color: transparent;" text="Dashboard" textFill="WHITE">
+                  <Button fx:id="btnDashBoard" layoutX="17.0" layoutY="205.0" mnemonicParsing="false" onAction="#goToDashboard" prefWidth="168.0" style="-fx-background-color: transparent; -fx-font-size: 20;" text="Dashboard" textFill="WHITE">
                      <font>
                         <Font size="26.0" />
                      </font>
                   </Button>
-                  <Button fx:id="btn_allQuestions" layoutX="19.0" layoutY="212.0" mnemonicParsing="false" onAction="#goToAllQuestions" prefWidth="168.0" style="-fx-background-color: transparent;" text="Questions" textFill="WHITE">
+                  <Button fx:id="btn_allQuestions" layoutX="14.0" layoutY="261.0" mnemonicParsing="false" onAction="#goToAllQuestions" prefWidth="168.0" style="-fx-background-color: transparent; -fx-font-size: 20;" text="Questions" textFill="WHITE">
                      <font>
                         <Font size="26.0" />
                      </font>
                   </Button>
-                  <Button fx:id="btn_addQuestion" layoutX="4.0" layoutY="294.0" mnemonicParsing="false" onAction="#goToAddQuestion" prefHeight="51.0" prefWidth="190.0" style="-fx-background-color: #3A627A;" text="+ Add Question  " textFill="WHITE">
+                  <Button fx:id="btn_addQuestion" layoutX="3.0" layoutY="313.0" mnemonicParsing="false" onAction="#goToAddQuestion" prefHeight="51.0" prefWidth="190.0" style="-fx-background-color: #3A627A; -fx-font-size: 20;" text="+ Add Question  " textFill="WHITE">
                      <font>
                         <Font size="24.0" />
                      </font>
@@ -156,6 +156,11 @@
                   </ImageView>
                   <Line endX="179.00003051757812" endY="80.80000305175781" layoutX="17.0" layoutY="55.0" startX="-10.799993515014648" startY="80.80000305175781" stroke="WHITE" />
                   <Line endX="203.60000610351562" endY="80.79998779296875" layoutX="-5.0" layoutY="821.0" startX="21.999988555908203" startY="80.80000305175781" stroke="WHITE" />
+                  <Button fx:id="btnDashBoard1" layoutX="17.0" layoutY="149.0" mnemonicParsing="false" onAction="#goToDashboard" prefWidth="168.0" style="-fx-background-color: transparent; -fx-font-size: 20;" text="View My Profile" textFill="WHITE">
+                     <font>
+                        <Font size="26.0" />
+                     </font>
+                  </Button>
                </children>
             </Pane>
             <Pane layoutX="246.0" layoutY="76.0" prefHeight="384.0" prefWidth="1660.0" style="-fx-background-color: #24263A; -fx-background-radius: 15;">
