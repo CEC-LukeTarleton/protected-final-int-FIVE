@@ -1,8 +1,11 @@
 package com.controllers;
 
+import java.io.IOException;
+
 import com.model.Comment;
 import com.model.Question;
 import com.model.QuestionApplication;
+import com.techhelp.App;
 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -125,6 +128,11 @@ public class ViewQuestionDetailsController {
     @FXML
     void goToLogin(ActionEvent event) {
 
+    }
+
+    @FXML
+    void goToSolutions(ActionEvent event) throws IOException {
+        App.setRoot("viewQuestionsSolutions");
     }
 
     @FXML
