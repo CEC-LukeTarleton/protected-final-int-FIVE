@@ -12,8 +12,9 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.Pane;
+
 public class ViewSolutionController {
-        
+
     @FXML
     private Button btnDashBoard;
 
@@ -138,7 +139,11 @@ public class ViewSolutionController {
     @FXML
     void goToLogin(ActionEvent event) throws IOException {
         App.setRoot("login");
+    }
 
+    @FXML
+    public void goToProfile(ActionEvent event) throws IOException {
+        App.setRoot("userInfo");
     }
 
 }

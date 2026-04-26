@@ -17,217 +17,218 @@
 <ScrollPane fitToWidth="true" maxHeight="-Infinity" maxWidth="-Infinity" prefHeight="1635.0" prefWidth="1920.0" style="-fx-background-color: transparent; -fx-hbar-policy: ;" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.controllers.ViewQuestionDetailsController">
   <content>
     <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="1632.0" prefWidth="1904.0" style="-fx-background-color: transparent;">
-         <children>
-            <VBox layoutX="10.0" layoutY="10.0">
-               <children>
-                  <Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="1646.0" prefWidth="1920.0" style="-fx-background-color: #1A1B2B;" VBox.vgrow="ALWAYS">
-                     <children>
-                        <Pane fx:id="solutionCardPane" layoutX="236.0" layoutY="460.0" prefHeight="376.0" prefWidth="947.0" style="-fx-background-color: #24263A; -fx-background-radius: 15;">
-                           <children>
-                              <Text fx:id="questionDescription" fill="WHITE" layoutX="10.0" layoutY="26.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Text" wrappingWidth="913.8629302978516">
-                                 <font>
-                                    <Font size="22.0" />
-                                 </font>
-                              </Text>
-                              <Text fill="WHITE" layoutX="10.0" layoutY="127.0" strokeType="OUTSIDE" strokeWidth="0.0">
-                                 <font>
-                                    <Font size="22.0" />
-                                 </font>
-                              </Text>
-                           </children>
+      <children>
+        <VBox layoutX="10.0" layoutY="10.0">
+          <children>
+            <Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="1646.0" prefWidth="1920.0" style="-fx-background-color: #1A1B2B;" VBox.vgrow="ALWAYS">
+              <children>
+                <Pane fx:id="solutionCardPane" layoutX="236.0" layoutY="460.0" prefHeight="376.0" prefWidth="947.0" style="-fx-background-color: #24263A; -fx-background-radius: 15;">
+                  <children>
+                    <Text fx:id="questionDescription" fill="WHITE" layoutX="10.0" layoutY="26.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Text" wrappingWidth="913.8629302978516">
+                      <font>
+                        <Font size="22.0"/>
+                      </font>
+                    </Text>
+                    <Text fill="WHITE" layoutX="10.0" layoutY="127.0" strokeType="OUTSIDE" strokeWidth="0.0">
+                      <font>
+                        <Font size="22.0"/>
+                      </font>
+                    </Text>
+                  </children>
+                </Pane>
+                <Pane id="dashboard blob" layoutX="14.0" layoutY="20.0" prefHeight="969.0" prefWidth="196.0" style="-fx-background-color: #2A2F4B; -fx-background-radius: 20;">
+                  <children>
+                    <Button fx:id="btnDashBoard" layoutX="19.0" layoutY="150.0" mnemonicParsing="false" onAction="#goToDashboard" prefWidth="168.0" style="-fx-background-color: transparent;" text="Dashboard" textFill="WHITE">
+                      <font>
+                        <Font size="26.0"/>
+                      </font>
+                    </Button>
+                    <Button fx:id="btn_allQuestions" layoutX="19.0" layoutY="212.0" mnemonicParsing="false" onAction="#goToAllQuestions" prefWidth="168.0" style="-fx-background-color: transparent;" text="Questions" textFill="WHITE">
+                      <font>
+                        <Font size="26.0"/>
+                      </font>
+                    </Button>
+                    <Button fx:id="btn_addQuestion" layoutX="4.0" layoutY="294.0" mnemonicParsing="false" onAction="#goToAddQuestion" prefHeight="51.0" prefWidth="190.0" style="-fx-background-color: #3A627A;" text="+ Add Question " textFill="WHITE">
+                      <font>
+                        <Font size="24.0"/>
+                      </font>
+                    </Button>
+                    <Button fx:id="btnlogout" layoutX="33.0" layoutY="903.0" mnemonicParsing="false" onAction="#goToLogin" prefWidth="168.0" style="-fx-background-color: transparent;" text="Logout" textFill="WHITE">
+                      <font>
+                        <Font size="26.0"/>
+                      </font>
+                    </Button>
+                    <ImageView fitHeight="45.0" fitWidth="49.0" layoutX="16.0" layoutY="914.0">
+                      <image>
+                        <Image url="@images/logout_icon.png"/>
+                      </image>
+                    </ImageView>
+                    <ImageView fitHeight="114.0" fitWidth="78.0" layoutX="67.0" layoutY="13.0" pickOnBounds="true" preserveRatio="true">
+                      <image>
+                        <Image url="@images/Logo.png"/>
+                      </image>
+                    </ImageView>
+                    <Line endX="179.00003051757812" endY="80.80000305175781" layoutX="17.0" layoutY="55.0" startX="-10.799993515014648" startY="80.80000305175781" stroke="WHITE"/>
+                    <Line endX="203.60000610351562" endY="80.79998779296875" layoutX="-5.0" layoutY="821.0" startX="21.999988555908203" startY="80.80000305175781" stroke="WHITE"/>
+                  </children>
+                </Pane>
+                <VBox fx:id="commentContainer" layoutX="323.0" layoutY="890.0" prefHeight="922.0" prefWidth="1276.0">
+                  <children>
+                    <Pane prefHeight="915.0" prefWidth="1420.0">
+                      <children>
+                        <Button layoutX="-73.0" layoutY="-33.0" mnemonicParsing="false" style="-fx-background-color: #1A1B2B;" text="Comments" textFill="WHITE">
+                          <font>
+                            <Font size="18.0"/>
+                          </font>
+                        </Button>
+                        <Line endX="-9.199981689453125" layoutX="40.0" startX="-100.0" stroke="#3b82f6"/>
+                        <Line endX="839.199951171875" layoutX="124.0" startX="-92.39999389648438" stroke="#94a3b8"/>
+                        <Line endX="52.800018310546875" endY="0.5" layoutX="-21.0" layoutY="-1.0" startX="52.800018310546875" startY="-22.199951171875" stroke="#94a3b8"/>
+                        <Button layoutX="22.0" layoutY="-33.0" mnemonicParsing="false" prefHeight="20.0" prefWidth="149.0" style="-fx-background-color: #1A1B2B20;" text="Top Comments" textFill="#94a3b8">
+                          <font>
+                            <Font size="18.0"/>
+                          </font>
+                        </Button>
+                        <Button layoutX="723.0" layoutY="-33.0" mnemonicParsing="false" prefHeight="40.0" prefWidth="241.0" style="-fx-background-color: #1A1B2B20;" text="Sorted by: Top Comments" textFill="WHITE">
+                          <font>
+                            <Font size="18.0"/>
+                          </font>
+                        </Button>
+                        <Pane layoutX="-60.0" layoutY="28.0" prefHeight="67.0" prefWidth="905.0" style="-fx-background-color: #24263A;">
+                          <children>
+                            <TextField fx:id="writeAComment" layoutX="14.0" layoutY="14.0" promptText="Write a Comment...." style="-fx-background-color: #24263A;">
+                              <font>
+                                <Font size="18.0"/>
+                              </font>
+                            </TextField>
+                            <Text fx:id="errorMessage" fill="RED" layoutX="409.0" layoutY="46.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Message can't be empty." wrappingWidth="384.5821533203125">
+                              <font>
+                                <Font size="27.0"/>
+                              </font>
+                            </Text>
+                          </children>
                         </Pane>
-                        <Pane id="dashboard blob" layoutX="14.0" layoutY="20.0" prefHeight="969.0" prefWidth="196.0" style="-fx-background-color: #2A2F4B; -fx-background-radius: 20;">
-                           <children>
-                              <Button fx:id="btnDashBoard" layoutX="19.0" layoutY="150.0" mnemonicParsing="false" onAction="#goToDashboard" prefWidth="168.0" style="-fx-background-color: transparent;" text="Dashboard" textFill="WHITE">
-                                 <font>
-                                    <Font size="26.0" />
-                                 </font>
-                              </Button>
-                              <Button fx:id="btn_allQuestions" layoutX="19.0" layoutY="212.0" mnemonicParsing="false" onAction="#goToAllQuestions" prefWidth="168.0" style="-fx-background-color: transparent;" text="Questions" textFill="WHITE">
-                                 <font>
-                                    <Font size="26.0" />
-                                 </font>
-                              </Button>
-                              <Button fx:id="btn_addQuestion" layoutX="4.0" layoutY="294.0" mnemonicParsing="false" onAction="#goToAddQuestion" prefHeight="51.0" prefWidth="190.0" style="-fx-background-color: #3A627A;" text="+ Add Question  " textFill="WHITE">
-                                 <font>
-                                    <Font size="24.0" />
-                                 </font>
-                              </Button>
-                              <Button fx:id="btnlogout" layoutX="33.0" layoutY="903.0" mnemonicParsing="false" onAction="#goToLogin" prefWidth="168.0" style="-fx-background-color: transparent;" text="Logout" textFill="WHITE">
-                                 <font>
-                                    <Font size="26.0" />
-                                 </font>
-                              </Button>
-                              <ImageView fitHeight="45.0" fitWidth="49.0" layoutX="16.0" layoutY="914.0">
-                                 <image>
-                                    <Image url="@images/logout_icon.png" />
-                                 </image>
-                              </ImageView>
-                              <ImageView fitHeight="114.0" fitWidth="78.0" layoutX="67.0" layoutY="13.0" pickOnBounds="true" preserveRatio="true">
-                                 <image>
-                                    <Image url="@images/Logo.png" />
-                                 </image>
-                              </ImageView>
-                              <Line endX="179.00003051757812" endY="80.80000305175781" layoutX="17.0" layoutY="55.0" startX="-10.799993515014648" startY="80.80000305175781" stroke="WHITE" />
-                              <Line endX="203.60000610351562" endY="80.79998779296875" layoutX="-5.0" layoutY="821.0" startX="21.999988555908203" startY="80.80000305175781" stroke="WHITE" />
-                           </children>
-                        </Pane>
-                        <VBox fx:id="commentContainer" layoutX="323.0" layoutY="890.0" prefHeight="922.0" prefWidth="1276.0">
-                           <children>
-                              <Pane prefHeight="915.0" prefWidth="1420.0">
-                                 <children>
-                                    <Button layoutX="-73.0" layoutY="-33.0" mnemonicParsing="false" style="-fx-background-color: #1A1B2B;" text="Comments" textFill="WHITE">
-                                       <font>
-                                          <Font size="18.0" />
-                                       </font>
-                                    </Button>
-                                    <Line endX="-9.199981689453125" layoutX="40.0" startX="-100.0" stroke="#3b82f6" />
-                                    <Line endX="839.199951171875" layoutX="124.0" startX="-92.39999389648438" stroke="#94a3b8" />
-                                    <Line endX="52.800018310546875" endY="0.5" layoutX="-21.0" layoutY="-1.0" startX="52.800018310546875" startY="-22.199951171875" stroke="#94a3b8" />
-                                    <Button layoutX="22.0" layoutY="-33.0" mnemonicParsing="false" prefHeight="20.0" prefWidth="149.0" style="-fx-background-color: #1A1B2B20;" text="Top Comments" textFill="#94a3b8">
-                                       <font>
-                                          <Font size="18.0" />
-                                       </font>
-                                    </Button>
-                                    <Button layoutX="723.0" layoutY="-33.0" mnemonicParsing="false" prefHeight="40.0" prefWidth="241.0" style="-fx-background-color: #1A1B2B20;" text="Sorted by: Top Comments" textFill="WHITE">
-                                       <font>
-                                          <Font size="18.0" />
-                                       </font>
-                                    </Button>
-                                    <Pane layoutX="-60.0" layoutY="28.0" prefHeight="67.0" prefWidth="905.0" style="-fx-background-color: #24263A;">
-                                       <children>
-                                          <TextField fx:id="writeAComment" layoutX="14.0" layoutY="14.0" promptText="Write a Comment...." style="-fx-background-color: #24263A;">
-                                             <font>
-                                                <Font size="18.0" />
-                                             </font>
-                                          </TextField>
-                                          <Text fx:id="errorMessage" fill="RED" layoutX="409.0" layoutY="46.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Message can't be empty." wrappingWidth="384.5821533203125">
-                                             <font>
-                                                <Font size="27.0" />
-                                             </font>
-                                          </Text>
-                                       </children>
-                                    </Pane>
-                                    <ImageView fx:id="submitComment" fitHeight="67.0" fitWidth="92.0" layoutX="858.0" layoutY="28.0" onMouseClicked="#addComment" pickOnBounds="true" preserveRatio="true">
-                                       <image>
-                                          <Image url="@images/Frame%2014.png" />
-                                       </image>
-                                    </ImageView>
-                                    <VBox fx:id="commentContainer" layoutX="-75.0" layoutY="113.0" prefHeight="136.0" prefWidth="996.0" />
-                                 </children>
-                              </Pane>
-                           </children>
-                        </VBox>
-                     </children>
-                  </Pane>
-               </children>
-            </VBox>
-            <Pane id="dashboard blob" layoutX="24.0" layoutY="30.0" prefHeight="969.0" prefWidth="196.0" style="-fx-background-color: #2A2F4B; -fx-background-radius: 20;">
-               <children>
-                  <Button fx:id="btnDashBoard" layoutX="17.0" layoutY="205.0" mnemonicParsing="false" onAction="#goToDashboard" prefWidth="168.0" style="-fx-background-color: transparent; -fx-font-size: 20;" text="Dashboard" textFill="WHITE">
-                     <font>
-                        <Font size="26.0" />
-                     </font>
-                  </Button>
-                  <Button fx:id="btn_allQuestions" layoutX="14.0" layoutY="261.0" mnemonicParsing="false" onAction="#goToAllQuestions" prefWidth="168.0" style="-fx-background-color: transparent; -fx-font-size: 20;" text="Questions" textFill="WHITE">
-                     <font>
-                        <Font size="26.0" />
-                     </font>
-                  </Button>
-                  <Button fx:id="btn_addQuestion" layoutX="3.0" layoutY="313.0" mnemonicParsing="false" onAction="#goToAddQuestion" prefHeight="51.0" prefWidth="190.0" style="-fx-background-color: #3A627A; -fx-font-size: 20;" text="+ Add Question  " textFill="WHITE">
-                     <font>
-                        <Font size="24.0" />
-                     </font>
-                  </Button>
-                  <Button fx:id="btnlogout" layoutX="33.0" layoutY="903.0" mnemonicParsing="false" onAction="#goToLogin" prefWidth="168.0" style="-fx-background-color: transparent;" text="Logout" textFill="WHITE">
-                     <font>
-                        <Font size="26.0" />
-                     </font>
-                  </Button>
-                  <ImageView fitHeight="45.0" fitWidth="49.0" layoutX="16.0" layoutY="914.0">
-                     <image>
-                        <Image url="@images/logout_icon.png" />
-                     </image>
-                  </ImageView>
-                  <ImageView fitHeight="114.0" fitWidth="78.0" layoutX="67.0" layoutY="13.0" pickOnBounds="true" preserveRatio="true">
-                     <image>
-                        <Image url="@images/Logo.png" />
-                     </image>
-                  </ImageView>
-                  <Line endX="179.00003051757812" endY="80.80000305175781" layoutX="17.0" layoutY="55.0" startX="-10.799993515014648" startY="80.80000305175781" stroke="WHITE" />
-                  <Line endX="203.60000610351562" endY="80.79998779296875" layoutX="-5.0" layoutY="821.0" startX="21.999988555908203" startY="80.80000305175781" stroke="WHITE" />
-                  <Button fx:id="btnDashBoard1" layoutX="17.0" layoutY="149.0" mnemonicParsing="false" onAction="#goToDashboard" prefWidth="168.0" style="-fx-background-color: transparent; -fx-font-size: 20;" text="View My Profile" textFill="WHITE">
-                     <font>
-                        <Font size="26.0" />
-                     </font>
-                  </Button>
-               </children>
+                        <ImageView fx:id="submitComment" fitHeight="67.0" fitWidth="92.0" layoutX="858.0" layoutY="28.0" onMouseClicked="#addComment" pickOnBounds="true" preserveRatio="true">
+                          <image>
+                            <Image url="@images/Frame%2014.png"/>
+                          </image>
+                        </ImageView>
+                        <VBox fx:id="commentContainer" layoutX="-75.0" layoutY="113.0" prefHeight="136.0" prefWidth="996.0"/>
+                      </children>
+                    </Pane>
+                  </children>
+                </VBox>
+              </children>
             </Pane>
-            <Pane layoutX="246.0" layoutY="76.0" prefHeight="384.0" prefWidth="1660.0" style="-fx-background-color: #24263A; -fx-background-radius: 15;">
-               <children>
-                  <Label fx:id="questionTitleLabel" layoutX="8.0" layoutY="80.0" style="-fx-font-size: 28;" text="Question Title" textFill="WHITE">
-                     <font>
-                        <Font size="28.0" />
-                     </font>
-                  </Label>
-                  <Button layoutX="22.0" layoutY="19.0" mnemonicParsing="false" style="-fx-background-color: #24263A;" text="Questions" textFill="WHITE">
-                     <font>
-                        <Font size="18.0" />
-                     </font>
-                  </Button>
-                  <Line endX="-17.5" layoutX="135.0" layoutY="51.0" startX="-100.0" stroke="#3b82f6" />
-                  <Button layoutX="123.0" layoutY="20.0" mnemonicParsing="false" style="-fx-background-color: #24263A;" text="Explore" textFill="#94a3b8">
-                     <font>
-                        <Font size="18.0" />
-                     </font>
-                  </Button>
-                  <Label fx:id="questionUsername" layoutX="10.0" layoutY="122.0" style="-fx-font-size: 22; -fx-font-family: italics;" text="(username?)" textFill="WHITE">
-                     <font>
-                        <Font size="28.0" />
-                     </font>
-                  </Label>
-                  <Label fx:id="difficultyTag" alignment="CENTER" layoutX="9.0" layoutY="209.0" prefHeight="29.0" prefWidth="95.0" styleClass="tag" text="Difficulty" textFill="#22c55e">
-                     <font>
-                        <Font size="24.0" />
-                     </font>
-                  </Label>
-                  <Button fx:id="solutionsBtn" layoutX="86.0" layoutY="340.0" mnemonicParsing="false" onAction="#goToViewSolution" style="-fx-background-color: transparent;" text="Solutions" textFill="#94a3b8">
-                     <font>
-                        <Font size="18.0" />
-                     </font>
-                  </Button>
-                  <Button fx:id="detailsBtn" layoutX="11.0" layoutY="340.0" mnemonicParsing="false" style="-fx-background-color: transparent;" text="Details" textFill="WHITE">
-                     <font>
-                        <Font size="18.0" />
-                     </font>
-                  </Button>
-                  <Line endX="8.653289794921875" endY="20.0" layoutX="78.0" layoutY="355.0" startX="9.5" startY="-22.5" stroke="WHITE" />
-                  <Line endX="-17.5" layoutX="93.0" layoutY="369.0" startX="-71.17330932617188" stroke="#3b82f6" />
-                  <FlowPane fx:id="tagContainer" layoutX="184.0" layoutY="209.0" prefHeight="68.0" prefWidth="546.0">
-                     <children>
-                        <Label fx:id="tag1" styleClass="tag" text="Tag" textFill="#3b82f6">
-                           <font>
-                              <Font size="24.0" />
-                           </font>
-                        </Label>
-                        <Label fx:id="tag2" styleClass="tag" text="Tag" textFill="#3b82f6">
-                           <font>
-                              <Font size="24.0" />
-                           </font>
-                        </Label>
-                     </children>
-                  </FlowPane>
-               </children>
-            </Pane>
-            <Pane layoutX="1210.0" layoutY="470.0" prefHeight="379.0" prefWidth="695.0" style="-fx-background-color: #24263A; -fx-background-radius: 15;">
-               <children>
-                  <Button fx:id="btn_addSolution" layoutX="186.0" layoutY="167.0" mnemonicParsing="false" onAction="#goToAddSolution" prefHeight="51.0" prefWidth="295.0" style="-fx-background-color: #3A627A; -fx-background-radius: 15;" text="Add Your Own!" textFill="WHITE">
-                     <font>
-                        <Font size="24.0" />
-                     </font>
-                  </Button>
-               </children>
-            </Pane>
-         </children></AnchorPane>
+          </children>
+        </VBox>
+        <Pane id="dashboard blob" layoutX="24.0" layoutY="30.0" prefHeight="969.0" prefWidth="196.0" style="-fx-background-color: #2A2F4B; -fx-background-radius: 20;">
+          <children>
+            <Button fx:id="btnDashBoard" layoutX="17.0" layoutY="205.0" mnemonicParsing="false" onAction="#goToDashboard" prefWidth="168.0" style="-fx-background-color: transparent; -fx-font-size: 20;" text="Dashboard" textFill="WHITE">
+              <font>
+                <Font size="26.0"/>
+              </font>
+            </Button>
+            <Button fx:id="btn_allQuestions" layoutX="14.0" layoutY="261.0" mnemonicParsing="false" onAction="#goToAllQuestions" prefWidth="168.0" style="-fx-background-color: transparent; -fx-font-size: 20;" text="Questions" textFill="WHITE">
+              <font>
+                <Font size="26.0"/>
+              </font>
+            </Button>
+            <Button fx:id="btn_addQuestion" layoutX="3.0" layoutY="313.0" mnemonicParsing="false" onAction="#goToAddQuestion" prefHeight="51.0" prefWidth="190.0" style="-fx-background-color: #3A627A; -fx-font-size: 20;" text="+ Add Question " textFill="WHITE">
+              <font>
+                <Font size="24.0"/>
+              </font>
+            </Button>
+            <Button fx:id="btnlogout" layoutX="33.0" layoutY="903.0" mnemonicParsing="false" onAction="#goToLogin" prefWidth="168.0" style="-fx-background-color: transparent;" text="Logout" textFill="WHITE">
+              <font>
+                <Font size="26.0"/>
+              </font>
+            </Button>
+            <ImageView fitHeight="45.0" fitWidth="49.0" layoutX="16.0" layoutY="914.0">
+              <image>
+                <Image url="@images/logout_icon.png"/>
+              </image>
+            </ImageView>
+            <ImageView fitHeight="114.0" fitWidth="78.0" layoutX="67.0" layoutY="13.0" pickOnBounds="true" preserveRatio="true">
+              <image>
+                <Image url="@images/Logo.png"/>
+              </image>
+            </ImageView>
+            <Line endX="179.00003051757812" endY="80.80000305175781" layoutX="17.0" layoutY="55.0" startX="-10.799993515014648" startY="80.80000305175781" stroke="WHITE"/>
+            <Line endX="203.60000610351562" endY="80.79998779296875" layoutX="-5.0" layoutY="821.0" startX="21.999988555908203" startY="80.80000305175781" stroke="WHITE"/>
+            <Button fx:id="btnDashBoard1" layoutX="17.0" layoutY="149.0" mnemonicParsing="false" onAction="#goToProfile" prefWidth="168.0" style="-fx-background-color: transparent; -fx-font-size: 20;" text="View My Profile" textFill="WHITE">
+              <font>
+                <Font size="26.0"/>
+              </font>
+            </Button>
+          </children>
+        </Pane>
+        <Pane layoutX="246.0" layoutY="76.0" prefHeight="384.0" prefWidth="1660.0" style="-fx-background-color: #24263A; -fx-background-radius: 15;">
+          <children>
+            <Label fx:id="questionTitleLabel" layoutX="8.0" layoutY="80.0" style="-fx-font-size: 28;" text="Question Title" textFill="WHITE">
+              <font>
+                <Font size="28.0"/>
+              </font>
+            </Label>
+            <Button layoutX="22.0" layoutY="19.0" mnemonicParsing="false" style="-fx-background-color: #24263A;" text="Questions" textFill="WHITE">
+              <font>
+                <Font size="18.0"/>
+              </font>
+            </Button>
+            <Line endX="-17.5" layoutX="135.0" layoutY="51.0" startX="-100.0" stroke="#3b82f6"/>
+            <Button layoutX="123.0" layoutY="20.0" mnemonicParsing="false" style="-fx-background-color: #24263A;" text="Explore" textFill="#94a3b8">
+              <font>
+                <Font size="18.0"/>
+              </font>
+            </Button>
+            <Label fx:id="questionUsername" layoutX="10.0" layoutY="122.0" style="-fx-font-size: 22; -fx-font-family: italics;" text="(username?)" textFill="WHITE">
+              <font>
+                <Font size="28.0"/>
+              </font>
+            </Label>
+            <Label fx:id="difficultyTag" alignment="CENTER" layoutX="9.0" layoutY="209.0" prefHeight="29.0" prefWidth="95.0" styleClass="tag" text="Difficulty" textFill="#22c55e">
+              <font>
+                <Font size="24.0"/>
+              </font>
+            </Label>
+            <Button fx:id="solutionsBtn" layoutX="86.0" layoutY="340.0" mnemonicParsing="false" onAction="#goToViewSolution" style="-fx-background-color: transparent;" text="Solutions" textFill="#94a3b8">
+              <font>
+                <Font size="18.0"/>
+              </font>
+            </Button>
+            <Button fx:id="detailsBtn" layoutX="11.0" layoutY="340.0" mnemonicParsing="false" style="-fx-background-color: transparent;" text="Details" textFill="WHITE">
+              <font>
+                <Font size="18.0"/>
+              </font>
+            </Button>
+            <Line endX="8.653289794921875" endY="20.0" layoutX="78.0" layoutY="355.0" startX="9.5" startY="-22.5" stroke="WHITE"/>
+            <Line endX="-17.5" layoutX="93.0" layoutY="369.0" startX="-71.17330932617188" stroke="#3b82f6"/>
+            <FlowPane fx:id="tagContainer" layoutX="184.0" layoutY="209.0" prefHeight="68.0" prefWidth="546.0">
+              <children>
+                <Label fx:id="tag1" styleClass="tag" text="Tag" textFill="#3b82f6">
+                  <font>
+                    <Font size="24.0"/>
+                  </font>
+                </Label>
+                <Label fx:id="tag2" styleClass="tag" text="Tag" textFill="#3b82f6">
+                  <font>
+                    <Font size="24.0"/>
+                  </font>
+                </Label>
+              </children>
+            </FlowPane>
+          </children>
+        </Pane>
+        <Pane layoutX="1210.0" layoutY="470.0" prefHeight="379.0" prefWidth="695.0" style="-fx-background-color: #24263A; -fx-background-radius: 15;">
+          <children>
+            <Button fx:id="btn_addSolution" layoutX="186.0" layoutY="167.0" mnemonicParsing="false" onAction="#goToAddSolution" prefHeight="51.0" prefWidth="295.0" style="-fx-background-color: #3A627A; -fx-background-radius: 15;" text="Add Your Own!" textFill="WHITE">
+              <font>
+                <Font size="24.0"/>
+              </font>
+            </Button>
+          </children>
+        </Pane>
+      </children>
+    </AnchorPane>
   </content>
 </ScrollPane>

@@ -54,8 +54,13 @@ public class ViewAllQuestionsController {
     private TableView<Question> questionTABLE;
 
     @FXML
-    void goToUserInfo(ActionEvent event) throws IOException {
+    public void goToProfile(ActionEvent event) throws IOException {
         App.setRoot("userInfo");
+    }
+
+    @FXML
+    void goToLogin(ActionEvent event) throws IOException {
+        App.setRoot("login");
     }
 
     @FXML
