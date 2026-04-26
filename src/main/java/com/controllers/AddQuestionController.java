@@ -15,33 +15,57 @@ import javafx.scene.control.Button;
 import javafx.scene.control.ChoiceBox;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
+import javafx.scene.layout.Pane;
 
 public class AddQuestionController {
 
     @FXML
-    private Button btnDelete;
-    @FXML
-    private Button btnSaveAsDraft;
-    @FXML
-    private Button btnPublish;
-    @FXML
-    private Button btnProfile;
+    private Button btnDashBoard1;
 
     @FXML
-    private TextField txtQuestionTitle;
+    private Button btnDashBoard11;
+
+    @FXML
+    private Button btnDelete;
+
+    @FXML
+    private Button btnPublish;
+
+    @FXML
+    private Button btnSaveAsDraft;
+
+    @FXML
+    private Button btn_addQuestion1;
+
+    @FXML
+    private Button btn_allQuestions1;
+
+    @FXML
+    private Button btnlogout1;
+
+    @FXML
+    private ChoiceBox<Course> course;
+
+    @FXML
+    private ChoiceBox<Difficulty> difficulty;
+
+    @FXML
+    private ChoiceBox<GoalTime> goalTime;
+
+    @FXML
+    private ChoiceBox<Language> language;
+
+    @FXML
+    private Pane paneWithEverything;
+
     @FXML
     private TextArea problemDescription;
+
     @FXML
     private TextArea solutionDescription;
 
     @FXML
-    private ChoiceBox<Difficulty> difficulty;
-    @FXML
-    private ChoiceBox<Language> language;
-    @FXML
-    private ChoiceBox<GoalTime> goalTime;
-    @FXML
-    private ChoiceBox<Course> course;
+    private TextField txtQuestionTitle;
 
     @FXML
     public void goToDashboard(ActionEvent event) throws IOException {
@@ -83,7 +107,7 @@ public class AddQuestionController {
     private void handleDelete(@SuppressWarnings("unused") ActionEvent event) {
         clearFields();
     }
-
+    @FXML
     private void handleSaveAsDraft(@SuppressWarnings("unused") ActionEvent event) {
         if (!validateInput()) {
             return;
@@ -93,7 +117,7 @@ public class AddQuestionController {
 
         clearFields();
     }
-
+    @FXML
     private void handlePublish(@SuppressWarnings("unused") ActionEvent event) {
         if (!validateInput()) {
             return;
