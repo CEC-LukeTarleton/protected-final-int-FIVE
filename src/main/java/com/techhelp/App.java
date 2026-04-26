@@ -59,4 +59,8 @@ public class App extends Application {
             System.out.println("Warning: Style.css not fount.)");
         }
     }
-}
+
+        public static void main(String[] args) {
+            launch();
+        }
+    }
