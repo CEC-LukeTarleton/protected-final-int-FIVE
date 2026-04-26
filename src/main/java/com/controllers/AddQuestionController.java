@@ -103,12 +103,12 @@ public class AddQuestionController {
         btnSaveAsDraft.setOnAction(this::handleSaveAsDraft);
         btnPublish.setOnAction(this::handlePublish);
     }
-
-    private void handleDelete(@SuppressWarnings("unused") ActionEvent event) {
+    @FXML
+    private void handleDelete(ActionEvent event) {
         clearFields();
     }
     @FXML
-    private void handleSaveAsDraft(@SuppressWarnings("unused") ActionEvent event) {
+    private void handleSaveAsDraft(ActionEvent event){
         if (!validateInput()) {
             return;
         }
@@ -118,7 +118,7 @@ public class AddQuestionController {
         clearFields();
     }
     @FXML
-    private void handlePublish(@SuppressWarnings("unused") ActionEvent event) {
+    private void handlePublish(ActionEvent event) {
         if (!validateInput()) {
             return;
         }
