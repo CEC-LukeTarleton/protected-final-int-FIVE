@@ -17,13 +17,14 @@
     -transition-duration: 0.4s;
 }
 
-.tableView .toggle-button:before {
+.tableView,
+.toggle-button {
     -fx-radius: 20;
     -fx-background-color: #2C2C2C;
     -fx-text-color: white;
 }
 
-.toggle-button {
+.toggle-button:selected {
     -fx-radius: 20;
     -fx-background-color: #ADDBDF;
     -fx-text-color: #2C2C2C;

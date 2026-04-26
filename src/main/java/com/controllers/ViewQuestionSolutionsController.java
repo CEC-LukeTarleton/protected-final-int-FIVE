@@ -28,4 +28,5 @@ public class ViewQuestionSolutionsController {
     @FXML
     private Button btn_addQuestion;
 
+    //Check ListView for both Comments and Solutions
 }
