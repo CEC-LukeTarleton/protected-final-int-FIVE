@@ -42,9 +42,9 @@ public class AddQuestionSectionController implements Initializable{
         GaussianBlur blur = new GaussianBlur(10);
         paneWithEverything.setEffect(blur);
     }
-
+    @FXML
     // Adding Question Section Logic
-    public void openAddSectionPopup() {
+    public void openAddSectionPopup(ActionEvent event) {
         popupContainer.setVisible(true);
         paneWithEverything.setEffect(new GaussianBlur(20));
         paneWithEverything.setDisable(true);
