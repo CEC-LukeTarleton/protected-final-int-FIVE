@@ -47,8 +47,18 @@ public class AddQuestionController {
     }
 
     @FXML
-    public void goToAddQuestions(ActionEvent event) throws IOException {
+    public void goToAddQuestion(ActionEvent event) throws IOException {
         App.setRoot("addQuestions");
+    }
+
+    @FXML
+    public void goToAllQuestions(ActionEvent event) throws IOException {
+        App.setRoot("allQuestions");
+    }
+
+    @FXML
+    public void goToLogin(ActionEvent event) throws IOException {
+        App.setRoot("login");
     }
 
     @FXML
