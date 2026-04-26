@@ -13,9 +13,9 @@
 <?import javafx.scene.text.Font?>
 <?import javafx.scene.text.Text?>
 
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="1080.0" prefWidth="1920.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.controllers.LoginController">
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="1006.0" prefWidth="1717.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.controllers.LoginController">
   <children>
-    <VBox alignment="CENTER" layoutX="608.0" layoutY="138.0" prefHeight="900.0" prefWidth="850.0" spacing="20.0" style="-fx-background-color: #2A2F4B; -fx-background-radius: 25; -fx-pref-width: 500;" AnchorPane.bottomAnchor="90.0" AnchorPane.leftAnchor="608.0" AnchorPane.rightAnchor="580.0" AnchorPane.topAnchor="90.0">
+    <VBox alignment="CENTER" layoutX="608.0" layoutY="138.0" minHeight="-Infinity" minWidth="-Infinity" prefHeight="900.0" prefWidth="850.0" spacing="20.0" style="-fx-background-color: #2A2F4B; -fx-background-radius: 25; -fx-pref-width: 500;" AnchorPane.bottomAnchor="90.0" AnchorPane.leftAnchor="200.0" AnchorPane.rightAnchor="200.0" AnchorPane.topAnchor="90.0">
       <children>
         <ImageView fitHeight="125.0" fitWidth="170.0" pickOnBounds="true" preserveRatio="true">
           <image>
