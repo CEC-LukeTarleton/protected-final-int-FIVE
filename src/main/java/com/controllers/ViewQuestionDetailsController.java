@@ -140,7 +140,8 @@ public class ViewQuestionDetailsController {
     }
 
     @FXML
-    void goToAddQuestion(ActionEvent event) {
+    void goToAddQuestion(ActionEvent event) throws IOException {
+        App.setRoot("addQuestion");
 
     }
 
@@ -156,9 +157,10 @@ public class ViewQuestionDetailsController {
 
     }
 
-    @FXML
-    void goToLogin(ActionEvent event) {
 
+    @FXML
+    void goToSolutions(ActionEvent event) throws IOException {
+        App.setRoot("viewQuestionsSolutions");
     }
 
     @FXML
