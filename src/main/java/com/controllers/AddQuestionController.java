@@ -47,6 +47,11 @@ public class AddQuestionController {
     }
 
     @FXML
+    public void goToAllQuestions(ActionEvent event) throws IOException {
+        App.setRoot("allQuestions");
+    }
+
+    @FXML
     public void initialize() {
         difficulty.getItems().setAll(Difficulty.values());
         language.getItems().setAll(Language.values());
