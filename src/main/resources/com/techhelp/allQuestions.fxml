@@ -15,92 +15,92 @@
 <?import javafx.scene.text.Font?>
 
 <VBox alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" prefHeight="1080.0" prefWidth="1920.0" spacing="20.0" style="-fx-background-color: #24263A;" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.controllers.ViewAllQuestionsController">
-   <padding>
-      <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
-   </padding>
-   <stylesheets>
-      <URL value="@style.css" />
-   </stylesheets>
-   <children>
-      <AnchorPane prefHeight="200.0" prefWidth="200.0">
-         <children>
-            <TableView fx:id="questionTABLE" layoutX="294.0" layoutY="115.0" prefHeight="790.0" prefWidth="1542.0" style="-fx-background-color: #404667;" stylesheets="@style.css">
-               <columns>
-                  <TableColumn fx:id="TitleColumn" editable="false" prefWidth="554.8416442871094" text="Title" />
-                  <TableColumn fx:id="DiffColumn" editable="false" prefWidth="238.15838623046875" text="Difficulty" />
-                  <TableColumn fx:id="TagsColumn" editable="false" prefWidth="396.4998779296875" text="Tags" />
-                  <TableColumn fx:id="SolvedColumn" editable="false" prefWidth="382.6451416015625" text="Solved" />
-               </columns>
-            </TableView>
-            <Pane id="dashboard blob" layoutX="36.0" layoutY="70.0" prefHeight="838.0" prefWidth="223.0" style="-fx-background-color: #2A2F4B; -fx-background-radius: 20;">
-               <children>
-                  <Button fx:id="btnDashBoard" ellipsisString="" layoutX="27.0" layoutY="288.0" mnemonicParsing="false" onAction="#goToDashboard" prefHeight="60.0" prefWidth="170.0" text="Dashboard" textAlignment="CENTER" textFill="WHITE" textOverrun="CLIP">
-                     <font>
-                        <Font size="26.0" />
-                     </font>
-                     <styleClass>
-                        <String fx:value="text" />
-                        <String fx:value="dashboardButton" />
-                     </styleClass>
-                  </Button>
-                  <Button fx:id="btn_allQuestions" ellipsisString="" layoutX="28.0" layoutY="364.0" mnemonicParsing="false" onAction="#goToAllQuestions" prefWidth="168.0" text="Questions" textAlignment="CENTER" textFill="WHITE" textOverrun="CLIP">
-                     <font>
-                        <Font size="26.0" />
-                     </font>
-                     <styleClass>
-                        <String fx:value="text" />
-                        <String fx:value="dashboardButton" />
-                     </styleClass>
-                  </Button>
-                  <Button fx:id="btn_addQuestion" ellipsisString="" layoutX="7.0" layoutY="419.0" mnemonicParsing="false" onAction="#goToAddQuestion" prefHeight="51.0" prefWidth="210.0" style="-fx-background-color: #3a627a;" text="+ Add Question      " textAlignment="CENTER" textFill="WHITE" textOverrun="CLIP">
-                     <font>
-                        <Font size="24.0" />
-                     </font>
-                     <styleClass>
-                        <String fx:value="text" />
-                        <String fx:value="dashboardButton" />
-                     </styleClass>
-                  </Button>
-                  <Button fx:id="btnlogout" layoutX="28.0" layoutY="768.0" mnemonicParsing="false" onAction="#goToLogin" prefWidth="168.0" text="Logout" textAlignment="CENTER" textFill="WHITE" textOverrun="CLIP">
-                     <font>
-                        <Font size="26.0" />
-                     </font>
-                     <styleClass>
-                        <String fx:value="text" />
-                        <String fx:value="dashboardButton" />
-                     </styleClass>
-                  </Button>
-                  <ImageView fitHeight="150.0" fitWidth="140.0" layoutX="54.0" layoutY="40.0" pickOnBounds="true" preserveRatio="true">
-                     <image>
-                        <Image url="@images/Logo.png" />
-                     </image>
-                  </ImageView>
-                  <Button fx:id="btnDashBoard1" ellipsisString="" layoutX="27.0" layoutY="220.0" mnemonicParsing="false" onAction="#goToDashboard" prefHeight="60.0" prefWidth="170.0" text="View My Profile" textAlignment="CENTER" textFill="WHITE" textOverrun="CLIP">
-                     <font>
-                        <Font size="26.0" />
-                     </font>
-                     <styleClass>
-                        <String fx:value="text" />
-                        <String fx:value="dashboardButton" />
-                     </styleClass>
-                  </Button>
-               </children>
-            </Pane>
-            <Pane id="Search Questions Blob" layoutX="466.0" layoutY="46.0" prefHeight="55.0" prefWidth="970.0" style="-fx-background-color: #2A2F4B; -fx-background-radius: 15;" stylesheets="@style.css">
-               <children>
-                  <TextField id="search questions" fx:id="questionINFO" editable="false" layoutX="35.0" layoutY="10.0" prefHeight="38.0" prefWidth="890.0" promptText="Search Questions ..." style="-fx-background-color: #2A2f4b; -fx-prompt-text-fill: #addbdf;" stylesheets="@style.css">
-                     <font>
-                        <Font size="21.0" />
-                     </font>
-                  </TextField>
-                  <ImageView fitHeight="45.0" fitWidth="34.0" layoutX="923.0" layoutY="9.0" pickOnBounds="true" preserveRatio="true">
-                     <image>
-                        <Image url="@images/icon%20png%20for%20figma.png" />
-                     </image>
-                  </ImageView>
-               </children>
-            </Pane>
-         </children>
-      </AnchorPane>
-   </children>
+  <padding>
+    <Insets bottom="20.0" left="20.0" right="20.0" top="20.0"/>
+  </padding>
+  <stylesheets>
+    <URL value="@style.css"/>
+  </stylesheets>
+  <children>
+    <AnchorPane prefHeight="200.0" prefWidth="200.0">
+      <children>
+        <TableView fx:id="questionTABLE" layoutX="294.0" layoutY="115.0" prefHeight="790.0" prefWidth="1542.0" style="-fx-background-color: #404667;" stylesheets="@style.css">
+          <columns>
+            <TableColumn fx:id="TitleColumn" editable="false" prefWidth="554.8416442871094" text="Title"/>
+            <TableColumn fx:id="DiffColumn" editable="false" prefWidth="238.15838623046875" text="Difficulty"/>
+            <TableColumn fx:id="TagsColumn" editable="false" prefWidth="396.4998779296875" text="Tags"/>
+            <TableColumn fx:id="SolvedColumn" editable="false" prefWidth="382.6451416015625" text="Solved"/>
+          </columns>
+        </TableView>
+        <Pane id="dashboard blob" layoutX="36.0" layoutY="70.0" prefHeight="838.0" prefWidth="223.0" style="-fx-background-color: #2A2F4B; -fx-background-radius: 20;">
+          <children>
+            <Button fx:id="btnDashBoard" ellipsisString="" layoutX="27.0" layoutY="288.0" mnemonicParsing="false" onAction="#goToDashboard" prefHeight="60.0" prefWidth="170.0" text="Dashboard" textAlignment="CENTER" textFill="WHITE" textOverrun="CLIP">
+              <font>
+                <Font size="26.0"/>
+              </font>
+              <styleClass>
+                <String fx:value="text"/>
+                <String fx:value="dashboardButton"/>
+              </styleClass>
+            </Button>
+            <Button fx:id="btn_allQuestions" ellipsisString="" layoutX="28.0" layoutY="364.0" mnemonicParsing="false" onAction="#goToAllQuestions" prefWidth="168.0" text="Questions" textAlignment="CENTER" textFill="WHITE" textOverrun="CLIP">
+              <font>
+                <Font size="26.0"/>
+              </font>
+              <styleClass>
+                <String fx:value="text"/>
+                <String fx:value="dashboardButton"/>
+              </styleClass>
+            </Button>
+            <Button fx:id="btn_addQuestion" ellipsisString="" layoutX="7.0" layoutY="419.0" mnemonicParsing="false" onAction="#goToAddQuestion" prefHeight="51.0" prefWidth="210.0" style="-fx-background-color: #3a627a;" text="+ Add Question " textAlignment="CENTER" textFill="WHITE" textOverrun="CLIP">
+              <font>
+                <Font size="24.0"/>
+              </font>
+              <styleClass>
+                <String fx:value="text"/>
+                <String fx:value="dashboardButton"/>
+              </styleClass>
+            </Button>
+            <Button fx:id="btnlogout" layoutX="28.0" layoutY="768.0" mnemonicParsing="false" onAction="#goToLogin" prefWidth="168.0" text="Logout" textAlignment="CENTER" textFill="WHITE" textOverrun="CLIP">
+              <font>
+                <Font size="26.0"/>
+              </font>
+              <styleClass>
+                <String fx:value="text"/>
+                <String fx:value="dashboardButton"/>
+              </styleClass>
+            </Button>
+            <ImageView fitHeight="150.0" fitWidth="140.0" layoutX="54.0" layoutY="40.0" pickOnBounds="true" preserveRatio="true">
+              <image>
+                <Image url="@images/Logo.png"/>
+              </image>
+            </ImageView>
+            <Button fx:id="btnDashBoard1" ellipsisString="" layoutX="27.0" layoutY="220.0" mnemonicParsing="false" onAction="#goToUserInfo" prefHeight="60.0" prefWidth="170.0" text="View My Profile" textAlignment="CENTER" textFill="WHITE" textOverrun="CLIP">
+              <font>
+                <Font size="26.0"/>
+              </font>
+              <styleClass>
+                <String fx:value="text"/>
+                <String fx:value="dashboardButton"/>
+              </styleClass>
+            </Button>
+          </children>
+        </Pane>
+        <Pane id="Search Questions Blob" layoutX="466.0" layoutY="46.0" prefHeight="55.0" prefWidth="970.0" style="-fx-background-color: #2A2F4B; -fx-background-radius: 15;" stylesheets="@style.css">
+          <children>
+            <TextField id="search questions" fx:id="questionINFO" editable="false" layoutX="35.0" layoutY="10.0" prefHeight="38.0" prefWidth="890.0" promptText="Search Questions ..." style="-fx-background-color: #2A2f4b; -fx-prompt-text-fill: #addbdf;" stylesheets="@style.css">
+              <font>
+                <Font size="21.0"/>
+              </font>
+            </TextField>
+            <ImageView fitHeight="45.0" fitWidth="34.0" layoutX="923.0" layoutY="9.0" pickOnBounds="true" preserveRatio="true">
+              <image>
+                <Image url="@images/icon%20png%20for%20figma.png"/>
+              </image>
+            </ImageView>
+          </children>
+        </Pane>
+      </children>
+    </AnchorPane>
+  </children>
 </VBox>

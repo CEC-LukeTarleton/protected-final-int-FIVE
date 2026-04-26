@@ -93,45 +93,40 @@ public class DashboardController {
     private Label username;
 
     @FXML
-    void viewGoToAllQuestions(MouseEvent event) throws IOException { //for when the user clicks the 'view questions' button
-        App.setRoot("allQuestions");
-
-    }
-
-    @FXML
     void goToAddQuestion(ActionEvent event) throws IOException {
         App.setRoot("addQuestion");
 
     }
 
-    @FXML
+    @FXML //For Buttons
     void goToAllQuestions(ActionEvent event) throws IOException {
         App.setRoot("allQuestions");
+    }
 
+    @FXML //For Labels that are click-able
+    void goToAllQuestions(MouseEvent event) throws IOException {
+        App.setRoot("allQuestions");
     }
 
     @FXML
     void goToDashboard(ActionEvent event) throws IOException {
         App.setRoot("Dashboard");
-
     }
 
     @FXML
     void goToPrevQuestion(ActionEvent event) throws IOException {
         App.setRoot("viewQuestion");
-
     }
 
     @FXML
     void goToLogin(ActionEvent event) throws IOException {
         App.setRoot("login");
-
     }
+
     @FXML
-    void goToProfile(ActionEvent event) throws IOException{
+    void goToUserInfo(ActionEvent event) throws IOException {
         App.setRoot("userInfo");
     }
-    
 
     @FXML
     void goToQuestion(ActionEvent event) throws IOException {

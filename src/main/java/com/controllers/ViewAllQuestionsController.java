@@ -54,32 +54,29 @@ public class ViewAllQuestionsController {
     private TableView<Question> questionTABLE;
 
     @FXML
-    void goToAddQuestion(ActionEvent event) {
-
+    void goToUserInfo(ActionEvent event) throws IOException {
+        App.setRoot("userInfo");
     }
 
     @FXML
-    void goToAllQuestions(ActionEvent event) {
+    void goToAddQuestion(ActionEvent event) throws IOException {
+        App.setRoot("addQuestion");
+    }
 
+    @FXML
+    void goToAllQuestions(ActionEvent event) throws IOException {
+        App.setRoot("allQuestions");
     }
 
     @FXML
     void goToDashboard(ActionEvent event) throws IOException {
         App.setRoot("Dashboard");
-
-    }
-
-    @FXML
-    void goToLogin(ActionEvent event) {
-
     }
 
     public void initialize() {
-
         questionTABLE.setOnMouseClicked(event -> {
-            if (event.getClickCount() == 2) { // single click (use 2 if you want double click)
+            if (event.getClickCount() == 2) { //(use 2 if you want double click)
                 Question selected = questionTABLE.getSelectionModel().getSelectedItem();
-
                 if (selected != null) {
                     try {
                         // store selected question in the QuestionApplication singleton for access in the viewQuestion controller
@@ -94,7 +91,6 @@ public class ViewAllQuestionsController {
         });
 
         TitleColumn.setCellFactory(col -> new javafx.scene.control.TableCell<>() {
-
             private final javafx.scene.control.Label titleLabel = new javafx.scene.control.Label();
             private final javafx.scene.control.Label authorLabel = new javafx.scene.control.Label();
             private final javafx.scene.layout.VBox box = new javafx.scene.layout.VBox(titleLabel, authorLabel);
