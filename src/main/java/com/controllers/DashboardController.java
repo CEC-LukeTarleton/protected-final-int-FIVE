@@ -14,26 +14,67 @@ import com.techhelp.App;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.control.TextField;
 import javafx.scene.input.MouseEvent;
 
 public class DashboardController {
 
     private User currentUser;
+    private Question q1;
+    private Question q2;
+    private Question q3;
+    private Question q4;
+    
+    @FXML
+    private Label Question1;
 
     @FXML
-    private Button btnDashBoard;
+    private Label Question2;
 
     @FXML
-    private Button btn_addQuestion;
+    private Label Question3;
+
+    @FXML
+    private Label Question4;
+
+    @FXML
+    private Button btnDashBoard1;
+
+    @FXML
+    private Button btnProfile;
+
+    @FXML
+    private Button btn_addQuestion1;
+
+    @FXML
+    private Button btn_allQuestions1;
 
     @FXML
     private Label btn_viewAllQuestions;
 
     @FXML
-    private Button btnlogout;
+    private Button btnlogout1;
+
+    @FXML
+    private Label difficultyQ1;
+
+    @FXML
+    private Label difficultyQ2;
+
+    @FXML
+    private Label difficultyQ3;
+
+    @FXML
+    private Label difficultyQ4;
 
     @FXML
     private Label jumpBackInBtn;
+
+    @FXML
+    private Label prevQuestion;
+
+    @FXML
+    private TextField questionINFO;
 
     @FXML
     private Label questionsViewedNumber;
@@ -49,37 +90,6 @@ public class DashboardController {
 
     @FXML
     private Label username;
-
-    @FXML
-    private Label prevQuestion;
-
-    @FXML
-    private Question q1, q2, q3, q4;
-
-    @FXML
-    private Label Question1;
-
-    @FXML
-    private Label Question2;
-
-    @FXML
-    private Label Question3;
-
-    @FXML
-    private Label Question4;
-
-    @FXML
-    private Label difficultyQ1;
-
-    @FXML
-    private Label difficultyQ2;
-
-    @FXML
-    private Label difficultyQ3;
-
-    @FXML
-    private Label difficultyQ4;
-    @FXML private Button btnProfile;
 
     @FXML
     void goToAddQuestion(MouseEvent event) throws IOException {
@@ -231,6 +241,7 @@ public class DashboardController {
         }
     }
 
+    // UI Stlying for difficulty labels
     private void styleDifficulty(Label label, Difficulty diff) {
 
         label.setText(diff.toString());
