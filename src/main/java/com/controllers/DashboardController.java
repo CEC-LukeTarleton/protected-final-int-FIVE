@@ -124,7 +124,7 @@ public class DashboardController {
     }
 
     @FXML
-    void goToUserInfo(ActionEvent event) throws IOException {
+    public void goToProfile(ActionEvent event) throws IOException {
         App.setRoot("userInfo");
     }
 

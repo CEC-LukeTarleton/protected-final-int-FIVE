@@ -106,9 +106,17 @@ public class ViewQuestionDetailsController {
 
     @FXML
     void goToAddSolution(ActionEvent event) throws IOException {
-
         App.setRoot("addSolution");
+    }
 
+    @FXML
+    public void goToProfile(ActionEvent event) throws IOException {
+        App.setRoot("userInfo");
+    }
+
+    @FXML
+    void goToLogin(ActionEvent event) throws IOException {
+        App.setRoot("login");
     }
 
     @FXML
@@ -156,7 +164,6 @@ public class ViewQuestionDetailsController {
         App.setRoot("Dashboard");
 
     }
-
 
     @FXML
     void goToSolutions(ActionEvent event) throws IOException {
