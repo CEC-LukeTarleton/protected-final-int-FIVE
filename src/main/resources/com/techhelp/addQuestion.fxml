@@ -209,7 +209,7 @@
                         <Font name="PT Serif Caption" size="18.0" />
                      </font>
                   </Label>
-                  <TextArea id="txtboxProblemDescription" fx:id="solutionDescription" layoutX="14.0" layoutY="41.0" prefHeight="261.0" prefWidth="496.0" style="-fx-background-color: #2C2F46; -fx-region-background: #2C2F46; -fx-control-inner-background: #2C2F46;" text="Enter Solution Here.....">
+                  <TextArea id="txtboxProblemDescription" fx:id="solutionDescription" layoutX="14.0" layoutY="41.0" prefHeight="267.0" prefWidth="496.0" style="-fx-background-color: #2C2F46; -fx-region-background: #2C2F46; -fx-control-inner-background: #2C2F46;" text="Enter Solution Here....">
                      <font>
                         <Font size="18.0" />
                      </font>
