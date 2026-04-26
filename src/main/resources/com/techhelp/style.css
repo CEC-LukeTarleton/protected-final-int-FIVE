@@ -212,3 +212,17 @@ TableView Styles
 .table-view .viewport {
     -fx-background-color: #2A2F4B;
 }
+
+.scroll-pane {
+    -fx-background-color: transparent;
+}
+
+.scroll-pane .viewport {
+    -fx-background-color: transparent;
+}
+
+/* Optional: This removes the border around the scroll area */
+.scroll-pane {
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+}

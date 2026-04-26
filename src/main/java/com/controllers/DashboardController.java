@@ -106,7 +106,8 @@ public class DashboardController {
     }
 
     @FXML
-    void goToPrevQuestion(ActionEvent event) {
+    void goToPrevQuestion(MouseEvent event) throws IOException {
+        App.setRoot("viewQuestion");
 
     }
 
