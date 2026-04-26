@@ -163,7 +163,7 @@
                               <Font size="14.0" />
                            </font>
                         </Button>
-                        <ChoiceBox fx:id="goalTime" layoutX="181.0" layoutY="8.0" prefWidth="150.0" style="-fx-background-color: #2C2F46;" />
+                        <ChoiceBox fx:id="course" layoutX="181.0" layoutY="8.0" prefWidth="150.0" style="-fx-background-color: #2C2F46;" />
                      </children>
                   </Pane>
                   <Pane layoutX="6.0" layoutY="261.0" prefHeight="76.0" prefWidth="565.0" style="-fx-background-color: #1A1B2B; -fx-background-radius: 10;">
@@ -203,7 +203,7 @@
                               <Font size="14.0" />
                            </font>
                         </Button>
-                        <ChoiceBox fx:id="course" layoutX="228.0" layoutY="8.0" prefWidth="150.0" style="-fx-background-color: #2C2F46;" />
+                        <ChoiceBox fx:id="goalTime" layoutX="228.0" layoutY="8.0" prefWidth="150.0" style="-fx-background-color: #2C2F46;" />
                      </children>
                   </Pane>
                </children>
@@ -287,7 +287,7 @@
                   <Font size="14.0" />
                </font>
             </Button>
-            <TextArea id="txtboxProblemDescription" fx:id="problemDesciption" layoutX="239.0" layoutY="146.0" prefHeight="251.0" prefWidth="505.0" style="-fx-background-color: ; -fx-region-background: #2C2F46; -fx-control-inner-background: #2C2F46;" text="The Problem Goes Here......">
+            <TextArea id="txtboxProblemDescription" fx:id="problemDescription" layoutX="239.0" layoutY="146.0" prefHeight="251.0" prefWidth="505.0" style="-fx-background-color: ; -fx-region-background: #2C2F46; -fx-control-inner-background: #2C2F46;" text="The Problem Goes Here......">
                <font>
                   <Font size="18.0" />
                </font>
