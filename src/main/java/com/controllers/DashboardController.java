@@ -11,6 +11,7 @@ import com.model.QuestionList;
 import com.model.User;
 import com.techhelp.App;
 
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
@@ -92,48 +93,48 @@ public class DashboardController {
     private Label username;
 
     @FXML
-    void goToviewAllQuestions(MouseEvent event) throws IOException { //for when the user clicks the 'view questions' button
+    void viewGoToAllQuestions(MouseEvent event) throws IOException { //for when the user clicks the 'view questions' button
         App.setRoot("allQuestions");
 
     }
 
     @FXML
-    void goToAddQuestion(MouseEvent event) throws IOException {
+    void goToAddQuestion(ActionEvent event) throws IOException {
         App.setRoot("addQuestion");
 
     }
 
     @FXML
-    void goToAllQuestions(MouseEvent event) throws IOException {
+    void goToAllQuestions(ActionEvent event) throws IOException {
         App.setRoot("allQuestions");
 
     }
 
     @FXML
-    void goToDashboard(MouseEvent event) throws IOException {
+    void goToDashboard(ActionEvent event) throws IOException {
         App.setRoot("Dashboard");
 
     }
 
     @FXML
-    void goToPrevQuestion(MouseEvent event) throws IOException {
+    void goToPrevQuestion(ActionEvent event) throws IOException {
         App.setRoot("viewQuestion");
 
     }
 
     @FXML
-    void goToLogin(MouseEvent event) throws IOException {
+    void goToLogin(ActionEvent event) throws IOException {
         App.setRoot("login");
 
     }
     @FXML
-    void goToProfile(MouseEvent event) throws IOException{
+    void goToProfile(ActionEvent event) throws IOException{
         App.setRoot("userInfo");
     }
     
 
     @FXML
-    void goToQuestion(MouseEvent event) throws IOException {
+    void goToQuestion(ActionEvent event) throws IOException {
 
         Object source = event.getSource();
         Question selected = null;
