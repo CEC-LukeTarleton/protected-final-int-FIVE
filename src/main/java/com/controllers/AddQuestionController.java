@@ -139,7 +139,7 @@ public class AddQuestionController {
         try {
             paneWithEverything.setEffect(new GaussianBlur(10));
 
-            FXMLLoader loader = new FXMLLoader(App.class.getResource("addSectionPopup.fxml"));
+            FXMLLoader loader = new FXMLLoader(App.class.getResource("addQuestionSection.fxml"));
             Parent root = loader.load();
 
             Stage popupStage = new Stage();
