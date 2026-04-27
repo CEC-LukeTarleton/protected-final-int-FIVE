@@ -11,11 +11,17 @@ import com.techhelp.App;
 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.ChoiceBox;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
+import javafx.scene.effect.GaussianBlur;
 import javafx.scene.layout.Pane;
+import javafx.stage.Modality;
+import javafx.stage.Stage;
 
 public class AddQuestionController {
 
@@ -66,14 +72,6 @@ public class AddQuestionController {
 
     @FXML
     private TextField txtQuestionTitle;
-
-    @FXML
-    private Button btnAddSection;
-
-    @FXML
-    public void addSection(ActionEvent event) throws IOException {
-        App.setRoot("AddQuestionSection");
-    }
 
     @FXML
     public void goToDashboard(ActionEvent event) throws IOException {
@@ -134,6 +132,28 @@ public class AddQuestionController {
         // Publish question
         System.out.println("Question published: " + question);
         clearFields();
+    }
+
+    @FXML
+    private void openAddSectionPopup(ActionEvent event) {
+        try {
+            paneWithEverything.setEffect(new GaussianBlur(10));
+
+            FXMLLoader loader = new FXMLLoader(App.class.getResource("addSectionPopup.fxml"));
+            Parent root = loader.load();
+
+            Stage popupStage = new Stage();
+            popupStage.setTitle("Add Section");
+            popupStage.initModality(Modality.APPLICATION_MODAL);
+            popupStage.setScene(new Scene(root));
+
+            popupStage.setOnHidden(e -> paneWithEverything.setEffect(null));
+
+            popupStage.showAndWait();
+        } catch (IOException e) {
+            e.printStackTrace();
+            paneWithEverything.setEffect(null);
+        }
     }
 
     private Question createQuestionFromInput() {
