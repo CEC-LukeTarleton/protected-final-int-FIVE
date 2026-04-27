@@ -1,4 +1,5 @@
 package com.controllers;
+
 import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
@@ -35,6 +36,9 @@ public class AddQuestionSectionController implements Initializable{
     @FXML private Button btn_allQuestions1;
     @FXML private Button btnlogout1;
     @FXML private Button btnProfile;
+    @FXML private Button btnAddSection;
+    @FXML private Button btnAddSection1;
+    @FXML private Button btnAddSection2;
 
     @Override
     public void initialize(URL location, ResourceBundle resources) {
@@ -44,7 +48,7 @@ public class AddQuestionSectionController implements Initializable{
     }
     @FXML
     // Adding Question Section Logic
-    public void openAddSectionPopup(ActionEvent event) {
+    private void openAddSectionPopup(ActionEvent event) {
         popupContainer.setVisible(true);
         paneWithEverything.setEffect(new GaussianBlur(20));
         paneWithEverything.setDisable(true);
