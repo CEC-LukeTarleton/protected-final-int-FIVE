@@ -20,7 +20,7 @@ public class UserInfoController {
 
 
     // Profile Header Labels
-    @FXML private Label mainUsernameLabel; // The large text "BreadPriest"
+    @FXML private Label username; // The large text "BreadPriest"
     @FXML private Label streakLabel;       // The fire emoji streak text
 
 
@@ -48,7 +48,7 @@ public class UserInfoController {
         User currentUser = null; // Replace with actual user retrieval logic
 
         if (currentUser != null) {
-            mainUsernameLabel.setText(currentUser.getUsername());
+            username.setText(currentUser.getUsername());
             streakLabel.setText("🔥 " + currentUser.getStreak() + " day streak!");
 
             detailUsername.setText("Username: " + currentUser.getUsername());
@@ -57,7 +57,7 @@ public class UserInfoController {
             detailUSCID.setText("USCID: " + (currentUser.getUSCID() != null ? currentUser.getUSCID() : "N/A"));
             userRole.setText("Role: " + currentUser.getRole());
         } else {
-            mainUsernameLabel.setText("No user logged in");
+            username.setText("No user logged in");
             System.out.println("No user is currently logged in.");
         }
     }
