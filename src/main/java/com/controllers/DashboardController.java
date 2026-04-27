@@ -13,15 +13,10 @@ import com.techhelp.App;
 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Node;
-import javafx.scene.Parent;
-import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.scene.input.MouseEvent;
-import javafx.stage.Stage;
 
 public class DashboardController {
 
@@ -129,12 +124,8 @@ public class DashboardController {
     }
 
     @FXML
-    public void goToProfile(ActionEvent event) throws IOException {
-        try {
-            App.setRoot("userInfo");
-        } catch (IOException e) {
-            System.out.println("Error navigating to profile: " + e.getMessage());
-        }
+    void goToProfile(ActionEvent event) throws IOException {
+        App.setRoot("profile");
     }
 
     @FXML
