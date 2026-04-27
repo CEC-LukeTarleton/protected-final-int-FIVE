@@ -131,7 +131,7 @@ public class DashboardController {
     @FXML
     public void goToProfile(ActionEvent event) throws IOException {
         try {
-            App.setRoot("Userinfo");
+            App.setRoot("userInfo");
         } catch (IOException e) {
             System.out.println("Error navigating to profile: " + e.getMessage());
         }

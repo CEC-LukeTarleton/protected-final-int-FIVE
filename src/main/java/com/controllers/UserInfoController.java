@@ -89,7 +89,7 @@ public class UserInfoController {
 
     @FXML
     private void handleDashboardNav(ActionEvent event) throws IOException {
-        switchScene(event, "dashboard.fxml");
+        switchScene(event, "Dashboard.fxml");
     }
 
 
