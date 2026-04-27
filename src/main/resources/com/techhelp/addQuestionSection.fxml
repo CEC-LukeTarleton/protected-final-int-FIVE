@@ -290,7 +290,7 @@
                   <Font size="18.0" />
                </font>
             </TextArea>
-            <Button id="btnPopUpAddSection" layoutX="308.0" layoutY="347.0" mnemonicParsing="false" onAction="#openAddSectionPopup" prefHeight="39.0" prefWidth="212.0" style="-fx-background-color: #3A627A; -fx-background-radius: 10;" text="+ Add Section" textFill="WHITE">
+            <Button id="openAddSectionPopup" layoutX="308.0" layoutY="347.0" mnemonicParsing="false" onAction="#openAddSectionPopup" prefHeight="39.0" prefWidth="212.0" style="-fx-background-color: #3A627A; -fx-background-radius: 10;" text="+ Add Section" textFill="WHITE">
                <font>
                   <Font name="PT Serif Caption" size="18.0" />
                </font>
