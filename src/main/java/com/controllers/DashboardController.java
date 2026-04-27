@@ -91,6 +91,12 @@ public class DashboardController {
 
     @FXML
     private Label username;
+    @FXML
+    private Label viewAllQuestionsLabel;
+    @FXML
+    private Button viewAllQuestionsBtn;
+    @FXML
+    private Label mainUsernameLabel;
 
     @FXML
     void goToAddQuestion(ActionEvent event) throws IOException {
